@@ -27,6 +27,8 @@ overrides:
   "deepmerge-ts@<8.0.0": ^8.0.2
   # GHSA-g3hv-75wg-m249 (moderate): graphql-config, under @graphql-codegen/cli, asks for ^10.0.0
   "graphql-config>minimatch": ^11.0.8
+  # GHSA-37g9-w4hg-h9qr (high): viem, miniflare and @cloudflare/vite-plugin pin ws 8.21.0 or 8.22.0
+  "ws@>=8.0.0 <8.23.0": ^8.23.1
   # GHSA-mrhx-c7xc-m3w5 (high), which no zod 3 release patches: @reown/appkit-wallet pins 3.22.4,
   # and @coinbase/cdp-sdk, under AppKit's Base Account, asks for ^3.25.76
   "zod@<4.6.6": ^4.6.6
