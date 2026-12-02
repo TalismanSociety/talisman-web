@@ -11,7 +11,7 @@
   },
   {
     "netuid": 2,
-    "descriptionName": "DSperse",
+    "descriptionName": "DaniLabs",
     "symbol": "β"
   },
   {
@@ -36,7 +36,7 @@
   },
   {
     "netuid": 7,
-    "descriptionName": "Allways",
+    "descriptionName": "Tensorader",
     "symbol": "η"
   },
   {
@@ -81,7 +81,7 @@
   },
   {
     "netuid": 16,
-    "descriptionName": "kenju run next week",
+    "descriptionName": "Subnet 16",
     "symbol": "π"
   },
   {
@@ -121,7 +121,7 @@
   },
   {
     "netuid": 24,
-    "descriptionName": "Quasar",
+    "descriptionName": "ms.computer",
     "symbol": "ω"
   },
   {
@@ -131,12 +131,12 @@
   },
   {
     "netuid": 26,
-    "descriptionName": "Perturb",
+    "descriptionName": "Pocket",
     "symbol": "ב"
   },
   {
     "netuid": 27,
-    "descriptionName": "Orion",
+    "descriptionName": "Komms",
     "symbol": "ג"
   },
   {
@@ -171,17 +171,17 @@
   },
   {
     "netuid": 34,
-    "descriptionName": "BitMind",
+    "descriptionName": "Yugos",
     "symbol": "י"
   },
   {
     "netuid": 35,
-    "descriptionName": "Subnet 35",
+    "descriptionName": "TTedu",
     "symbol": "ך"
   },
   {
     "netuid": 36,
-    "descriptionName": "Epago",
+    "descriptionName": "Weir",
     "symbol": "כ"
   },
   {
@@ -196,7 +196,7 @@
   },
   {
     "netuid": 39,
-    "descriptionName": "deprecated",
+    "descriptionName": "Kokoah",
     "symbol": "מ"
   },
   {
@@ -211,7 +211,7 @@
   },
   {
     "netuid": 42,
-    "descriptionName": "Unknown",
+    "descriptionName": "CADmind",
     "symbol": "ס"
   },
   {
@@ -236,7 +236,7 @@
   },
   {
     "netuid": 47,
-    "descriptionName": "GPUForge",
+    "descriptionName": "Optia",
     "symbol": "צ"
   },
   {
@@ -286,7 +286,7 @@
   },
   {
     "netuid": 57,
-    "descriptionName": "Subnet 57",
+    "descriptionName": "Roa",
     "symbol": "ح"
   },
   {
@@ -351,7 +351,7 @@
   },
   {
     "netuid": 70,
-    "descriptionName": "Pending",
+    "descriptionName": "Fugal",
     "symbol": "غ"
   },
   {
@@ -366,7 +366,7 @@
   },
   {
     "netuid": 73,
-    "descriptionName": "Parked",
+    "descriptionName": "Elenost",
     "symbol": "ك"
   },
   {
@@ -391,7 +391,7 @@
   },
   {
     "netuid": 78,
-    "descriptionName": "Umi",
+    "descriptionName": "",
     "symbol": "و"
   },
   {
@@ -411,7 +411,7 @@
   },
   {
     "netuid": 82,
-    "descriptionName": "Subnet 82",
+    "descriptionName": "Noah",
     "symbol": "ᚢ"
   },
   {
@@ -486,7 +486,7 @@
   },
   {
     "netuid": 97,
-    "descriptionName": "Albedo",
+    "descriptionName": "Ingot",
     "symbol": "ა"
   },
   {
@@ -496,7 +496,7 @@
   },
   {
     "netuid": 99,
-    "descriptionName": "Thirty Spokes",
+    "descriptionName": "Axonry",
     "symbol": "გ"
   },
   {
@@ -516,7 +516,7 @@
   },
   {
     "netuid": 103,
-    "descriptionName": "Consted",
+    "descriptionName": "Terza Inference",
     "symbol": "Ա"
   },
   {
@@ -546,7 +546,7 @@
   },
   {
     "netuid": 109,
-    "descriptionName": "Finsight",
+    "descriptionName": "Subnet 109",
     "symbol": "՞"
   },
   {
@@ -566,12 +566,12 @@
   },
   {
     "netuid": 113,
-    "descriptionName": "",
+    "descriptionName": "Elo",
     "symbol": "Ѓ"
   },
   {
     "netuid": 114,
-    "descriptionName": "SOMA",
+    "descriptionName": "Bitts",
     "symbol": "Є"
   },
   {
@@ -636,12 +636,27 @@
   },
   {
     "netuid": 127,
-    "descriptionName": "Astrid",
+    "descriptionName": "Zils",
     "symbol": "𑀅"
   },
   {
     "netuid": 128,
     "descriptionName": "ByteLeap",
     "symbol": "න"
+  },
+  {
+    "netuid": 129,
+    "descriptionName": "Microtensor",
+    "symbol": "ඳ"
+  },
+  {
+    "netuid": 130,
+    "descriptionName": "Subnet 130",
+    "symbol": "ප"
+  },
+  {
+    "netuid": 131,
+    "descriptionName": "Unidroid",
+    "symbol": "ඵ"
   }
 ]
