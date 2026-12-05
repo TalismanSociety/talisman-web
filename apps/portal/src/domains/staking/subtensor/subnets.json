@@ -61,7 +61,7 @@
   },
   {
     "netuid": 12,
-    "descriptionName": "Compute Horde",
+    "descriptionName": "Horde",
     "symbol": "μ"
   },
   {
@@ -361,7 +361,7 @@
   },
   {
     "netuid": 72,
-    "descriptionName": "StreetVision by NATIX",
+    "descriptionName": "coldev",
     "symbol": "ق"
   },
   {
@@ -391,7 +391,7 @@
   },
   {
     "netuid": 78,
-    "descriptionName": "",
+    "descriptionName": "Sentinel",
     "symbol": "و"
   },
   {
@@ -421,7 +421,7 @@
   },
   {
     "netuid": 84,
-    "descriptionName": "Subnet 84",
+    "descriptionName": "Soren",
     "symbol": "ᚨ"
   },
   {
@@ -571,7 +571,7 @@
   },
   {
     "netuid": 114,
-    "descriptionName": "Bitts",
+    "descriptionName": "bitts.io",
     "symbol": "Є"
   },
   {
@@ -658,5 +658,15 @@
     "netuid": 131,
     "descriptionName": "Unidroid",
     "symbol": "ඵ"
+  },
+  {
+    "netuid": 132,
+    "descriptionName": "kitani",
+    "symbol": "ⴵ"
+  },
+  {
+    "netuid": 133,
+    "descriptionName": "signet",
+    "symbol": "භ"
   }
 ]
