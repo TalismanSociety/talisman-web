@@ -15,6 +15,8 @@ permissions:
     skills: false
   "@tanstack/react-table":
     skills: false
+  posthog-js:
+    skills: false
 packageExtensions:
   # dist/get-proxy.js imports @polkadot-api/json-rpc-provider without declaring it; without this, pnpm's hidden hoist picks any version in the tree
   "@polkadot-api/json-rpc-provider-proxy@0.4.1":
@@ -25,10 +27,9 @@ overrides:
   "@talismn/signet-apps-sdk>react": ^19.3.1
   # GHSA-ggr8-5vv4-36mx (high): write-package, under @polkadot-api/cli, asks for ^7.1.0
   "deepmerge-ts@<8.0.0": ^8.0.2
-  # GHSA-g3hv-75wg-m249 (moderate): graphql-config, under @graphql-codegen/cli, asks for ^10.0.0
-  "graphql-config>minimatch": ^11.0.8
-  # GHSA-37g9-w4hg-h9qr (high): viem, miniflare and @cloudflare/vite-plugin pin ws 8.21.0 or 8.22.0
+  # GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4 (moderate), GHSA-3924-r96c-gp9w (low): graphql-config, under @graphql-codegen/cli, asks for ^10.0.0
+  "graphql-config>minimatch": ^11.0.10
+  # GHSA-37g9-w4hg-h9qr (high): @talismn/balances and @talismn/chain-connectors pin viem 2.57.14, which pins ws 8.21.0
   "ws@>=8.0.0 <8.23.0": ^8.23.1
-  # GHSA-mrhx-c7xc-m3w5 (high), which no zod 3 release patches: @reown/appkit-wallet pins 3.22.4,
-  # and @coinbase/cdp-sdk, under AppKit's Base Account, asks for ^3.25.76
+  # GHSA-mrhx-c7xc-m3w5 (high), which no zod 3 release patches: @reown/appkit-wallet pins 3.22.4
   "zod@<4.6.6": ^4.6.6
