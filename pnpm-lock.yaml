@@ -183,6 +183,7 @@ settings:
 
 overrides:
   '@talismn/signet-apps-sdk>react': ^19.3.1
+  deepmerge-ts@<8.0.0: ^8.0.2
   graphql-config>minimatch: ^11.0.10
   ws@>=8.0.0 <8.23.0: ^8.23.1
   zod@<4.6.6: ^4.6.6
@@ -225,22 +226,22 @@ importers:
         version: 3.2.0(graphql@16.15.0)
       '@kheopskit/core':
         specifier: 6.0.5
-        version: 6.0.5(@reown/appkit@1.8.24(@types/react@19.3.3)(debug@4.4.3(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@19.3.1))(zod@4.6.7))(@solana/kit@8.6.0(typescript@7.0.2))(@wallet-standard/base@1.1.1)(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.1(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.13(typescript@7.0.2)(zod@4.6.7))
+        version: 6.0.5(@reown/appkit@1.8.24(@types/react@19.3.3)(debug@4.4.3(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@19.3.1))(zod@4.6.7))(@solana/kit@8.6.0(typescript@7.0.2))(@wallet-standard/base@1.1.1)(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.0(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.13(typescript@7.0.2)(zod@4.6.7))
       '@polkadot-api/metadata-builders':
-        specifier: 0.15.3
-        version: 0.15.3
+        specifier: 0.15.2
+        version: 0.15.2
       '@polkadot-api/signers-common':
-        specifier: 0.4.1
-        version: 0.4.1(rxjs@7.8.2)
+        specifier: 0.4.0
+        version: 0.4.0(rxjs@7.8.2)
       '@polkadot-api/substrate-bindings':
-        specifier: 0.21.3
-        version: 0.21.3
+        specifier: 0.21.2
+        version: 0.21.2
       '@polkadot-api/utils':
         specifier: ^0.4.0
         version: 0.4.0
       '@polkadot-api/ws-middleware':
-        specifier: 0.4.3
-        version: 0.4.3(rxjs@7.8.2)
+        specifier: 0.4.2
+        version: 0.4.2(rxjs@7.8.2)
       '@polkadot-api/ws-provider':
         specifier: 0.9.2
         version: 0.9.2(rxjs@7.8.2)
@@ -317,8 +318,8 @@ importers:
         specifier: ^14.14.0
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       polkadot-api:
-        specifier: 3.3.1
-        version: 3.3.1(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2)
+        specifier: 3.3.0
+        version: 3.3.0(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2)
       posthog-js:
         specifier: 1.458.9
         version: 1.458.9(@types/react@19.3.3)(react@19.3.1)
@@ -1981,15 +1982,15 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@polkadot-api/cli@0.22.6':
-    resolution: {integrity: sha512-0DVn5WdTFHJgPLrgYyuXcRbMFLiDc+XsmXoLo2rAKLuf8lnJSObz/AHXnBu2UZc4Qbbg8zYmaenYiZMI8daqDQ==}
+  '@polkadot-api/cli@0.22.5':
+    resolution: {integrity: sha512-kMzV11SNhY+F5c+seMS8ieEnq3r8azbS81AgJZL8a8gKU7Q2W5E/sG/hetTd7NZCeLnYvDWpbat1GCZzxita0A==}
     hasBin: true
 
-  '@polkadot-api/codegen@0.23.3':
-    resolution: {integrity: sha512-OZYuStc+p9hIO1pijVq4lTrJXo7sma2v5TB21075NKDsz+VyxNDQ3j2UlRbPtCkFaE/DzsO2wf1sbADjaehlpw==}
+  '@polkadot-api/codegen@0.23.2':
+    resolution: {integrity: sha512-vV7UybrNMCtB79phMBFVWoVaYO8ApVE/5fE5uw7TBUMFTcDZZ3VwVM2qVnNCK/X4jH/FAnMSGoOrdjRVQyeSFA==}
 
-  '@polkadot-api/ink-contracts@0.7.3':
-    resolution: {integrity: sha512-D7oves4nlqs3J6Aa9Xs2UsTqVfEVUG/vpwyPetdL1HaVEMS6tO0qqfHMXm25c0j6dP7OgtF9Y+o6ivjoTpi+4w==}
+  '@polkadot-api/ink-contracts@0.7.2':
+    resolution: {integrity: sha512-ipKLbaboWImnjO0TuqLJNDdzoC0tLUTvJ+XNKW0wWm1OM2cXX8X0nXfAfTGy14PdUkyKjLncoPNoqgbEhmAh/Q==}
 
   '@polkadot-api/json-rpc-provider-proxy@0.4.1':
     resolution: {integrity: sha512-F1Hw01C60jn98KQ0vBbgcwAvEcMcKLsJ5kFzq600sgjc6Rnbn1VF/XjTdrjcIqvfpR9sXyGIrpImrov2Usbrsw==}
@@ -2006,31 +2007,25 @@ packages:
   '@polkadot-api/merkleize-metadata@1.3.2':
     resolution: {integrity: sha512-M/ja1A+Hec16oGSiP8qvDuELe0JyxxEBwrfYjg/rE66yM/FiQ+29RrrmHQ8N20AtTlKn4RTaE3gbqQ02K6n1+w==}
 
-  '@polkadot-api/merkleize-metadata@1.3.3':
-    resolution: {integrity: sha512-bIlZJ7gnkXaXHKvatSHE80pbe5QjqABs5pX/mY69v5vhpPRvDG4AZzwGmYxpxTSg89R3BKlqoKrBiyubMVJFNA==}
-
   '@polkadot-api/metadata-builders@0.15.2':
     resolution: {integrity: sha512-V8drZbzvu6Aa1EKQs4x/jOLFO05uATuEZagSqQ76ZF4skb0T8qhFmFrXnYpIiwkPndxo0mbY73cfz7rRdpshvw==}
 
-  '@polkadot-api/metadata-builders@0.15.3':
-    resolution: {integrity: sha512-kekpeXRKcBFxEuE92OXAY2767L7oHfEral3aQA0UaVu++m+jFAI2drPlb90lywtf9GJOZp3Vddi0k8DApfJ9pw==}
+  '@polkadot-api/metadata-compatibility@0.7.2':
+    resolution: {integrity: sha512-sDIbIZHNbf6bm1k56RZf+vUakwni7p8OpO8UUr+7k2KVeQ6K+z1lWmY+Y23IwcgvUI8Lh+2SxH7vPtAsggevSw==}
 
-  '@polkadot-api/metadata-compatibility@0.7.3':
-    resolution: {integrity: sha512-O1FkwZoRI5MxTVlsZDARMWr6JGRU7TeOqYQkCdjyQxpsmDM5xXK2L3e8PAnA7Ax6c3vc3ibWELJE9lWE/c5JYQ==}
-
-  '@polkadot-api/observable-client@0.19.5':
-    resolution: {integrity: sha512-4LQL7idoUeVwBfCAHnnuTmQ6JFLKL0TL3UFe+LcjKy9EU1SzroTZP8Y/nWCxx6sPwpaRDt3SmT8h0gfvVkPqAA==}
+  '@polkadot-api/observable-client@0.19.4':
+    resolution: {integrity: sha512-xGzTQwdFfy7SYjS4n6op99rVJwCU0ghAHAEYLTfs3K1bO9dNZcgfduN/6imvdaZCOhZ2SPLBKjJvcEBUIzHW1Q==}
     peerDependencies:
       rxjs: '>=7.8.0'
 
-  '@polkadot-api/pjs-signer@0.9.1':
-    resolution: {integrity: sha512-GkhQYpkrfhZYHK8t5z9nnUTyM5fUffoUDkqhnNJ0psvXnXKT+h9h7IDAM1LttBXCscvZA0IIqISWR9gEU8sh5Q==}
+  '@polkadot-api/pjs-signer@0.9.0':
+    resolution: {integrity: sha512-FMVMh5Gqmx0SFrsRJZgYwk44wfNz8N9vqz8zquj6eQYk+XB8KNEds15YCxsCFuyYVzKQ9CRnLSpOUkh24jY6BA==}
 
   '@polkadot-api/raw-client@0.3.0':
     resolution: {integrity: sha512-u/wM9W7ugIXxBSOEV8+zvQI43b5vgSI0pvE0Rg8PV0G65BTLK0SMc2o2SQL0HtS5+bi5sw/gg4reBJ/0a4U0cw==}
 
-  '@polkadot-api/raw-tx-creator@0.5.1':
-    resolution: {integrity: sha512-lK77qe2QJOnpN2jypQYTfTxdvOLaUE0IBMwYzM0YLnOavcVHye4MHNC0R3HR9huhD/7uCX4xnzbMJuao3zD+NQ==}
+  '@polkadot-api/raw-tx-creator@0.5.0':
+    resolution: {integrity: sha512-NVI7rFc+4x6fjKumR0W6CWA8EbSF8YnPI0zns8wL4qmC/FS1VfwCW4zP3EcGZGcxP8lOc7V0pS7Ky/OpbAIAFw==}
     peerDependencies:
       rxjs: '>=7.8.0'
 
@@ -2039,24 +2034,16 @@ packages:
     peerDependencies:
       rxjs: '>=7.8.0'
 
-  '@polkadot-api/signers-common@0.4.1':
-    resolution: {integrity: sha512-g5EfrJJDp//BQsWSFE3mFvlKLo/NzLbIMZA5v00mdYvDPkWxDkXeVbHr3Ol4xA4RUK/DopB6tV1rTVbgWWdETg==}
-    peerDependencies:
-      rxjs: '>=7.8.0'
-
-  '@polkadot-api/sm-provider@0.3.11':
-    resolution: {integrity: sha512-YGi2pCXC9ZLxWB0wGG836RHVkUowz08V/RSY/MkZpLZQDOA3dCWXqlYOhoN81RGFHdMkN8mVZsPK2NmUdZdw4g==}
+  '@polkadot-api/sm-provider@0.3.10':
+    resolution: {integrity: sha512-TsuUf81ej0zIeSsSo8c0MEJO5Z3iO7ZMBlv5A6JPcmCx9bZhS/Vjj+DWQW7V+M05KYWdlbS//2tpOg69xgb7sA==}
     peerDependencies:
       '@polkadot-api/smoldot': '>=0.3'
 
-  '@polkadot-api/smoldot@0.4.10':
-    resolution: {integrity: sha512-o8J1GUPT5KhADym8a4WT9HhlHRcWb1VAh6dF1mDcD+Tu4U6IDEkqBcYbs5+m5uARqwaYVo0KCKh5xdlUcVORcw==}
+  '@polkadot-api/smoldot@0.4.9':
+    resolution: {integrity: sha512-UbebkD0DOH3UIUAQAhto8UhyVaG3zmiquts4n7BDhZ2x8JSGpskHZv1VJT7GsCJcYBfHy2L5btZpgYrgpKU1CA==}
 
   '@polkadot-api/substrate-bindings@0.21.2':
     resolution: {integrity: sha512-YjQnmS1dfoQky3Qoddm59CCK+5jxl57uvXtGt0qwbgJ7y0zHHznBCDPv8lU4iUzQKS4dn7aSwIi5j7CE3DGAbQ==}
-
-  '@polkadot-api/substrate-bindings@0.21.3':
-    resolution: {integrity: sha512-4ibyUbiDhO4jTppRdj5YjbiiK8WpQPco4yJIcbO7XU4jEazUoxflCbYcVgcDlTpSETlE5hhUGatN04CMKM7cwg==}
 
   '@polkadot-api/substrate-client@0.7.0':
     resolution: {integrity: sha512-TWCc4MAMa5SLVQXmomLHknbj+bztQ/Yclgwm8ENBhz8hR7c9rw9FBAkCa02jMBMCAygPhp3ayGRq+UFcF8KIxQ==}
@@ -2075,8 +2062,8 @@ packages:
   '@polkadot-api/wasm-executor@0.2.3':
     resolution: {integrity: sha512-B2h1o+Qlo9idpASaHvMSoViB2I5ko5OAfwfhYF8LQDkTADK0B+SeStzNj1Qn+FG34wqTuv7HzBCdjaUgzYINJQ==}
 
-  '@polkadot-api/ws-middleware@0.4.3':
-    resolution: {integrity: sha512-ZVK7Z/2XNEXjP0AtNHFZKhkW62GWHcZtVzbRCzBGz1cpDXr+abigfqkTzRqRajRJ0luS0TYFm5LytPVtGKJycA==}
+  '@polkadot-api/ws-middleware@0.4.2':
+    resolution: {integrity: sha512-UostyJupfCk5jh+MUOjBBZ6qRYwQ2UhPWGnv25sVc0thRzBO9tV93sMg+jsfGLyNOSBmW8F9UlzXYut1/vEfIA==}
     peerDependencies:
       rxjs: '>=7.8.0'
 
@@ -4159,10 +4146,6 @@ packages:
     resolution: {integrity: sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==}
     engines: {node: ^12.17.0 || ^14.13 || >=16.0.0}
 
-  chalk@6.0.1:
-    resolution: {integrity: sha512-/Ce6KNm3vIbWdMlNna6RVIZ/ICQxnJxCicet5LBKK9ZffBkqzDw0xh9EiKSljdRtiIQ1S1z4YgcscUUGzNCWrA==}
-    engines: {node: '>=22'}
-
   change-case-all@2.2.0:
     resolution: {integrity: sha512-/BSm9RoX2fl1bcfZI5dHLOGPqsH0Yf5igEPs76SUGZs52EryPcNrSyJUCNcYNrH5VTThnHDmDs0vjPasNeBOLg==}
 
@@ -4931,6 +4914,10 @@ packages:
   hoist-non-react-statics@3.3.2:
     resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
 
+  hosted-git-info@7.0.2:
+    resolution: {integrity: sha512-puUZAUKT5m8Zzvs72XWy3HtvVbTWljRE66cP60bxJzAqf2DgICo7lYTY2IHUmLnNpjYvw5bvmoHvPc0QO2a62w==}
+    engines: {node: ^16.14.0 || >=18.0.0}
+
   hosted-git-info@9.0.3:
     resolution: {integrity: sha512-Hc+ghLoSt6QaYZUv0WBiIvmMDZuZZ7oaDvdH8MbfOO4lOsxdXLEvuC6ePoGs9H1X9oCLyq6+NVN0MKqD+ydxyg==}
     engines: {node: ^20.17.0 || >=22.9.0}
@@ -5325,6 +5312,9 @@ packages:
   lower-case@2.0.2:
     resolution: {integrity: sha512-7fm3l3NAF9WfN6W3JOmf5drwpVqX78JtoGJ3A6W0a6ZnldM41w2fV5D490psKFTpMds8TJse/eHLFFsNHHjHgg==}
 
+  lru-cache@10.4.3:
+    resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
+
   lru-cache@11.6.0:
     resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
     engines: {node: 20 || >=22}
@@ -5517,6 +5507,10 @@ packages:
     resolution: {integrity: sha512-X75ZN8DCLftGM5iKwoYLA3rjnrAEs97MkzvSd4q2746Tgpg8b8XWiBGiBG4ZpgcAqBgtgPHTiAc8ZMCvZuikDw==}
     engines: {node: '>=10'}
 
+  normalize-package-data@6.0.2:
+    resolution: {integrity: sha512-V6gygoYb/5EmNI+MEGrWkC+e6+Rr7mTmfHrxDbLzxQogBkgzo76rkok0Am6thgSF7Mv2nLOajAJj5vDJZEFn7g==}
+    engines: {node: ^16.14.0 || >=18.0.0}
+
   normalize-package-data@8.0.0:
     resolution: {integrity: sha512-RWk+PI433eESQ7ounYxIp67CYuVsS1uYSonX3kA6ps/3LWfjVQa/ptEg6Y3T6uAMq1mWpX9PQ+qx+QaHpsc7gQ==}
     engines: {node: ^20.17.0 || >=22.9.0}
@@ -5572,9 +5566,9 @@ packages:
     resolution: {integrity: sha512-VXJjc87FScF88uafS3JllDgvAm+c/Slfz06lorj2uAY34rlUu0Nt+v8wreiImcrgAjjIHp1rXpTDlLOGw29WwQ==}
     engines: {node: '>=18'}
 
-  ora@10.0.0:
-    resolution: {integrity: sha512-jlxvSlLi1aKgPUnRf8NMjwyor1CM4K+faxuycHYTvygjjtkM596tQBXGEp/PQAVqzftrCBMRJlw6+RAJS5nOtQ==}
-    engines: {node: '>=22'}
+  ora@9.4.1:
+    resolution: {integrity: sha512-6VlU9MLXbjVQD04AZCMX28hVtA5bUoadvUqO76MUCVA0ilwJbMiHsITRPfyVm6p/BC0Av/BXMujx39WCe1LEqw==}
+    engines: {node: '>=20'}
 
   os-browserify@0.3.0:
     resolution: {integrity: sha512-gjcpUc3clBf9+210TRaDWbf+rZZZEshZ+DlXMRCeAjp0xhTrnQsKHypIy1J3d5hKdUzj69t708EHtU8P6bUn0A==}
@@ -5773,8 +5767,8 @@ packages:
     resolution: {integrity: sha512-40QW5YalBNfQo5yRYmiw7Yz6TKKVr3h6970B2YE+3fQpsWcrbj1PzJgxeJ19DRQjhMbKPIuMY8rFaXc8moolVw==}
     engines: {node: '>=10.13.0'}
 
-  polkadot-api@3.3.1:
-    resolution: {integrity: sha512-3rB381c2JmNzgxm2Q+jhVEFFBW17KUKxR+abHH+pxNQW5M7IlJu9NmNtq5E/aDhDW6V1wk8RG6HrdJ+BLbqkyA==}
+  polkadot-api@3.3.0:
+    resolution: {integrity: sha512-GZqdSZ/6BqyJro7LFo4JTlyATHJLdoCRWCLagurgLzowZRWYX/rlCWN7y5oFBFrMKRdfeGy5sAJzK3+5nkOdDA==}
     hasBin: true
     peerDependencies:
       rxjs: '>=7.8.0'
@@ -6011,6 +6005,10 @@ packages:
     resolution: {integrity: sha512-I8g2lArQiP78ll51UeMZojewtYgIRCKCWqZEgOO8c/uefTI+XDXvCSXu3+YNUaTNvZzobrL5+SqHjBrByRRTdg==}
     engines: {node: '>=20'}
 
+  read-pkg@9.0.1:
+    resolution: {integrity: sha512-9viLL4/n1BJUCT1NXVTdS1jtm80yDEgR5T4yCelII49Mbj0v1rZdKqj7zCiYdbB0CuCgdrvHcNogAKTFPBocFA==}
+    engines: {node: '>=18'}
+
   readable-stream@2.3.8:
     resolution: {integrity: sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA==}
 
@@ -6232,8 +6230,8 @@ packages:
     resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
     engines: {node: '>= 18'}
 
-  smoldot@3.9.0:
-    resolution: {integrity: sha512-imprcbUvJdGk1Jxcn4CFlp6JrY0JY4NmvjhvlnoOSfMCQhzS8hPTpVhXEYkdG07LBoLVPlxWqZVckOvGVHOdBA==}
+  smoldot@3.7.0:
+    resolution: {integrity: sha512-49/jSn4hVysTu6SL8wTk6JRedG1GhxgDkxQ9hEC9gKMadZvWIoxgBVS2N8OQn4UTpWAd3hpifiBh8tRYPh8EkQ==}
 
   snake-case@3.0.4:
     resolution: {integrity: sha512-LAOh4z89bGQvl9pFfNF8V146i7o7/CqFPbqzYgP+yYzDIDeS9HaNFtXABamRW+AQzEVODcvE79ljJ+8a9YSdMg==}
@@ -6241,9 +6239,9 @@ packages:
   sonic-boom@4.2.1:
     resolution: {integrity: sha512-w6AxtubXa2wTXAUsZMMWERrsIRAdrK0Sc+FUytWvYAhBJLyuI4llrMIC1DtlNSdI99EI86KZum2MMq3EAZlF9Q==}
 
-  sort-keys@6.0.1:
-    resolution: {integrity: sha512-w7xWRu8U9MneKNna8ptG194jp9PLtbd/Rl6gwrmbK4yUeKbE66a64rHgl0iKTBBDr/hpanx7zMGP1Qo8MRkc/w==}
-    engines: {node: '>=20'}
+  sort-keys@5.1.0:
+    resolution: {integrity: sha512-aSbHV0DaBcr7u0PVHXzM6NbZNAtrr9sF6+Qfs9UUVG7Ll3jQ6hHi8F/xqIIcn2rvIVbr0v/2zyjSdwSV47AgLQ==}
+    engines: {node: '>=12'}
 
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
@@ -6508,10 +6506,6 @@ packages:
     resolution: {integrity: sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA==}
     engines: {node: '>=20'}
 
-  type-fest@6.0.3:
-    resolution: {integrity: sha512-MOJXegkac3h+sWdVb6VY/ACclsa71z3BprNpedGV8ljIzYCo+LRWgyIkWhidKNoiNJOb6kUds1pNCyzQ2p6hJQ==}
-    engines: {node: '>=22'}
-
   typed-array-buffer@1.0.3:
     resolution: {integrity: sha512-nAYYwfY3qnzX30IkA6AQZjVbtK6duGontcQm1WSG1MD94YLqK0515GNApXkoxKOWMusVssAHWLh9SeaoefYFGw==}
     engines: {node: '>= 0.4'}
@@ -6565,6 +6559,10 @@ packages:
 
   unenv@2.0.0-rc.24:
     resolution: {integrity: sha512-i7qRCmY42zmCwnYlh9H2SvLEypEFGye5iRmEMKjcGi7zk9UquigRjFtTLz0TYqr0ZGLZhaMHl/foy1bZR+Cwlw==}
+
+  unicorn-magic@0.1.0:
+    resolution: {integrity: sha512-lRfVq8fE8gz6QMBuDM6a+LO3IAzTi05H6gCVaUpir2E1Rwpo4ZUog45KpNXKC/Mn3Yb9UDuHumeFTo9iV/D9FQ==}
+    engines: {node: '>=18'}
 
   unicorn-magic@0.3.0:
     resolution: {integrity: sha512-+QBBXBCvifc56fsbuxZQ6Sic3wqqc3WWaqxs58gvJrcOuN83HGTCwz3oS5phzU9LthRNE9VrJCFCLUgHeeFnfA==}
@@ -7124,17 +7122,17 @@ packages:
     resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
     engines: {node: '>=18'}
 
-  write-file-atomic@6.0.0:
-    resolution: {integrity: sha512-GmqrO8WJ1NuzJ2DrziEI2o57jKAVIQNf8a18W3nCYU3H7PNWqCCVTeH6/NQE93CIllIgQS98rrmVkYgTX9fFJQ==}
-    engines: {node: ^18.17.0 || >=20.5.0}
+  write-file-atomic@5.0.1:
+    resolution: {integrity: sha512-+QU2zd6OTD8XWIJCbffaiQeH9U73qIqafo1x6V1snCWYGJf6cVE0cDR4D8xRzcEnfI21IFrUPzPGtcPf8AC+Rw==}
+    engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
-  write-json-file@7.0.0:
-    resolution: {integrity: sha512-rj8As6LkachKauGxvZkFzCEd6hIRTi9FKtCNKOa4SaH5vPOiACbGcmPUEJXgkhTHwzNsYmcSbD3C9a6whBfyOg==}
-    engines: {node: '>=20'}
+  write-json-file@6.0.0:
+    resolution: {integrity: sha512-MNHcU3f9WxnNyR6MxsYSj64Jz0+dwIpisWKWq9gqLj/GwmA9INg3BZ3vt70/HB3GEwrnDQWr4RPrywnhNzmUFA==}
+    engines: {node: '>=18'}
 
-  write-package@8.0.0:
-    resolution: {integrity: sha512-lwi9tMSEaw5WaeryCJrhzIYuXOx5oXP9/UYphLjE1sMNFugrREcXSlZwR2xrnbLzlFhzPKuw6RGQh47Xmg6H8w==}
-    engines: {node: '>=22'}
+  write-package@7.2.0:
+    resolution: {integrity: sha512-uMQTubF/vcu+Wd0b5BGtDmiXePd/+44hUWQz2nZPbs92/BnxRo74tqs+hqDo12RLiEd+CXFKUwxvvIZvtt34Jw==}
+    engines: {node: '>=18'}
 
   ws@7.5.15:
     resolution: {integrity: sha512-BJnqpJuX9+Jc4vWQXoqKT7rjr5k5kc6PfFjtc8MeMgZGRaEBVcMwOpXqh5JIfSnm27PDlllxHggyUvB8CSMM1g==}
@@ -8522,7 +8520,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kheopskit/core@6.0.5(@reown/appkit@1.8.24(@types/react@19.3.3)(debug@4.4.3(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@19.3.1))(zod@4.6.7))(@solana/kit@8.6.0(typescript@7.0.2))(@wallet-standard/base@1.1.1)(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.1(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.13(typescript@7.0.2)(zod@4.6.7))':
+  '@kheopskit/core@6.0.5(@reown/appkit@1.8.24(@types/react@19.3.3)(debug@4.4.3(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2)(typescript@7.0.2)(use-sync-external-store@1.7.0(react@19.3.1))(zod@4.6.7))(@solana/kit@8.6.0(typescript@7.0.2))(@wallet-standard/base@1.1.1)(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.0(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.13(typescript@7.0.2)(zod@4.6.7))':
     dependencies:
       '@noble/hashes': 2.5.0
       '@scure/base': 2.5.1
@@ -8533,7 +8531,7 @@ snapshots:
       '@solana/kit': 8.6.0(typescript@7.0.2)
       '@wallet-standard/base': 1.1.1
       mipd: 0.0.7(typescript@7.0.2)
-      polkadot-api: 3.3.1(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2)
+      polkadot-api: 3.3.0(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2)
       viem: 2.58.13(typescript@7.0.2)(zod@4.6.7)
 
   '@lit-labs/ssr-dom-shim@1.6.0': {}
@@ -8789,53 +8787,53 @@ snapshots:
     dependencies:
       playwright: 1.66.0
 
-  '@polkadot-api/cli@0.22.6(esbuild@0.28.2)(supports-color@10.2.2)':
+  '@polkadot-api/cli@0.22.5(esbuild@0.28.2)(supports-color@10.2.2)':
     dependencies:
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
-      '@polkadot-api/codegen': 0.23.3
-      '@polkadot-api/ink-contracts': 0.7.3
+      '@polkadot-api/codegen': 0.23.2
+      '@polkadot-api/ink-contracts': 0.7.2
       '@polkadot-api/json-rpc-provider': 0.2.0
       '@polkadot-api/known-chains': 0.12.5
-      '@polkadot-api/metadata-compatibility': 0.7.3
-      '@polkadot-api/observable-client': 0.19.5(rxjs@7.8.2)
-      '@polkadot-api/sm-provider': 0.3.11(@polkadot-api/smoldot@0.4.10)
-      '@polkadot-api/smoldot': 0.4.10
-      '@polkadot-api/substrate-bindings': 0.21.3
+      '@polkadot-api/metadata-compatibility': 0.7.2
+      '@polkadot-api/observable-client': 0.19.4(rxjs@7.8.2)
+      '@polkadot-api/sm-provider': 0.3.10(@polkadot-api/smoldot@0.4.9)
+      '@polkadot-api/smoldot': 0.4.9
+      '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/substrate-client': 0.7.0
       '@polkadot-api/utils': 0.4.0
       '@polkadot-api/wasm-executor': 0.2.3
-      '@polkadot-api/ws-middleware': 0.4.3(rxjs@7.8.2)
+      '@polkadot-api/ws-middleware': 0.4.2(rxjs@7.8.2)
       '@polkadot-api/ws-provider': 0.9.2(rxjs@7.8.2)
       '@types/node': 26.6.12
       commander: 15.1.0
       execa: 10.2.1
       fs.promises.exists: 1.1.4
-      ora: 10.0.0
+      ora: 9.4.1
       read-pkg: 10.1.0
       rollup: 4.70.2
       rollup-plugin-esbuild: 6.2.1(esbuild@0.28.2)(rollup@4.70.2)(supports-color@10.2.2)
       rxjs: 7.8.2
       tsc-prog: 2.3.0(typescript@6.0.3)
       typescript: 6.0.3
-      write-package: 8.0.0
+      write-package: 7.2.0
     transitivePeerDependencies:
       - bufferutil
       - esbuild
       - supports-color
       - utf-8-validate
 
-  '@polkadot-api/codegen@0.23.3':
+  '@polkadot-api/codegen@0.23.2':
     dependencies:
-      '@polkadot-api/ink-contracts': 0.7.3
-      '@polkadot-api/metadata-builders': 0.15.3
-      '@polkadot-api/metadata-compatibility': 0.7.3
-      '@polkadot-api/substrate-bindings': 0.21.3
+      '@polkadot-api/ink-contracts': 0.7.2
+      '@polkadot-api/metadata-builders': 0.15.2
+      '@polkadot-api/metadata-compatibility': 0.7.2
+      '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/utils': 0.4.0
 
-  '@polkadot-api/ink-contracts@0.7.3':
+  '@polkadot-api/ink-contracts@0.7.2':
     dependencies:
-      '@polkadot-api/metadata-builders': 0.15.3
-      '@polkadot-api/substrate-bindings': 0.21.3
+      '@polkadot-api/metadata-builders': 0.15.2
+      '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/utils': 0.4.0
 
   '@polkadot-api/json-rpc-provider-proxy@0.4.1':
@@ -8856,41 +8854,30 @@ snapshots:
       '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/utils': 0.4.0
 
-  '@polkadot-api/merkleize-metadata@1.3.3':
-    dependencies:
-      '@polkadot-api/metadata-builders': 0.15.3
-      '@polkadot-api/substrate-bindings': 0.21.3
-      '@polkadot-api/utils': 0.4.0
-
   '@polkadot-api/metadata-builders@0.15.2':
     dependencies:
       '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/utils': 0.4.0
 
-  '@polkadot-api/metadata-builders@0.15.3':
+  '@polkadot-api/metadata-compatibility@0.7.2':
     dependencies:
-      '@polkadot-api/substrate-bindings': 0.21.3
-      '@polkadot-api/utils': 0.4.0
+      '@polkadot-api/metadata-builders': 0.15.2
+      '@polkadot-api/substrate-bindings': 0.21.2
 
-  '@polkadot-api/metadata-compatibility@0.7.3':
+  '@polkadot-api/observable-client@0.19.4(rxjs@7.8.2)':
     dependencies:
-      '@polkadot-api/metadata-builders': 0.15.3
-      '@polkadot-api/substrate-bindings': 0.21.3
-
-  '@polkadot-api/observable-client@0.19.5(rxjs@7.8.2)':
-    dependencies:
-      '@polkadot-api/metadata-builders': 0.15.3
-      '@polkadot-api/substrate-bindings': 0.21.3
+      '@polkadot-api/metadata-builders': 0.15.2
+      '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/substrate-client': 0.7.0
       '@polkadot-api/utils': 0.4.0
       rxjs: 7.8.2
 
-  '@polkadot-api/pjs-signer@0.9.1(rxjs@7.8.2)':
+  '@polkadot-api/pjs-signer@0.9.0(rxjs@7.8.2)':
     dependencies:
-      '@polkadot-api/metadata-builders': 0.15.3
-      '@polkadot-api/raw-tx-creator': 0.5.1(rxjs@7.8.2)
-      '@polkadot-api/signers-common': 0.4.1(rxjs@7.8.2)
-      '@polkadot-api/substrate-bindings': 0.21.3
+      '@polkadot-api/metadata-builders': 0.15.2
+      '@polkadot-api/raw-tx-creator': 0.5.0(rxjs@7.8.2)
+      '@polkadot-api/signers-common': 0.4.0(rxjs@7.8.2)
+      '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/tx-creator': 0.2.0(rxjs@7.8.2)
       '@polkadot-api/utils': 0.4.0
     transitivePeerDependencies:
@@ -8900,13 +8887,13 @@ snapshots:
     dependencies:
       '@polkadot-api/json-rpc-provider': 0.2.0
 
-  '@polkadot-api/raw-tx-creator@0.5.1(rxjs@7.8.2)':
+  '@polkadot-api/raw-tx-creator@0.5.0(rxjs@7.8.2)':
     dependencies:
       '@noble/hashes': 2.5.0
-      '@polkadot-api/merkleize-metadata': 1.3.3
-      '@polkadot-api/metadata-builders': 0.15.3
-      '@polkadot-api/signers-common': 0.4.1(rxjs@7.8.2)
-      '@polkadot-api/substrate-bindings': 0.21.3
+      '@polkadot-api/merkleize-metadata': 1.3.2
+      '@polkadot-api/metadata-builders': 0.15.2
+      '@polkadot-api/signers-common': 0.4.0(rxjs@7.8.2)
+      '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/tx-creator': 0.2.0(rxjs@7.8.2)
       '@polkadot-api/utils': 0.4.0
       rxjs: 7.8.2
@@ -8919,36 +8906,21 @@ snapshots:
       '@polkadot-api/utils': 0.4.0
       rxjs: 7.8.2
 
-  '@polkadot-api/signers-common@0.4.1(rxjs@7.8.2)':
-    dependencies:
-      '@polkadot-api/metadata-builders': 0.15.3
-      '@polkadot-api/substrate-bindings': 0.21.3
-      '@polkadot-api/tx-creator': 0.2.0(rxjs@7.8.2)
-      '@polkadot-api/utils': 0.4.0
-      rxjs: 7.8.2
-
-  '@polkadot-api/sm-provider@0.3.11(@polkadot-api/smoldot@0.4.10)':
+  '@polkadot-api/sm-provider@0.3.10(@polkadot-api/smoldot@0.4.9)':
     dependencies:
       '@polkadot-api/json-rpc-provider': 0.2.0
       '@polkadot-api/json-rpc-provider-proxy': 0.4.1
-      '@polkadot-api/smoldot': 0.4.10
+      '@polkadot-api/smoldot': 0.4.9
 
-  '@polkadot-api/smoldot@0.4.10':
+  '@polkadot-api/smoldot@0.4.9':
     dependencies:
       '@types/node': 26.6.12
-      smoldot: 3.9.0
+      smoldot: 3.7.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
   '@polkadot-api/substrate-bindings@0.21.2':
-    dependencies:
-      '@noble/hashes': 2.5.0
-      '@polkadot-api/utils': 0.4.0
-      '@scure/base': 2.5.1
-      scale-ts: 1.6.1
-
-  '@polkadot-api/substrate-bindings@0.21.3':
     dependencies:
       '@noble/hashes': 2.5.0
       '@polkadot-api/utils': 0.4.0
@@ -8979,12 +8951,12 @@ snapshots:
 
   '@polkadot-api/wasm-executor@0.2.3': {}
 
-  '@polkadot-api/ws-middleware@0.4.3(rxjs@7.8.2)':
+  '@polkadot-api/ws-middleware@0.4.2(rxjs@7.8.2)':
     dependencies:
       '@polkadot-api/json-rpc-provider': 0.2.0
       '@polkadot-api/json-rpc-provider-proxy': 0.4.1
       '@polkadot-api/raw-client': 0.3.0
-      '@polkadot-api/substrate-bindings': 0.21.3
+      '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/utils': 0.4.0
       rxjs: 7.8.2
 
@@ -10881,7 +10853,7 @@ snapshots:
 
   '@types/node-fetch@2.6.13':
     dependencies:
-      '@types/node': 18.19.130
+      '@types/node': 24.19.5
       form-data: 4.0.7
 
   '@types/node@18.19.130':
@@ -11673,8 +11645,6 @@ snapshots:
 
   chalk@5.6.2: {}
 
-  chalk@6.0.1: {}
-
   change-case-all@2.2.0:
     dependencies:
       change-case: 5.4.4
@@ -12462,6 +12432,10 @@ snapshots:
     dependencies:
       react-is: 16.13.1
 
+  hosted-git-info@7.0.2:
+    dependencies:
+      lru-cache: 10.4.3
+
   hosted-git-info@9.0.3:
     dependencies:
       lru-cache: 11.6.0
@@ -12828,6 +12802,8 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
+  lru-cache@10.4.3: {}
+
   lru-cache@11.6.0: {}
 
   lru-cache@5.1.1:
@@ -13031,6 +13007,12 @@ snapshots:
       util: 0.12.5
       vm-browserify: 1.1.2
 
+  normalize-package-data@6.0.2:
+    dependencies:
+      hosted-git-info: 7.0.2
+      semver: 7.8.6
+      validate-npm-package-license: 3.0.4
+
   normalize-package-data@8.0.0:
     dependencies:
       hosted-git-info: 9.0.3
@@ -13084,9 +13066,9 @@ snapshots:
     dependencies:
       mimic-function: 5.0.1
 
-  ora@10.0.0:
+  ora@9.4.1:
     dependencies:
-      chalk: 6.0.1
+      chalk: 5.6.2
       cli-cursor: 5.0.0
       cli-spinners: 3.4.0
       is-interactive: 2.0.0
@@ -13347,26 +13329,26 @@ snapshots:
 
   pngjs@5.0.0: {}
 
-  polkadot-api@3.3.1(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2):
+  polkadot-api@3.3.0(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2):
     dependencies:
-      '@polkadot-api/cli': 0.22.6(esbuild@0.28.2)(supports-color@10.2.2)
-      '@polkadot-api/ink-contracts': 0.7.3
+      '@polkadot-api/cli': 0.22.5(esbuild@0.28.2)(supports-color@10.2.2)
+      '@polkadot-api/ink-contracts': 0.7.2
       '@polkadot-api/json-rpc-provider': 0.2.0
       '@polkadot-api/known-chains': 0.12.5
       '@polkadot-api/logs-provider': 0.2.0
-      '@polkadot-api/metadata-builders': 0.15.3
-      '@polkadot-api/metadata-compatibility': 0.7.3
-      '@polkadot-api/observable-client': 0.19.5(rxjs@7.8.2)
-      '@polkadot-api/pjs-signer': 0.9.1(rxjs@7.8.2)
-      '@polkadot-api/raw-tx-creator': 0.5.1(rxjs@7.8.2)
-      '@polkadot-api/signers-common': 0.4.1(rxjs@7.8.2)
-      '@polkadot-api/sm-provider': 0.3.11(@polkadot-api/smoldot@0.4.10)
-      '@polkadot-api/smoldot': 0.4.10
-      '@polkadot-api/substrate-bindings': 0.21.3
+      '@polkadot-api/metadata-builders': 0.15.2
+      '@polkadot-api/metadata-compatibility': 0.7.2
+      '@polkadot-api/observable-client': 0.19.4(rxjs@7.8.2)
+      '@polkadot-api/pjs-signer': 0.9.0(rxjs@7.8.2)
+      '@polkadot-api/raw-tx-creator': 0.5.0(rxjs@7.8.2)
+      '@polkadot-api/signers-common': 0.4.0(rxjs@7.8.2)
+      '@polkadot-api/sm-provider': 0.3.10(@polkadot-api/smoldot@0.4.9)
+      '@polkadot-api/smoldot': 0.4.9
+      '@polkadot-api/substrate-bindings': 0.21.2
       '@polkadot-api/substrate-client': 0.7.0
       '@polkadot-api/tx-creator': 0.2.0(rxjs@7.8.2)
       '@polkadot-api/utils': 0.4.0
-      '@polkadot-api/ws-middleware': 0.4.3(rxjs@7.8.2)
+      '@polkadot-api/ws-middleware': 0.4.2(rxjs@7.8.2)
       '@polkadot-api/ws-provider': 0.9.2(rxjs@7.8.2)
       '@rx-state/core': 0.1.4(rxjs@7.8.2)
       rxjs: 7.8.2
@@ -13597,6 +13579,14 @@ snapshots:
       parse-json: 8.3.0
       type-fest: 5.10.0
       unicorn-magic: 0.4.1
+
+  read-pkg@9.0.1:
+    dependencies:
+      '@types/normalize-package-data': 2.4.4
+      normalize-package-data: 6.0.2
+      parse-json: 8.3.0
+      type-fest: 4.41.0
+      unicorn-magic: 0.1.0
 
   readable-stream@2.3.8:
     dependencies:
@@ -13909,7 +13899,7 @@ snapshots:
 
   smol-toml@1.9.1: {}
 
-  smoldot@3.9.0:
+  smoldot@3.7.0:
     dependencies:
       ws: 8.23.2
     transitivePeerDependencies:
@@ -13925,7 +13915,7 @@ snapshots:
     dependencies:
       atomic-sleep: 1.0.0
 
-  sort-keys@6.0.1:
+  sort-keys@5.1.0:
     dependencies:
       is-plain-obj: 4.1.0
 
@@ -14188,10 +14178,6 @@ snapshots:
     dependencies:
       tagged-tag: 1.0.0
 
-  type-fest@6.0.3:
-    dependencies:
-      tagged-tag: 1.0.0
-
   typed-array-buffer@1.0.3:
     dependencies:
       call-bound: 1.0.4
@@ -14250,6 +14236,8 @@ snapshots:
   unenv@2.0.0-rc.24:
     dependencies:
       pathe: 2.0.3
+
+  unicorn-magic@0.1.0: {}
 
   unicorn-magic@0.3.0: {}
 
@@ -14857,25 +14845,25 @@ snapshots:
       string-width: 7.2.0
       strip-ansi: 7.2.0
 
-  write-file-atomic@6.0.0:
+  write-file-atomic@5.0.1:
     dependencies:
       imurmurhash: 0.1.4
       signal-exit: 4.1.0
 
-  write-json-file@7.0.0:
+  write-json-file@6.0.0:
     dependencies:
       detect-indent: 7.0.2
       is-plain-obj: 4.1.0
-      sort-keys: 6.0.1
-      write-file-atomic: 6.0.0
+      sort-keys: 5.1.0
+      write-file-atomic: 5.0.1
 
-  write-package@8.0.0:
+  write-package@7.2.0:
     dependencies:
       deepmerge-ts: 8.0.2
-      read-pkg: 10.1.0
-      sort-keys: 6.0.1
-      type-fest: 6.0.3
-      write-json-file: 7.0.0
+      read-pkg: 9.0.1
+      sort-keys: 5.1.0
+      type-fest: 4.41.0
+      write-json-file: 6.0.0
 
   ws@7.5.15: {}
 
