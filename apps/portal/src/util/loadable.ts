@@ -13,9 +13,7 @@ import {
 } from "rxjs"
 
 export type Loadable<T> =
-	| { status: "loading" }
-	| { status: "success"; data: T }
-	| { status: "error"; error: unknown }
+	{ status: "loading" } | { status: "success"; data: T } | { status: "error"; error: unknown }
 
 export const LOADING: Loadable<never> = { status: "loading" }
 

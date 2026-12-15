@@ -12,11 +12,7 @@ type StakeProvider =
 	| "Subnet Staking"
 	| "Seek Staking"
 export type StakeProviderTypeId =
-	| "delegationSubtensor"
-	| "dappStaking"
-	| "nominationPool"
-	| "liquidStakingLido"
-	| "seekStaking"
+	"delegationSubtensor" | "dappStaking" | "nominationPool" | "liquidStakingLido" | "seekStaking"
 
 export type Provider = {
 	/** required for balances to be loaded for this provider's token in the account picker and portfolio totals sections */

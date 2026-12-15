@@ -19,8 +19,7 @@ const CLI_ENV_ALLOWLIST = [
 ] as const
 
 export type SourcemapPlan =
-	| { action: "skip"; reason: string }
-	| { action: "upload"; apiKey: string; release: string }
+	{ action: "skip"; reason: string } | { action: "upload"; apiKey: string; release: string }
 
 export const planSourcemapUpload = (
 	apiKey: string | undefined,
