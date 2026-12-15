@@ -1,10 +1,7 @@
 import type { SS58String, TxCallData } from "polkadot-api"
 
 export type ClaimPermission =
-	| "Permissioned"
-	| "PermissionlessCompound"
-	| "PermissionlessWithdraw"
-	| "PermissionlessAll"
+	"Permissioned" | "PermissionlessCompound" | "PermissionlessWithdraw" | "PermissionlessAll"
 
 const call = (name: string, args?: object): TxCallData => ({
 	type: "NominationPools",

@@ -3,11 +3,7 @@ import type { StatusIndicatorProps } from "@/ui/atoms/StatusIndicator"
 import { StatusIndicator } from "@/ui/atoms/StatusIndicator"
 
 export type StakeStatus =
-	| "earning_rewards"
-	| "waiting"
-	| "not_nominating"
-	| "not_earning_rewards"
-	| undefined
+	"earning_rewards" | "waiting" | "not_nominating" | "not_earning_rewards" | undefined
 
 export type StakeStatusIndicatorProps = Omit<StatusIndicatorProps, "status"> & {
 	status?: StakeStatus
