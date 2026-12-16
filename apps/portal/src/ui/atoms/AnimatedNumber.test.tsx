@@ -1,4 +1,5 @@
 import { act, render } from "@testing-library/react"
+import { Suspense } from "react"
 import { afterAll, describe, expect, it, vi } from "vitest"
 import { AnimatedNumber } from "./AnimatedNumber"
 
@@ -26,6 +27,32 @@ describe("AnimatedNumber", () => {
 		expect(Number(container.textContent)).toBeGreaterThan(20)
 		await advance(350)
 		expect(container.textContent).toBe("20")
+	})
+
+	it("keeps a settled balance when loading finishes", async () => {
+		const pending = new Promise(() => {})
+		const Balance = ({ loading }: { loading: boolean }) => {
+			if (loading) throw pending
+			return <AnimatedNumber end={512.34} decimals={2} />
+		}
+		const view = (loading: boolean) => (
+			<Suspense fallback="Loading">
+				<Balance loading={loading} />
+			</Suspense>
+		)
+		const { container, rerender } = render(view(false))
+		await advance(450)
+		expect(container.textContent).toBe("512.34")
+		rerender(view(true))
+		expect(container.textContent).toContain("Loading")
+		rerender(view(false))
+		expect(container.textContent).toBe("512.34")
+	})
+
+	it("omits the minus sign when the default format rounds to zero", async () => {
+		const { container } = render(<AnimatedNumber end={-0.001} decimals={2} />)
+		await advance(450)
+		expect(container.textContent).toBe("0.00")
 	})
 
 	it("replays in the new currency even when the amount is unchanged", async () => {
