@@ -29,24 +29,35 @@ describe("AnimatedNumber", () => {
 		expect(container.textContent).toBe("20")
 	})
 
-	it("keeps a settled balance when loading finishes", async () => {
+	it("keeps settled balances and shows the latest currency after loading", async () => {
 		const pending = new Promise(() => {})
-		const Balance = ({ loading }: { loading: boolean }) => {
-			if (loading) throw pending
-			return <AnimatedNumber end={512.34} decimals={2} />
+		const Balances = ({ currency }: { currency: string | null }) => {
+			if (!currency) throw pending
+			const format = (value: number) => currency + value.toFixed(2)
+			return (
+				<>
+					<AnimatedNumber end={512.34} decimals={2} />
+					<AnimatedNumber end={0} formatter={format} />
+					<AnimatedNumber animate={false} end={123} formatter={format} />
+				</>
+			)
 		}
-		const view = (loading: boolean) => (
+		const view = (currency: string | null) => (
 			<Suspense fallback="Loading">
-				<Balance loading={loading} />
+				<Balances currency={currency} />
 			</Suspense>
 		)
-		const { container, rerender } = render(view(false))
+		const { getByText, rerender } = render(view("$"))
 		await advance(450)
-		expect(container.textContent).toBe("512.34")
-		rerender(view(true))
-		expect(container.textContent).toContain("Loading")
-		rerender(view(false))
-		expect(container.textContent).toBe("512.34")
+		getByText("512.34")
+		getByText("$0.00")
+		getByText("$123.00")
+		rerender(view(null))
+		getByText("Loading")
+		rerender(view("€"))
+		getByText("512.34")
+		getByText("€0.00")
+		getByText("€123.00")
 	})
 
 	it("omits the minus sign when the default format rounds to zero", async () => {

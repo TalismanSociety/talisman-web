@@ -1,5 +1,5 @@
-import { animate as count, motion, useMotionValue, useTransform } from "motion/react"
-import { useLayoutEffect, useMemo, useRef } from "react"
+import { animate as count, useMotionValue } from "motion/react"
+import { useCallback, useLayoutEffect, useMemo, useRef } from "react"
 
 export type AnimatedNumberProps = {
 	start?: number
@@ -60,6 +60,16 @@ export const AnimatedNumber = ({
 		return () => animation.stop()
 	}, [animate, end, start, format, value])
 
-	const text = useTransform(value, (current) => format(Number(current.toFixed(decimals))))
-	return <motion.span>{text}</motion.span>
+	const display = useCallback(
+		(element: HTMLSpanElement | null) => {
+			if (!element) return
+			const update = (current: number) => {
+				element.textContent = format(Number(current.toFixed(decimals)))
+			}
+			update(value.get())
+			return value.on("change", update)
+		},
+		[value, format, decimals]
+	)
+	return <span ref={display} />
 }
