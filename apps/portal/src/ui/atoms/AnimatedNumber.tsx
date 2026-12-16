@@ -1,37 +1,75 @@
-import { useEffect, useMemo, useState } from "react"
-import type { CountUpProps } from "react-countup"
-import CountUp from "react-countup"
+import { animate as count, useMotionValue } from "motion/react"
+import { useCallback, useLayoutEffect, useMemo, useRef } from "react"
 
-export type AnimatedNumberProps = Pick<CountUpProps, "start" | "end"> & {
+export type AnimatedNumberProps = {
+	start?: number
+	end: number
 	animate?: boolean
 	decimals?: number
-	formatter?: CountUpProps["formattingFn"] | Intl.NumberFormat
+	formatter?: ((value: number) => string) | Intl.NumberFormat
 }
 
-export const AnimatedNumber = ({ animate = true, ...props }: AnimatedNumberProps) => {
-	// IMPORTANT: countup has a bug where not explicitly re-render on formatting function change may reset number to 0
-	const [key, setKey] = useState(0)
+const duration = 0.4
+const largeChangeThreshold = 999
+const easedAmount = 333
+const easeOutExpo = (progress: number) => (1 - 2 ** (-10 * progress)) * (1024 / 1023)
 
-	const formatter = useMemo(() => {
-		if (props.formatter === undefined) {
+export const AnimatedNumber = ({
+	start = 0,
+	end,
+	animate = true,
+	decimals = 0,
+	formatter,
+}: AnimatedNumberProps) => {
+	const value = useMotionValue(animate ? start : end)
+	const format = useMemo(() => {
+		if (typeof formatter === "function") return formatter
+		return (
+			formatter ??
+			new Intl.NumberFormat("en-US", {
+				signDisplay: "negative",
+				minimumFractionDigits: decimals,
+				maximumFractionDigits: decimals,
+			})
+		).format
+	}, [formatter, decimals])
+
+	const previous = useRef({ start, format })
+
+	useLayoutEffect(() => {
+		if (previous.current.start !== start || previous.current.format !== format) {
+			previous.current = { start, format }
+			value.jump(start)
+		}
+
+		if (!animate) {
+			value.jump(end)
 			return
 		}
 
-		return props.formatter instanceof Intl.NumberFormat
-			? props.formatter.format.bind(props.formatter)
-			: props.formatter
-	}, [props.formatter])
+		const delta = end - value.get()
+		if (!delta) return
 
-	useEffect(() => setKey((x) => x + 1), [formatter])
+		const animation =
+			Math.abs(delta) > largeChangeThreshold
+				? count(value, [value.get(), end - Math.sign(delta) * easedAmount, end], {
+						duration,
+						ease: ["linear", easeOutExpo],
+					})
+				: count(value, end, { duration, ease: easeOutExpo })
+		return () => animation.stop()
+	}, [animate, end, start, format, value])
 
-	return (
-		<CountUp
-			key={key}
-			start={animate ? 0 : props.end}
-			duration={0.4}
-			preserveValue
-			formattingFn={formatter}
-			{...props}
-		/>
+	const display = useCallback(
+		(element: HTMLSpanElement | null) => {
+			if (!element) return
+			const update = (current: number) => {
+				element.textContent = format(Number(current.toFixed(decimals)))
+			}
+			update(value.get())
+			return value.on("change", update)
+		},
+		[value, format, decimals]
 	)
+	return <span ref={display} />
 }
