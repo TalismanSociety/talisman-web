@@ -1,11 +1,19 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+import { loadConfigFromFile } from "vite"
 import { describe, expect, it } from "vitest"
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8")
 const rootScripts = JSON.parse(read("../../../package.json")).scripts
 const portalScripts = JSON.parse(read("../package.json")).scripts
-const viteConfig = read("../vite.config.ts")
+
+const loaded = await loadConfigFromFile(
+	{ command: "build", mode: "production" },
+	fileURLToPath(new URL("../vite.config.ts", import.meta.url))
+)
+if (!loaded) throw new Error("Missing Portal Vite config")
+const viteConfig = loaded.config
 
 describe("build scripts", () => {
 	it("builds the Worker, which Workers Builds deploys with build:portal, with frame-ancestors", () => {
@@ -23,21 +31,28 @@ describe("build scripts", () => {
 		expect(rootScripts["build:portal"]).toMatch(/^VITE_APP_COMMIT=\$\{WORKERS_CI_COMMIT_SHA:-\} /)
 	})
 
-	it("hides the client's maps at the top level, the option vite:css-post reads", () => {
-		expect(viteConfig).toMatch(/^\tbuild: \{ sourcemap: "hidden"[,}]/m)
-		expect(viteConfig).not.toMatch(/client: \{ build: \{[^\n]*sourcemap/)
+	const client = viteConfig.environments?.["client"]
+	const worker = viteConfig.environments?.["ssr"]
+
+	it("hides client source maps and keeps the Worker's maps linked", () => {
+		expect(viteConfig.build?.sourcemap).toBe("hidden")
+		expect(client?.build?.sourcemap).toBeUndefined()
+		expect(worker?.build?.sourcemap).toBe(true)
 	})
 
-	it("keeps the Worker's maps linked as the Cloudflare plugin emits them without a root sourcemap", () => {
-		expect(viteConfig).toMatch(/^\t\tssr: \{ build: \{ sourcemap: true \} \},$/m)
+	it("keeps Vite 7's browser floor for JS and CSS and leaves the Worker target to Cloudflare", () => {
+		const browserFloor = ["chrome107", "edge107", "firefox104", "safari16"]
+		expect(client?.build?.target).toEqual(browserFloor)
+		expect(viteConfig.build?.cssTarget).toEqual(browserFloor)
+		expect(viteConfig.build?.target).toBeUndefined()
+		expect(worker?.build?.target).toBeUndefined()
 	})
 
-	it("keeps vite 7's browser floor for the client's JS, and for CSS at the top level the minifier reads, leaving the Worker on the Cloudflare plugin's target", () => {
-		expect(viteConfig).toContain(
-			'const viteSevenBrowserFloor = ["chrome107", "edge107", "firefox104", "safari16"]'
-		)
-		expect(viteConfig).toMatch(/^\t\tclient: \{ build: \{ target: viteSevenBrowserFloor \} \},$/m)
-		expect(viteConfig).toMatch(/^\tbuild: \{[^\n]*cssTarget: viteSevenBrowserFloor/m)
-		expect(viteConfig).not.toMatch(/^\tbuild: \{[^\n]*\btarget:/m)
+	it("provides Buffer only to browser dependencies in development and production", () => {
+		const inject = client?.build?.rolldownOptions?.transform?.inject
+		expect(inject?.["Buffer"]).toEqual([expect.stringMatching(/buffer[/\\]index\.js$/), "Buffer"])
+		expect(client?.optimizeDeps?.rolldownOptions?.transform?.inject).toEqual(inject)
+		expect(viteConfig.build?.rolldownOptions?.transform?.inject).toBeUndefined()
+		expect(worker?.build?.rolldownOptions?.transform?.inject).toBeUndefined()
 	})
 })
