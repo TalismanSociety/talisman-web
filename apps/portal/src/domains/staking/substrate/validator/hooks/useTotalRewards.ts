@@ -1,5 +1,4 @@
 import { bind } from "@react-rxjs/core"
-import request from "graphql-request"
 import { catchError, defer, map, of } from "rxjs"
 import type { Account } from "@/domains/accounts/accounts"
 import { useChain } from "@/domains/chains/chains"
@@ -7,10 +6,11 @@ import { assertChain } from "@/domains/chains/utils"
 import { graphql } from "@/generated/gql/nova/gql"
 import { encodeAnyAddress } from "@/util/addresses"
 import { Decimal } from "@/util/Decimal"
+import { requestGraphql } from "@/util/requestGraphql"
 
 const fetchTotalValidatorRewards = async (indexerUrl: string | undefined, address: string) => {
 	if (!indexerUrl) throw new Error("No indexer for validator staking rewards")
-	const response = await request(
+	const response = await requestGraphql(
 		indexerUrl,
 		graphql(`
             query ValidatorStakingReward($address: String!) {

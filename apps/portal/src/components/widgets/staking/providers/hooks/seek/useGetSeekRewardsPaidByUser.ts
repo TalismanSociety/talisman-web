@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query"
-import request from "graphql-request"
 import { useMemo } from "react"
 
 import { useTokenPriceLoadable } from "@/domains/balances/token-rates"
 import { DECIMALS, SEEK_TICKER, SEEK_TOKEN_ID } from "@/domains/staking/seek/constants"
 import { Decimal } from "@/util/Decimal"
 import { loadableData } from "@/util/loadable"
+import { requestGraphql } from "@/util/requestGraphql"
 
 export const SEEK_REWARDS_PAID_BY_USER_QUERY_KEY = "seekRewardsPaidByUser"
 
@@ -37,7 +37,7 @@ const GET_SEEK_USER_QUERY = `
 
 const fetchSeekUserData = async (userId: string): Promise<SeekUser | null> => {
 	try {
-		const response = await request<SeekUserResponse>(
+		const response = await requestGraphql<SeekUserResponse>(
 			import.meta.env.VITE_SEEK_STAKE_INDEXER,
 			GET_SEEK_USER_QUERY,
 			{
