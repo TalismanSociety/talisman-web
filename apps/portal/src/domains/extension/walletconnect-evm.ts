@@ -22,7 +22,13 @@ import {
 	switchMap,
 	tap,
 } from "rxjs"
-import { type Address, getAddress, isAddress, SwitchChainError } from "viem"
+import {
+	type Address,
+	getAddress,
+	isAddress,
+	MethodNotSupportedRpcError,
+	SwitchChainError,
+} from "viem"
 import { type LiveWalletConnectWallet, walletConnectWallet$ } from "./kheopskit"
 
 export const walletConnectConnectorId = "walletConnect"
@@ -140,11 +146,16 @@ const eip1193Of = (provider: Provider, requestedChainId?: number) => {
 			) {
 				if (requestedChainId !== undefined && chainId !== requestedChainId)
 					throw new Error("WalletConnect chain changed before signing")
+				const grants = sessionAccountsOf(provider, args.method)
+				if (args.method === "wallet_sendTransaction" && grants.length === 0)
+					throw new MethodNotSupportedRpcError(new Error("WalletConnect method not approved"), {
+						method: args.method,
+					})
 				const signer = signerOf(args)
 				if (
 					typeof signer !== "string" ||
 					!isAddress(signer) ||
-					!sessionAccountsOf(provider, args.method).some(
+					!grants.some(
 						(account) => account.chainId === chainId && account.address === getAddress(signer)
 					)
 				)

@@ -197,7 +197,7 @@ describe("one WalletConnect pairing for Substrate and Ethereum", () => {
 		})
 		await expect(
 			sendTransaction(config, { to: otherEvmAddress, chainId: MAINNET })
-		).rejects.toThrow("did not approve")
+		).rejects.toThrow("Invalid params")
 		expect(walletConnectRequests.some(({ method }) => method === "wallet_sendTransaction")).toBe(
 			false
 		)
