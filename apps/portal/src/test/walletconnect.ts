@@ -35,18 +35,18 @@ class FakeProvider extends EventEmitter implements WalletConnectProvider {
 		walletConnectRequests.push({ ...args, chain })
 		if (unresponsive) throw new Error("The fake WalletConnect wallet does not answer")
 		if (args.method === "eth_chainId") return defaultChainId
-		if (args.method === "wallet_switchEthereumChain" && Array.isArray(args.params)) {
-			defaultChainId = Number(args.params[0].chainId)
-			this.emit("chainChanged", String(defaultChainId))
-			this.emit(
-				"accountsChanged",
-				this.session?.namespaces["eip155"]?.accounts
-					?.filter((account) => account.startsWith(`eip155:${defaultChainId}:`))
-					.map((account) => account.split(":")[2])
-			)
-			return null
-		}
 		return `0x${"5".repeat(130)}`
+	}
+
+	setDefaultChain(chain: string) {
+		defaultChainId = Number(chain.split(":")[1])
+		this.emit("chainChanged", String(defaultChainId))
+		this.emit(
+			"accountsChanged",
+			this.session?.namespaces["eip155"]?.accounts
+				?.filter((account) => account.startsWith(`eip155:${defaultChainId}:`))
+				.map((account) => account.split(":")[2])
+		)
 	}
 
 	async disconnect() {

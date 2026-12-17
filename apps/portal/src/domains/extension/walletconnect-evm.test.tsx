@@ -260,6 +260,23 @@ describe("one WalletConnect pairing for Substrate and Ethereum", () => {
 		expect(evmAddresses()).toEqual([otherEvmAddress])
 	})
 
+	it("switches locally to a chain added by a session update", async () => {
+		const { pairWalletConnect, updateEthereumAccounts, walletConnectRequests } = await loadPortal()
+		pairWalletConnect({
+			walletName: "Nova Wallet",
+			addresses: [],
+			evm: { accounts: [on(MAINNET)] },
+		})
+		await vi.waitFor(() => expect(evmAddresses()).toEqual([evmAddress]))
+		updateEthereumAccounts([on(MAINNET), on(MOONBEAM, otherEvmAddress)])
+		await switchChain(config, { chainId: MOONBEAM })
+		expect(getConnection(config).chainId).toBe(MOONBEAM)
+		expect(evmAddresses()).toEqual([otherEvmAddress])
+		expect(
+			walletConnectRequests.some(({ method }) => method === "wallet_switchEthereumChain")
+		).toBe(false)
+	})
+
 	it("drops the Ethereum connection when the wallet withdraws the current chain's accounts", async () => {
 		const { pairWalletConnect, updateEthereumAccounts } = await loadPortal()
 		pairWalletConnect({

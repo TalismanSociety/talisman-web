@@ -122,15 +122,11 @@ const connectionTracking$ = injectedWallets$.pipe(
 	)
 )
 
-const connectionErrors$ = kheopskit$.pipe(
-	mergeMap(({ wallets }) =>
-		wallets.flatMap((wallet) => (!wallet.isPlaceholder && wallet.error ? [wallet] : []))
-	),
+const connectionErrors$ = injectedWallets$.pipe(
+	mergeMap((wallets) => wallets.filter((wallet) => wallet.error)),
 	distinct((wallet) => wallet.error),
 	tap((wallet) => {
-		toast.error(
-			isWalletConnectWallet(wallet) ? "WalletConnect failed to open" : "Wallet connection declined"
-		)
+		toast.error("Wallet connection declined")
 		console.error(wallet.error)
 	})
 )

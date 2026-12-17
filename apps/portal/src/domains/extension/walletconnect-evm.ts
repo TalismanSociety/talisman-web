@@ -22,7 +22,7 @@ import {
 	switchMap,
 	tap,
 } from "rxjs"
-import { type Address, getAddress, isAddress, numberToHex, SwitchChainError } from "viem"
+import { type Address, getAddress, isAddress, SwitchChainError } from "viem"
 import { type LiveWalletConnectWallet, walletConnectWallet$ } from "./kheopskit"
 
 export const walletConnectConnectorId = "walletConnect"
@@ -126,8 +126,9 @@ const eip1193Of = (provider: Provider, requestedChainId?: number) => {
 	const topic = provider.session?.topic
 	return {
 		request: async (args: RequestArguments) => {
-			const chainId = await chainIdOf(provider)
 			if (!topic || provider.session?.topic !== topic) throw new ProviderNotFoundError()
+			const chainId = await chainIdOf(provider)
+			if (provider.session?.topic !== topic) throw new ProviderNotFoundError()
 			if (
 				args.method.startsWith("eth_sign") ||
 				[
@@ -197,10 +198,7 @@ export const walletConnectEvm = () =>
 					throw new SwitchChainError(
 						new Error(`${wallet?.name} did not approve ${chain.name} for this session`)
 					)
-				await provider.request(
-					{ method: "wallet_switchEthereumChain", params: [{ chainId: numberToHex(chainId) }] },
-					`eip155:${chainId}`
-				)
+				provider.setDefaultChain(`eip155:${chainId}`)
 				config.emitter.emit("change", await requireConnection())
 				return chain
 			},
