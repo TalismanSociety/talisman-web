@@ -586,7 +586,7 @@ describe("substrate wallet connection", () => {
 				version: "1.0.0",
 				enable: async () => ({
 					accounts: {
-						get: async () => [],
+						get: async () => [alice],
 						subscribe: () => {
 							throw new Error("Bridge stopped")
 						},
@@ -635,21 +635,20 @@ describe("substrate wallet connection", () => {
 		expect(await harness.signingAccountFor({ address: bob.address })).toBeUndefined()
 	})
 
-	it("forgets a wallet whose connection the user declined and says so", async () => {
-		remember("polkadot:talisman")
-		const talisman = createFakePolkadotExtension({
-			name: "talisman",
-			accounts: [],
-			enable: "reject",
-		})
-		harness = await load()
-
-		await vi.waitFor(() => expect(harness.initialised()).toBe(true), { timeout: 2_000 })
-		expect(talisman.enableCalls()).toEqual(["Talisman"])
-		expect(toast.error.mock.calls).toEqual([["Wallet connection declined"]])
-		expect(harness.remembered()).toEqual([])
-		expect(harness.accounts()).toEqual([])
-	})
+	it.each(["reject", "resolve"] as const)(
+		"forgets a remembered wallet that grants no access on reconnect (%s)",
+		async (enable) => {
+			cacheTalismanListing(alice.address, alice.name)
+			const talisman = createFakePolkadotExtension({ name: "talisman", accounts: [], enable })
+			harness = await load()
+			await vi.waitFor(() => expect(harness.remembered()).toEqual([]))
+			expect(talisman.enableCalls()).toEqual(["Talisman"])
+			expect(toast.error).not.toHaveBeenCalled()
+			expect(harness.connected()).toEqual([])
+			expect(harness.accounts()).toEqual([])
+			expect(await harness.signingAccountFor({ address: alice.address })).toBeUndefined()
+		}
+	)
 
 	it("asks and warns once when the lifecycle is subscribed again", async () => {
 		const talisman = createFakePolkadotExtension({

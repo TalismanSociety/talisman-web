@@ -1,4 +1,3 @@
-import type { AppKit } from "@reown/appkit/core"
 import {
 	ChainNotConfiguredError,
 	type Config,
@@ -7,6 +6,7 @@ import {
 	createConnector,
 	ProviderNotFoundError,
 } from "@wagmi/core"
+import type { RequestArguments, UniversalProvider } from "@walletconnect/universal-provider"
 import {
 	combineLatest,
 	concatMap,
@@ -22,29 +22,22 @@ import {
 	switchMap,
 	tap,
 } from "rxjs"
-import { type Address, getAddress, isAddress, SwitchChainError } from "viem"
+import {
+	type Address,
+	getAddress,
+	isAddress,
+	MethodNotSupportedRpcError,
+	SwitchChainError,
+} from "viem"
 import { type LiveWalletConnectWallet, walletConnectWallet$ } from "./kheopskit"
-import { toEvmWalletConnectNetwork } from "./walletconnect"
 
 export const walletConnectConnectorId = "walletConnect"
 
-type RequestArguments = { method: string; params?: unknown }
+type Provider = InstanceType<typeof UniversalProvider>
 
 type SessionEvent = {
 	topic: string
 	params: { chainId: string; event: { name: string; data: unknown } }
-}
-
-type UniversalProvider = {
-	session?: { topic: string; namespaces: Record<string, { accounts?: string[] }> }
-	client: {
-		on(event: "session_event", listener: (event: SessionEvent) => void): void
-		off(event: "session_event", listener: (event: SessionEvent) => void): void
-	}
-	request(args: RequestArguments, chain: `eip155:${number}`): Promise<unknown>
-	setDefaultChain(chain: `eip155:${number}`): void
-	on(event: string, listener: () => void): void
-	off(event: string, listener: () => void): void
 }
 
 type SessionAccount = { chainId: number; address: Address }
@@ -52,28 +45,28 @@ type SessionAccount = { chainId: number; address: Address }
 type EvmConnection = { chainId: number; accounts: readonly Address[] }
 
 const parseEip155Account = (caip10: string): SessionAccount[] => {
-	const [namespace, chainId, address] = caip10.split(":")
-	return namespace === "eip155" && address !== undefined && isAddress(address)
+	const [, chainId, address] = /^eip155:([1-9]\d*):(0x[\da-fA-F]{40})$/.exec(caip10) ?? []
+	return chainId && Number.isSafeInteger(Number(chainId)) && address && isAddress(address)
 		? [{ chainId: Number(chainId), address: getAddress(address) }]
 		: []
 }
 
 const providerOf = (wallet: LiveWalletConnectWallet | undefined) =>
-	wallet?.platforms.includes("ethereum")
-		? wallet.appKit.getProvider<UniversalProvider>("eip155")
-		: undefined
+	wallet?.platforms.includes("ethereum") ? (wallet.provider as Provider) : undefined
 
-const sessionAccountsOf = (provider: UniversalProvider) =>
-	(provider.session?.namespaces["eip155"]?.accounts ?? []).flatMap(parseEip155Account)
+const sessionAccountsOf = (provider: Provider, method?: string) =>
+	Object.values(provider.session?.namespaces ?? {})
+		.filter((namespace) => !method || namespace.methods?.includes(method))
+		.flatMap((namespace) => (namespace.accounts ?? []).flatMap(parseEip155Account))
 
-const selectedAccounts = new WeakMap<UniversalProvider, { topic: string; addresses: Address[] }>()
+const selectedAccounts = new WeakMap<Provider, { topic: string; addresses: Address[] }>()
 
-const isEvmAccountSelection = (provider: UniversalProvider, { topic, params }: SessionEvent) =>
+const isEvmAccountSelection = (provider: Provider, { topic, params }: SessionEvent) =>
 	topic === provider.session?.topic &&
 	params.event.name === "accountsChanged" &&
 	params.chainId.startsWith("eip155:")
 
-const selectAccounts = (provider: UniversalProvider, event: SessionEvent) => {
+const selectAccounts = (provider: Provider, event: SessionEvent) => {
 	if (!isEvmAccountSelection(provider, event)) return
 	const { data } = event.params.event
 	const addresses = (Array.isArray(data) ? data : [])
@@ -83,7 +76,7 @@ const selectAccounts = (provider: UniversalProvider, event: SessionEvent) => {
 	selectedAccounts.set(provider, { topic: event.topic, addresses })
 }
 
-const preferSelected = (provider: UniversalProvider, approved: Address[]) => {
+const preferSelected = (provider: Provider, approved: Address[]) => {
 	const selection = selectedAccounts.get(provider)
 	const selected =
 		selection && selection.topic === provider.session?.topic
@@ -92,13 +85,13 @@ const preferSelected = (provider: UniversalProvider, approved: Address[]) => {
 	return selected.length > 0 ? selected : approved
 }
 
-const chainIdOf = async (provider: UniversalProvider) => {
+const chainIdOf = async (provider: Provider) => {
 	const [anyAccount] = sessionAccountsOf(provider)
 	if (!anyAccount) throw new ProviderNotFoundError()
 	return Number(await provider.request({ method: "eth_chainId" }, `eip155:${anyAccount.chainId}`))
 }
 
-const connectionOf = async (provider: UniversalProvider): Promise<EvmConnection | undefined> => {
+const connectionOf = async (provider: Provider): Promise<EvmConnection | undefined> => {
 	const sessionAccounts = sessionAccountsOf(provider)
 	if (sessionAccounts.length === 0) return undefined
 	const chainId = await chainIdOf(provider)
@@ -128,10 +121,56 @@ const requireConnection = async () => {
 	return connection
 }
 
-const eip1193Of = (provider: UniversalProvider) => ({
-	request: async (args: RequestArguments) =>
-		provider.request(args, `eip155:${await chainIdOf(provider)}`),
-})
+const signerOf = ({ method, params }: RequestArguments): unknown => {
+	const [first, second] = Array.isArray(params) ? params : []
+	if (method === "personal_sign") return second
+	if (method === "eth_sign" || method.startsWith("eth_signTypedData")) return first
+	return first?.from
+}
+
+const eip1193Of = (provider: Provider, requestedChainId?: number) => {
+	const topic = provider.session?.topic
+	return {
+		request: async (args: RequestArguments) => {
+			if (!topic || provider.session?.topic !== topic) throw new ProviderNotFoundError()
+			const chainId = await chainIdOf(provider)
+			if (provider.session?.topic !== topic) throw new ProviderNotFoundError()
+			if (
+				args.method.startsWith("eth_sign") ||
+				[
+					"eth_sendTransaction",
+					"wallet_sendTransaction",
+					"personal_sign",
+					"wallet_sendCalls",
+				].includes(args.method)
+			) {
+				if (requestedChainId !== undefined && chainId !== requestedChainId)
+					throw new Error("WalletConnect chain changed before signing")
+				const signer = signerOf(args)
+				if (
+					typeof signer !== "string" ||
+					!isAddress(signer) ||
+					!sessionAccountsOf(provider, args.method).some(
+						(account) => account.chainId === chainId && account.address === getAddress(signer)
+					)
+				) {
+					const error = new Error(
+						"WalletConnect did not approve this account and method on the current chain"
+					)
+					if (args.method === "wallet_sendTransaction")
+						throw new MethodNotSupportedRpcError(error, { method: args.method })
+					throw error
+				}
+				return provider.client.request({
+					topic,
+					chainId: `eip155:${chainId}`,
+					request: { method: args.method, params: args.params },
+				})
+			}
+			return provider.request(args, `eip155:${chainId}`)
+		},
+	}
+}
 
 const announceChange = async (emitter: Connector["emitter"]) => {
 	const provider = providerOf(await currentWallet())
@@ -163,7 +202,7 @@ export const walletConnectEvm = () =>
 			},
 			getAccounts: async () => (await requireConnection()).accounts,
 			getChainId: async () => chainIdOf(await requireProvider()),
-			getProvider: async () => eip1193Of(await requireProvider()),
+			getProvider: async ({ chainId } = {}) => eip1193Of(await requireProvider(), chainId),
 			isAuthorized: async () => false,
 			async switchChain({ chainId }) {
 				const chain = config.chains.find(({ id }) => id === chainId)
@@ -174,9 +213,6 @@ export const walletConnectEvm = () =>
 					throw new SwitchChainError(
 						new Error(`${wallet?.name} did not approve ${chain.name} for this session`)
 					)
-				const appKit = wallet?.appKit as unknown as Pick<AppKit, "switchNetwork">
-				await appKit.switchNetwork(toEvmWalletConnectNetwork(chain))
-				// AppKit moves the provider's default chain only while eip155 is its active namespace.
 				provider.setDefaultChain(`eip155:${chainId}`)
 				config.emitter.emit("change", await requireConnection())
 				return chain
@@ -197,7 +233,7 @@ const sessionEvents = [
 	"disconnect",
 ] as const
 
-const sessionChanges$ = (provider: UniversalProvider) =>
+const sessionChanges$ = (provider: Provider) =>
 	new Observable<void>((subscriber) => {
 		const next = () => subscriber.next()
 		const onSessionEvent = (event: SessionEvent) => {
@@ -212,7 +248,7 @@ const sessionChanges$ = (provider: UniversalProvider) =>
 		}
 	})
 
-const liveConnectionOf$ = (provider: UniversalProvider | undefined) =>
+const liveConnectionOf$ = (provider: Provider | undefined) =>
 	provider
 		? sessionChanges$(provider).pipe(
 				startWith(undefined),

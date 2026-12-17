@@ -1,4 +1,4 @@
-import { getWalletAccountId, KheopskitError } from "@kheopskit/core"
+import { getWalletAccountId } from "@kheopskit/core"
 import { createFakePolkadotExtension } from "@kheopskit/core/testing"
 import { filter, firstValueFrom } from "rxjs"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
@@ -54,15 +54,43 @@ describe("substrate wallets over WalletConnect", () => {
 		const signing = await harness.waitForSigningAccount(walletAccountId)
 		expect(signing?.account.txCreator).toBeTypeOf("function")
 		expect(signing?.pjsSigner).toBeUndefined()
+		const { provider } = await walletConnectWallet()
+		const request = vi.spyOn(provider.client, "request")
+		await expect(signing?.account.signRaw("0x00")).rejects.toThrow("cannot sign")
+		expect(request).toHaveBeenCalledWith({
+			topic: provider.session?.topic,
+			chainId: "polkadot:68d56f15f85d3136970ec16946040bc1",
+			request: {
+				method: "polkadot_signMessage",
+				params: { address: bob.address, message: "0x00" },
+			},
+		})
 	})
 
-	it("toasts when the WalletConnect modal fails to open", async () => {
-		vi.spyOn(console, "error").mockImplementation(() => undefined)
-		const { failWalletConnectModal } = await loadWithWalletConnect()
-
-		failWalletConnectModal(new KheopskitError("CONNECT_FAILED", "AppKit failed to open"))
-
-		await vi.waitFor(() => expect(toast.error).toHaveBeenCalledWith("WalletConnect failed to open"))
-		expect(toast.error).toHaveBeenCalledTimes(1)
+	it("reports a declined pairing and lets the user retry or cancel", async () => {
+		const { rejectPairing, pairWalletConnect } = await loadWithWalletConnect()
+		const { portalWalletConnect } = await import("./walletconnect")
+		const wallet = await walletConnectWallet()
+		const subscription = portalWalletConnect.pairing$.subscribe()
+		await wallet.connect()
+		const pairing = () => firstValueFrom(portalWalletConnect.pairing$)
+		expect(await pairing()).toMatchObject({ status: "pending" })
+		rejectPairing()
+		const error = await firstValueFrom(
+			portalWalletConnect.pairing$.pipe(filter((state) => state?.status === "error"))
+		)
+		expect(error.reason).toBe("rejected")
+		error.retry()
+		const pending = await pairing()
+		expect(pending?.status).toBe("pending")
+		pending?.cancel()
+		expect(await pairing()).toBeNull()
+		pairWalletConnect({ walletName: "Late wallet", addresses: [bob.address] })
+		await vi.waitFor(async () =>
+			expect((await walletConnectWallet()).provider.session).toBeUndefined()
+		)
+		expect(harness.accounts()).toEqual([])
+		expect(toast.error).not.toHaveBeenCalled()
+		subscription.unsubscribe()
 	})
 })
