@@ -146,22 +146,26 @@ const eip1193Of = (provider: Provider, requestedChainId?: number) => {
 			) {
 				if (requestedChainId !== undefined && chainId !== requestedChainId)
 					throw new Error("WalletConnect chain changed before signing")
-				const grants = sessionAccountsOf(provider, args.method)
-				if (args.method === "wallet_sendTransaction" && grants.length === 0)
-					throw new MethodNotSupportedRpcError(new Error("WalletConnect method not approved"), {
-						method: args.method,
-					})
 				const signer = signerOf(args)
 				if (
 					typeof signer !== "string" ||
 					!isAddress(signer) ||
-					!grants.some(
+					!sessionAccountsOf(provider, args.method).some(
 						(account) => account.chainId === chainId && account.address === getAddress(signer)
 					)
-				)
-					throw new Error(
+				) {
+					const error = new Error(
 						"WalletConnect did not approve this account and method on the current chain"
 					)
+					if (args.method === "wallet_sendTransaction")
+						throw new MethodNotSupportedRpcError(error, { method: args.method })
+					throw error
+				}
+				return provider.client.request({
+					topic,
+					chainId: `eip155:${chainId}`,
+					request: { method: args.method, params: args.params },
+				})
 			}
 			return provider.request(args, `eip155:${chainId}`)
 		},

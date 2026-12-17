@@ -21,8 +21,13 @@ let unresponsive = false
 class FakeProvider extends EventEmitter implements WalletConnectProvider {
 	session?: WalletConnectProvider["session"]
 	client = Object.assign(new EventEmitter(), {
-		request: async () => {
-			throw new Error("The fake wallet cannot sign")
+		request: async <T>({
+			chainId,
+			request,
+		}: Parameters<WalletConnectProvider["client"]["request"]>[0]) => {
+			if (!chainId.startsWith("eip155:")) throw new Error("The fake wallet cannot sign")
+			walletConnectRequests.push({ method: request.method, chain: chainId })
+			return `0x${"5".repeat(130)}` as T
 		},
 		core: {
 			relayer: Object.assign(new EventEmitter(), { connected: true }),

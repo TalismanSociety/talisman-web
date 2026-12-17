@@ -179,6 +179,32 @@ describe("one WalletConnect pairing for Substrate and Ethereum", () => {
 		expect(walletConnectRequests.some(({ method }) => method === "eth_sendTransaction")).toBe(false)
 	})
 
+	it("sends a chain-specific signing grant only to the wallet, never to an HTTP fallback", async () => {
+		const { pairWalletConnect, updateEthereumAccounts } = await loadPortal()
+		pairWalletConnect({
+			walletName: "Nova Wallet",
+			addresses: [],
+			evm: { accounts: [on(MAINNET)] },
+		})
+		await vi.waitFor(() => expect(evmAddresses()).toEqual([evmAddress]))
+		const wallet = await firstValueFrom(harness.walletConnectWallet$)
+		if (!wallet?.provider.session) throw new Error("Expected WalletConnect")
+		const { provider } = wallet
+		const { namespaces, topic } = wallet.provider.session
+		updateEthereumAccounts([on(MAINNET)], ["personal_sign"])
+		namespaces["eip155:1"] = { accounts: [on(MAINNET)], methods: ["eth_sendTransaction"] }
+		updateEthereumAccounts([], [])
+		const rpc = vi.spyOn(provider, "request")
+		const sign = vi.spyOn(provider.client, "request")
+		await sendTransaction(config, { to: otherEvmAddress, chainId: MAINNET })
+		expect(sign).toHaveBeenCalledWith({
+			topic,
+			chainId: "eip155:1",
+			request: expect.objectContaining({ method: "eth_sendTransaction" }),
+		})
+		expect(rpc.mock.calls.some(([args]) => args.method === "eth_sendTransaction")).toBe(false)
+	})
+
 	it("checks method approval for viem's transaction fallback", async () => {
 		const { pairWalletConnect, walletConnectRequests } = await loadPortal()
 		pairWalletConnect({
@@ -188,13 +214,14 @@ describe("one WalletConnect pairing for Substrate and Ethereum", () => {
 		})
 		await vi.waitFor(() => expect(evmAddresses()).toEqual([evmAddress]))
 		const wallet = await firstValueFrom(harness.walletConnectWallet$)
-		if (!wallet) throw new Error("Expected WalletConnect")
-		const request = wallet.provider.request.bind(wallet.provider)
-		vi.spyOn(wallet.provider, "request").mockImplementation(async (args, chain) => {
-			if (args.method === "eth_sendTransaction")
-				throw Object.assign(new Error("Invalid params"), { code: -32602 })
-			return request(args, chain)
-		})
+		if (!wallet?.provider.session) throw new Error("Expected WalletConnect")
+		wallet.provider.session.namespaces["eip155:1284"] = {
+			accounts: [on(MOONBEAM)],
+			methods: ["wallet_sendTransaction"],
+		}
+		vi.spyOn(wallet.provider.client, "request").mockRejectedValueOnce(
+			Object.assign(new Error("Invalid params"), { code: -32602 })
+		)
 		await expect(
 			sendTransaction(config, { to: otherEvmAddress, chainId: MAINNET })
 		).rejects.toThrow("Invalid params")
