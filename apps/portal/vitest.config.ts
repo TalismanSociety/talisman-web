@@ -15,7 +15,7 @@ export default mergeConfig(
 			alias: {
 				"@": path.resolve(import.meta.dirname, "./src"),
 				"cloudflare:workers": path.resolve(import.meta.dirname, "./src/test/cloudflare-workers.ts"),
-				"@kheopskit/core/walletconnect": path.resolve(
+				"@walletconnect/universal-provider": path.resolve(
 					import.meta.dirname,
 					"./src/test/walletconnect.ts"
 				),
@@ -28,7 +28,7 @@ export default mergeConfig(
 			environment: "jsdom",
 			include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
 			setupFiles: ["src/vitest.setup.ts"],
-			server: { deps: { inline: ["@talismn/balances"] } },
+			server: { deps: { inline: ["@talismn/balances", "@kheopskit/core"] } },
 		},
 	})
 )

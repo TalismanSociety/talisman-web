@@ -11,7 +11,7 @@ import {
 } from "@wagmi/core"
 import { mainnet } from "@wagmi/core/chains"
 import { firstValueFrom } from "rxjs"
-import { getAddress } from "viem"
+import { type EIP1193Provider, getAddress } from "viem"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { useConfig } from "wagmi"
 import { alice, bob, evm, load } from "./substrate.fixtures"
@@ -158,6 +158,49 @@ describe("one WalletConnect pairing for Substrate and Ethereum", () => {
 		expect(getConnection(config).chainId).toBe(MOONBEAM)
 	})
 
+	it("checks the current method grant even when the approved accounts stay the same", async () => {
+		const { pairWalletConnect, updateEthereumAccounts, walletConnectRequests } = await loadPortal()
+		pairWalletConnect({
+			walletName: "Nova Wallet",
+			addresses: [],
+			evm: { accounts: [on(MAINNET)] },
+		})
+		await vi.waitFor(() => expect(evmAddresses()).toEqual([evmAddress]))
+		updateEthereumAccounts([on(MAINNET)], ["eth_sendTransaction"])
+		await expect(signMessage(config, { message: "declined" })).rejects.toThrow("did not approve")
+		expect(walletConnectRequests.some(({ method }) => method === "personal_sign")).toBe(false)
+		updateEthereumAccounts([on(MAINNET)])
+		await signMessage(config, { message: "allowed" })
+		expect(walletConnectRequests.filter(({ method }) => method === "personal_sign")).toHaveLength(1)
+	})
+
+	it("never sends a transaction for another chain’s account or a replaced session", async () => {
+		const { pairWalletConnect, endWalletConnectSession, walletConnectRequests } = await loadPortal()
+		const pair = () =>
+			pairWalletConnect({
+				walletName: "Nova Wallet",
+				addresses: [],
+				evm: { accounts: [on(MAINNET), on(MOONBEAM, otherEvmAddress)] },
+			})
+		pair()
+		await vi.waitFor(() => expect(evmAddresses()).toEqual([evmAddress]))
+		const provider = (await getConnection(config).connector?.getProvider()) as EIP1193Provider
+		const send = (from: typeof evmAddress) =>
+			provider.request({ method: "eth_sendTransaction", params: [{ from, to: evmAddress }] })
+		await expect(send(otherEvmAddress)).rejects.toThrow("did not approve")
+		expect(walletConnectRequests.some(({ method }) => method === "eth_sendTransaction")).toBe(false)
+		await send(evmAddress)
+		expect(walletConnectRequests.at(-1)).toMatchObject({
+			method: "eth_sendTransaction",
+			chain: "eip155:1",
+		})
+		await endWalletConnectSession()
+		pair()
+		await vi.waitFor(() => expect(evmAddresses()).toEqual([evmAddress]))
+		await expect(send(evmAddress)).rejects.toThrow("Provider not found")
+		expect(walletConnectRequests.some(({ method }) => method === "eth_sendTransaction")).toBe(false)
+	})
+
 	it("exposes only the accounts the session approved on the current chain", async () => {
 		const { pairWalletConnect } = await loadPortal()
 		pairWalletConnect({
@@ -187,8 +230,8 @@ describe("one WalletConnect pairing for Substrate and Ethereum", () => {
 		expect(await ownAddresses()).toEqual([bob.address])
 	})
 
-	it("drops the Ethereum connection when the wallet ends the session", async () => {
-		const { pairWalletConnect, revokeEthereumSession } = await loadPortal()
+	it("disconnects both platforms through the Ethereum connector", async () => {
+		const { pairWalletConnect } = await loadPortal()
 		pairWalletConnect({
 			walletName: "Nova Wallet",
 			addresses: [bob.address],
@@ -196,9 +239,10 @@ describe("one WalletConnect pairing for Substrate and Ethereum", () => {
 		})
 		await vi.waitFor(() => expect(evmAddresses()).toEqual([evmAddress]))
 
-		revokeEthereumSession()
+		await getConnection(config).connector?.disconnect()
 
 		await vi.waitFor(() => expect(connectionsByConnector()).toEqual([]))
+		expect(await ownAddresses()).toEqual([])
 	})
 
 	it("follows the account the wallet selects among the approved ones", async () => {
