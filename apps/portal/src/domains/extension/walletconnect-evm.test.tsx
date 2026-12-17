@@ -4,8 +4,10 @@ import {
 	createConfig,
 	createConnector,
 	getConnection,
+	getConnectorClient,
 	http,
 	reconnect,
+	sendTransaction,
 	signMessage,
 	switchChain,
 } from "@wagmi/core"
@@ -156,6 +158,49 @@ describe("one WalletConnect pairing for Substrate and Ethereum", () => {
 				.map(({ chain }) => chain)
 		).toEqual([`eip155:${MAINNET}`, `eip155:${MOONBEAM}`])
 		expect(getConnection(config).chainId).toBe(MOONBEAM)
+	})
+
+	it("refuses to sign on another network even when both approved the account", async () => {
+		const { pairWalletConnect, walletConnectRequests } = await loadPortal()
+		pairWalletConnect({
+			walletName: "Nova Wallet",
+			addresses: [],
+			evm: { accounts: [on(MAINNET), on(MOONBEAM)] },
+		})
+		await vi.waitFor(() => expect(evmAddresses()).toEqual([evmAddress]))
+		const client = await getConnectorClient(config, { chainId: MAINNET })
+		await switchChain(config, { chainId: MOONBEAM })
+		await expect(
+			client.request({
+				method: "eth_sendTransaction",
+				params: [{ from: evmAddress, to: otherEvmAddress }],
+			})
+		).rejects.toThrow("chain changed")
+		expect(walletConnectRequests.some(({ method }) => method === "eth_sendTransaction")).toBe(false)
+	})
+
+	it("checks method approval for viem's transaction fallback", async () => {
+		const { pairWalletConnect, walletConnectRequests } = await loadPortal()
+		pairWalletConnect({
+			walletName: "Nova Wallet",
+			addresses: [],
+			evm: { accounts: [on(MAINNET)] },
+		})
+		await vi.waitFor(() => expect(evmAddresses()).toEqual([evmAddress]))
+		const wallet = await firstValueFrom(harness.walletConnectWallet$)
+		if (!wallet) throw new Error("Expected WalletConnect")
+		const request = wallet.provider.request.bind(wallet.provider)
+		vi.spyOn(wallet.provider, "request").mockImplementation(async (args, chain) => {
+			if (args.method === "eth_sendTransaction")
+				throw Object.assign(new Error("Invalid params"), { code: -32602 })
+			return request(args, chain)
+		})
+		await expect(
+			sendTransaction(config, { to: otherEvmAddress, chainId: MAINNET })
+		).rejects.toThrow("did not approve")
+		expect(walletConnectRequests.some(({ method }) => method === "wallet_sendTransaction")).toBe(
+			false
+		)
 	})
 
 	it("checks the current method grant even when the approved accounts stay the same", async () => {

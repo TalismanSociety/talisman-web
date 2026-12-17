@@ -122,7 +122,7 @@ const signerOf = ({ method, params }: RequestArguments): unknown => {
 	return first?.from
 }
 
-const eip1193Of = (provider: Provider) => {
+const eip1193Of = (provider: Provider, requestedChainId?: number) => {
 	const topic = provider.session?.topic
 	return {
 		request: async (args: RequestArguments) => {
@@ -130,8 +130,15 @@ const eip1193Of = (provider: Provider) => {
 			if (!topic || provider.session?.topic !== topic) throw new ProviderNotFoundError()
 			if (
 				args.method.startsWith("eth_sign") ||
-				["eth_sendTransaction", "personal_sign", "wallet_sendCalls"].includes(args.method)
+				[
+					"eth_sendTransaction",
+					"wallet_sendTransaction",
+					"personal_sign",
+					"wallet_sendCalls",
+				].includes(args.method)
 			) {
+				if (requestedChainId !== undefined && chainId !== requestedChainId)
+					throw new Error("WalletConnect chain changed before signing")
 				const signer = signerOf(args)
 				if (
 					typeof signer !== "string" ||
@@ -179,7 +186,7 @@ export const walletConnectEvm = () =>
 			},
 			getAccounts: async () => (await requireConnection()).accounts,
 			getChainId: async () => chainIdOf(await requireProvider()),
-			getProvider: async () => eip1193Of(await requireProvider()),
+			getProvider: async ({ chainId } = {}) => eip1193Of(await requireProvider(), chainId),
 			isAuthorized: async () => false,
 			async switchChain({ chainId }) {
 				const chain = config.chains.find(({ id }) => id === chainId)
