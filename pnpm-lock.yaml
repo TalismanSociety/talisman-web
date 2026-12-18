@@ -334,9 +334,6 @@ importers:
       react-use:
         specifier: ^17.6.1
         version: 17.6.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-winbox:
-        specifier: ^1.5.0
-        version: 1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
@@ -352,9 +349,6 @@ importers:
       wagmi:
         specifier: ^3.7.12
         version: 3.7.12(@tanstack/query-core@5.108.7)(@tanstack/react-query@5.108.7(@types/react@19.3.4)(react@19.3.1))(@types/react@19.3.4)(react@19.3.1)(typescript@7.0.2)(viem@2.58.13(typescript@7.0.2)(zod@4.6.7))
-      winbox:
-        specifier: ^0.2.82
-        version: 0.2.82
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -5443,12 +5437,6 @@ packages:
       react: '*'
       react-dom: '*'
 
-  react-winbox@1.5.0:
-    resolution: {integrity: sha512-8QaLrw+y5M7KO1vxJXcOtgIijPEpAm0qy/cAZhR0ZU/x5uiqCOy7QzIjr8whHLYKQWfl9YotnwDxv9FVL64l2w==}
-    peerDependencies:
-      react: '>=16.14.0'
-      react-dom: '>=16.14.0'
-
   react@19.3.1:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
@@ -6410,12 +6398,6 @@ packages:
     resolution: {integrity: sha512-Tb2FUhB4vUsGQlfSquQLYkApkuPAFQXGFzxWKHHumVz2dK+X1RUm/HnID4+TfIGYJ1kTcwOaCk/buYCEJr6YjQ==}
     engines: {node: '>=20.11'}
     hasBin: true
-
-  winbox@0.2.6:
-    resolution: {integrity: sha512-P/Tqjcf4bA0Hr1lqR1YliQsisV8xf+t56xgCtqWN8Urw9RLonYSVQGYw+qILp9tgkPs1o7e1dsl6dskaS6GudQ==}
-
-  winbox@0.2.82:
-    resolution: {integrity: sha512-fMHaLnnuhyw1mLvzmCTWMpRKDfXUK/Z08VdbyBqDaITFFAd3Fx2BGDCF6rzGSkWrQgo8fHTFpFICofyM36FTnA==}
 
   workerd@1.20261201.1:
     resolution: {integrity: sha512-HbaelaaUD7TvytkuIadqsHyHIV95bIdP9GCFKhcPFc1hsvBXNOAhC97cpgl9YLlWuql2AGBFzchyjxmjQv5Biw==}
@@ -11807,12 +11789,6 @@ snapshots:
       ts-easing: 0.2.0
       tslib: 2.9.1
 
-  react-winbox@1.5.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      winbox: 0.2.6
-
   react@19.3.1: {}
 
   read-cache@1.0.2: {}
@@ -12836,10 +12812,6 @@ snapshots:
   which-command@0.1.0: {}
 
   why-is-node-running@3.2.1: {}
-
-  winbox@0.2.6: {}
-
-  winbox@0.2.82: {}
 
   workerd@1.20261201.1:
     optionalDependencies:
