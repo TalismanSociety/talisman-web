@@ -40,6 +40,7 @@ describe("Dialog", () => {
 
 		rerender(view(false))
 
+		expect(dialog()?.hasAttribute("inert")).toBe(false)
 		await expectExitToPlayBeforeUnmount()
 	})
 
@@ -49,7 +50,23 @@ describe("Dialog", () => {
 
 		rerender(view(null))
 
+		expect(dialog()?.hasAttribute("inert")).toBe(true)
 		await expectExitToPlayBeforeUnmount()
+	})
+
+	it("restores interaction if reopened during the exit animation", async () => {
+		const Content = () => <Dialog>Content</Dialog>
+		const view = (open: boolean) => <AnimatePresence>{open && <Content />}</AnimatePresence>
+		const { rerender } = render(view(true))
+
+		rerender(view(false))
+		expect(dialog()?.hasAttribute("inert")).toBe(true)
+
+		rerender(view(true))
+		await act(async () => finishExit())
+
+		expect(dialog()?.open).toBe(true)
+		expect(dialog()?.hasAttribute("inert")).toBe(false)
 	})
 
 	it("requests dismissal on Escape instead of letting the browser close it at once", () => {
