@@ -1,3 +1,4 @@
+import { BALANCE_MODULES, deriveMiniMetadataId } from "@talismn/balances"
 import { ChaindataFileSchema } from "@talismn/chaindata-provider"
 import { expect, it } from "vitest"
 
@@ -8,6 +9,23 @@ const parsed = ChaindataFileSchema.parse(chaindata)
 
 it("ships exactly the portal networks", () => {
 	expect(parsed.networks.map(({ id }) => id).sort()).toEqual(Object.keys(PORTAL_NETWORKS).sort())
+})
+
+it("ships the metadata each Polkadot balance module looks up", () => {
+	const ids = new Set(parsed.miniMetadatas.map(({ id }) => id))
+	const modules = BALANCE_MODULES.filter((module) => module.platform === "polkadot")
+
+	for (const network of parsed.networks) {
+		if (network.platform !== "polkadot") continue
+		for (const { type: source } of modules) {
+			const id = deriveMiniMetadataId({
+				chainId: network.id,
+				specVersion: network.specVersion,
+				source,
+			})
+			expect(ids.has(id), `${network.id} ${source}`).toBe(true)
+		}
+	}
 })
 
 it("ships each network's portal rpc first", () => {
