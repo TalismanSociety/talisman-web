@@ -27,6 +27,7 @@ const dialog = () => document.querySelector("dialog")
 const expectExitToPlayBeforeUnmount = async () => {
 	expect(dialog()?.open).toBe(true)
 	expect(dialog()?.hasAttribute("data-closing")).toBe(true)
+	expect(dialog()?.hasAttribute("inert")).toBe(true)
 
 	await act(async () => finishExit())
 
@@ -50,6 +51,19 @@ describe("Dialog", () => {
 		rerender(view(null))
 
 		await expectExitToPlayBeforeUnmount()
+	})
+
+	it("restores interaction if reopened during the exit animation", async () => {
+		const { rerender } = render(<Dialog />)
+
+		rerender(<Dialog open={false} />)
+		expect(dialog()?.hasAttribute("inert")).toBe(true)
+
+		rerender(<Dialog />)
+		await act(async () => finishExit())
+
+		expect(dialog()?.open).toBe(true)
+		expect(dialog()?.hasAttribute("inert")).toBe(false)
 	})
 
 	it("requests dismissal on Escape instead of letting the browser close it at once", () => {
