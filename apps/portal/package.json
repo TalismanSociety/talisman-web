@@ -52,7 +52,7 @@
     "graphql": "^17.1.0",
     "lodash": "^4.18.1",
     "lucide-react": "^1.91.0",
-    "motion": "^14.14.0",
+    "motion": "^15.0.3",
     "polkadot-api": "3.3.2",
     "posthog-js": "1.459.2",
     "qrcode.react": "4.2.0",

@@ -127,6 +127,7 @@ export const Dialog = React.forwardRef<HTMLDialogElement, DialogProps>(function 
 			}}
 			data-closing={phase === "closing" || undefined}
 			{...props}
+			inert={!isPresent || props.inert}
 			onKeyDown={(event) => {
 				props.onKeyDown?.(event)
 				if (event.key !== "Escape" || event.defaultPrevented || onRequestDismiss === undefined) {

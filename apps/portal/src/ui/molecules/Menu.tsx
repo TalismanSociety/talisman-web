@@ -299,7 +299,10 @@ export const Menu = Object.assign(
 		const { getReferenceProps, getFloatingProps, getItemProps } = useInteractions([
 			useRole(context, { role: "menu" }),
 			useClick(context),
-			useDismiss(context),
+			useDismiss(context, {
+				// A press on an inert modal targets the document instead of the menu it belongs to.
+				outsidePress: () => !refs.floating.current?.querySelector("dialog[open][inert]"),
+			}),
 		])
 
 		return (
