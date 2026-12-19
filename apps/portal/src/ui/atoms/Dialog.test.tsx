@@ -27,7 +27,6 @@ const dialog = () => document.querySelector("dialog")
 const expectExitToPlayBeforeUnmount = async () => {
 	expect(dialog()?.open).toBe(true)
 	expect(dialog()?.hasAttribute("data-closing")).toBe(true)
-	expect(dialog()?.hasAttribute("inert")).toBe(true)
 
 	await act(async () => finishExit())
 
@@ -41,6 +40,7 @@ describe("Dialog", () => {
 
 		rerender(view(false))
 
+		expect(dialog()?.hasAttribute("inert")).toBe(false)
 		await expectExitToPlayBeforeUnmount()
 	})
 
@@ -50,16 +50,19 @@ describe("Dialog", () => {
 
 		rerender(view(null))
 
+		expect(dialog()?.hasAttribute("inert")).toBe(true)
 		await expectExitToPlayBeforeUnmount()
 	})
 
 	it("restores interaction if reopened during the exit animation", async () => {
-		const { rerender } = render(<Dialog />)
+		const Content = () => <Dialog>Content</Dialog>
+		const view = (open: boolean) => <AnimatePresence>{open && <Content />}</AnimatePresence>
+		const { rerender } = render(view(true))
 
-		rerender(<Dialog open={false} />)
+		rerender(view(false))
 		expect(dialog()?.hasAttribute("inert")).toBe(true)
 
-		rerender(<Dialog />)
+		rerender(view(true))
 		await act(async () => finishExit())
 
 		expect(dialog()?.open).toBe(true)
