@@ -174,7 +174,7 @@ export const AccountsManagementMenu = Object.assign(
 								{portfolioAccounts.map((x, index) => (
 									<Menu.Item.Button
 										key={index}
-										className={selectedAddresses?.includes(x.address) ? "bg-primary/5" : ""}
+										className={selectedAddresses?.includes(x.address) ? "bg-primary-faint" : ""}
 										headlineContent={<AnimatedFiatNumber end={fiatBalance(x.address)} />}
 										overlineContent={({ hover }) => (
 											<div

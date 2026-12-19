@@ -37,8 +37,8 @@ export const CurrencySelect = ({ className }: { className?: string }) => {
 						key={currency}
 						className={cn(
 							"flex cursor-pointer items-center justify-between gap-2 px-10 py-2",
-							"focus:bg-white/15",
-							currency === currentCurrency && "bg-white/10"
+							"focus:bg-white-15",
+							currency === currentCurrency && "bg-white-10"
 						)}
 						onClick={() => setSelectedCurrency(currency as SelectableCurrency)}
 					>

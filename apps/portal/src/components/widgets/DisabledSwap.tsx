@@ -103,7 +103,7 @@ const SwapIllustration = () => (
 
 const UseTalismanWallet = () => (
 	<div className="flex flex-col items-center justify-center gap-[8px] rounded-[8px] border border-gray-800 p-[16px] py-[12px]">
-		<div className="bg-primary/5 flex h-[124px] w-[124px] items-center justify-center rounded-full">
+		<div className="bg-primary-faint flex h-[124px] w-[124px] items-center justify-center rounded-full">
 			<SwapIllustration />
 		</div>
 		<div>

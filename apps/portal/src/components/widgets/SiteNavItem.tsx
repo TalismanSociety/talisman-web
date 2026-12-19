@@ -11,7 +11,7 @@ import { cn } from "@/util/cn"
 
 const siteNavItemClassName = (isActive: boolean) =>
 	cn(
-		"text-foreground/60 hover:text-foreground flex items-center gap-1 font-bold lg:gap-2",
+		"text-foreground-dim hover:text-foreground flex items-center gap-1 font-bold lg:gap-2",
 		isActive && "text-foreground"
 	)
 

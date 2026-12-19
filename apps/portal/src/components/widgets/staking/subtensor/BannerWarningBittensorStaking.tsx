@@ -21,7 +21,7 @@ export const BannerWarningBittensorStaking = ({ classNames }: { classNames?: str
 	if (!isVisible) return null
 	return (
 		<div className={classNames}>
-			<div className="rounded-[7.65px] bg-linear-to-r/srgb from-[#E6007A] via-[#E6007A]/60 to-transparent p-[1px]">
+			<div className="rounded-[7.65px] bg-linear-to-r/srgb from-[#E6007A] via-[#E6007A99] to-transparent p-[1px]">
 				<div className="relative flex rounded-[7.65px] bg-linear-to-b/srgb from-[#131313] to-[#1D0512] p-4">
 					<div className="flex flex-1 items-center gap-2">
 						<div className="flex flex-col gap-1">

@@ -22,13 +22,22 @@
 	--font-surtexpanded: SurtExpanded, sans-serif;
 	--font-surt: Surt, sans-serif;
 
+	--text-2xl--line-height: 2rem;
+
+	/* Use sRGB alpha directly to keep translucent fills and text consistent across browsers. */
+	--color-white-5: rgb(255 255 255 / 5%);
+	--color-white-10: rgb(255 255 255 / 10%);
+	--color-white-15: rgb(255 255 255 / 15%);
+
 	--color-border: hsl(var(--border));
 	--color-input: hsl(var(--input));
 	--color-ring: hsl(var(--ring));
 	--color-background: hsl(var(--background));
 	--color-foreground: hsl(var(--foreground));
+	--color-foreground-dim: hsl(var(--foreground) / 60%);
 
 	--color-primary: hsl(var(--primary));
+	--color-primary-faint: hsl(var(--primary) / 5%);
 	--color-primary-foreground: hsl(var(--primary-foreground));
 
 	--color-secondary: hsl(var(--secondary));
