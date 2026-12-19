@@ -158,7 +158,7 @@ export const DisabledSwap = () => (
 					<h4 className="mb-[8px] text-[18px] font-semibold">Select asset</h4>
 					<TokenAmountRow label="You're paying" />
 					<div className="relative h-[12px] w-full">
-						<TonalIconButton className="border-3 absolute -top-[8px] left-1/2 z-10 !h-[48px] !w-[48px] -translate-x-1/2 !rounded-full !border-solid !border-gray-900 !bg-[#2D3121]">
+						<TonalIconButton className="absolute -top-[8px] left-1/2 z-10 !h-[48px] !w-[48px] -translate-x-1/2 !rounded-full !border-solid !border-gray-900 !bg-[#2D3121]">
 							<Repeat />
 						</TonalIconButton>
 					</div>

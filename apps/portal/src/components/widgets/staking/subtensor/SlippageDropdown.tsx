@@ -140,7 +140,6 @@ export const SlippageDropdown = () => {
 							}}
 							value={slippage}
 							containerClassName="w-[20rem] text-[14px]"
-							inputContainerClassName="text-[14px]!"
 						/>
 					</div>
 				</div>

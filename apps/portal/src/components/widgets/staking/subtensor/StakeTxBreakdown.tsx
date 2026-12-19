@@ -102,7 +102,7 @@ export const StakeTxBreakdown = ({ shouldHideExpectedAmount }: StakeTxBreakdownP
 						</Tooltip>
 					</div>
 					{tier.tier > 0 && (
-						<div className="rounded-[43px] bg-[#D5FF5C] bg-opacity-[0.1] px-4 py-1">
+						<div className="rounded-[43px] bg-[#D5FF5C]/10 px-4 py-1">
 							<div className="text-[10px] text-[#D5FF5C]">{discountPercent} Off Fees</div>
 						</div>
 					)}
