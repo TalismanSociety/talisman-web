@@ -16,7 +16,7 @@ export const SiteLogo = ({ responsive }: { responsive?: boolean }) => (
 			<div
 				className={cn(
 					"font-surtexpanded text-3xl leading-none",
-					responsive ? "lg:text-foreground/60 hidden md:block" : "text-foreground/60"
+					responsive ? "lg:text-foreground-dim hidden md:block" : "text-foreground-dim"
 				)}
 			>
 				Portal

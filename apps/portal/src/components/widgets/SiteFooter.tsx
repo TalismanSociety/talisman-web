@@ -51,7 +51,7 @@ export const SiteFooter = ({ className }: { className?: string }) => {
 	)
 }
 
-const FOOTER_ITEM = "text-foreground/60 hover:text-foreground focus:text-foreground"
+const FOOTER_ITEM = "text-foreground-dim hover:text-foreground focus:text-foreground"
 
 const FooterLink = ({ href, children }: { href: string; children: ReactNode }) => (
 	<a className={FOOTER_ITEM} href={href} target="_blank" rel="noreferrer noopener">

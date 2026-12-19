@@ -20,8 +20,8 @@ export const PageTabs = ({ className, children }: { className?: string; children
 const pageTabClassName = (isActive: boolean, className?: string) =>
 	cn(
 		"flex w-full flex-1 items-center justify-center gap-2 whitespace-pre rounded-[8px] px-10 py-4",
-		"text-foreground/60 hover:text-foreground hover:bg-white/10",
-		isActive && "text-foreground bg-white/5",
+		"text-foreground-dim hover:text-foreground hover:bg-white-10",
+		isActive && "text-foreground bg-white-5",
 		className
 	)
 

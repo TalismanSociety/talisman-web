@@ -103,7 +103,7 @@ const SwapIllustration = () => (
 
 const UseTalismanWallet = () => (
 	<div className="flex flex-col items-center justify-center gap-[8px] rounded-[8px] border border-gray-800 p-[16px] py-[12px]">
-		<div className="bg-primary/5 flex h-[124px] w-[124px] items-center justify-center rounded-full">
+		<div className="bg-primary-faint flex h-[124px] w-[124px] items-center justify-center rounded-full">
 			<SwapIllustration />
 		</div>
 		<div>
@@ -158,7 +158,7 @@ export const DisabledSwap = () => (
 					<h4 className="mb-[8px] text-[18px] font-semibold">Select asset</h4>
 					<TokenAmountRow label="You're paying" />
 					<div className="relative h-[12px] w-full">
-						<TonalIconButton className="border-3 absolute -top-[8px] left-1/2 z-10 !h-[48px] !w-[48px] -translate-x-1/2 !rounded-full !border-solid !border-gray-900 !bg-[#2D3121]">
+						<TonalIconButton className="absolute -top-[8px] left-1/2 z-10 !h-[48px] !w-[48px] -translate-x-1/2 !rounded-full !border-solid !border-gray-900 !bg-[#2D3121]">
 							<Repeat />
 						</TonalIconButton>
 					</div>

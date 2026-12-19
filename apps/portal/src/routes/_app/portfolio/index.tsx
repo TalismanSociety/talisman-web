@@ -14,8 +14,8 @@ function InstallTalismanWalletPrompt() {
 }
 
 const TalismanOpenable = () => (
-	<div className="mx-auto mt-8 w-full max-w-screen-sm rounded-[10px] bg-gradient-to-r from-[#2E3128] to-[#1B1B1B] to-[274%] p-[1px] text-[14px]">
-		<div className="flex w-full items-center justify-between gap-4 rounded-[10px] bg-gradient-to-b from-[rgb(27,27,27)] to-[#3F3F0C] to-[287%] px-8 py-4">
+	<div className="mx-auto mt-8 w-full max-w-screen-sm rounded-[10px] bg-linear-to-r/srgb from-[#2E3128] to-[#1B1B1B] to-[274%] p-[1px] text-[14px]">
+		<div className="flex w-full items-center justify-between gap-4 rounded-[10px] bg-linear-to-b/srgb from-[rgb(27,27,27)] to-[#3F3F0C] to-[287%] px-8 py-4">
 			<div className="flex flex-col gap-1">
 				<div className="flex items-center">
 					<div className="font-semibold">View Portfolio in Talisman Wallet</div>
@@ -29,7 +29,7 @@ const TalismanOpenable = () => (
 			<button
 				className={cn(
 					"border-primary text-md rounded-full border px-7 py-3",
-					"active:scale-101 transition-transform hover:scale-105 hover:no-underline"
+					"transition-transform hover:scale-105 hover:no-underline"
 				)}
 				onClick={useCallback(() => (window as any)?.talismanSub?.openFullscreenPortfolio?.(), [])}
 			>
@@ -40,8 +40,8 @@ const TalismanOpenable = () => (
 )
 
 const TalismanReadonly = () => (
-	<div className="mx-auto mt-8 w-full max-w-screen-sm rounded-[10px] bg-gradient-to-r from-[#2E3128] to-[#1B1B1B] to-[274%] p-[1px] text-[14px]">
-		<div className="flex w-full items-center justify-between gap-4 rounded-[10px] bg-gradient-to-b from-[rgb(27,27,27)] to-[#3F3F0C] to-[287%] px-8 py-4">
+	<div className="mx-auto mt-8 w-full max-w-screen-sm rounded-[10px] bg-linear-to-r/srgb from-[#2E3128] to-[#1B1B1B] to-[274%] p-[1px] text-[14px]">
+		<div className="flex w-full items-center justify-between gap-4 rounded-[10px] bg-linear-to-b/srgb from-[rgb(27,27,27)] to-[#3F3F0C] to-[287%] px-8 py-4">
 			<div className="flex flex-col gap-1">
 				<div className="flex items-center">
 					<div className="font-semibold">View Portfolio in Talisman Wallet</div>
@@ -58,8 +58,8 @@ const TalismanReadonly = () => (
 )
 
 const TalismanUnavailable = () => (
-	<div className="mx-auto mt-8 w-full max-w-screen-sm rounded-[10px] bg-gradient-to-r from-[#2E3128] to-[#1B1B1B] to-[274%] p-[1px] text-[14px]">
-		<div className="flex w-full items-center justify-between gap-4 rounded-[10px] bg-gradient-to-b from-[rgb(27,27,27)] to-[#3F3F0C] to-[287%] px-8 py-4">
+	<div className="mx-auto mt-8 w-full max-w-screen-sm rounded-[10px] bg-linear-to-r/srgb from-[#2E3128] to-[#1B1B1B] to-[274%] p-[1px] text-[14px]">
+		<div className="flex w-full items-center justify-between gap-4 rounded-[10px] bg-linear-to-b/srgb from-[rgb(27,27,27)] to-[#3F3F0C] to-[287%] px-8 py-4">
 			<div className="flex flex-col gap-1">
 				<div className="flex items-center">
 					<div className="font-semibold">Download Talisman Wallet</div>
@@ -72,7 +72,7 @@ const TalismanUnavailable = () => (
 			<a
 				className={cn(
 					"border-primary text-md rounded-full border px-7 py-3",
-					"active:scale-101 transition-transform hover:scale-105 hover:no-underline"
+					"transition-transform hover:scale-105 hover:no-underline"
 				)}
 				href="https://talisman.xyz/download"
 				target="_blank"
