@@ -1,6 +1,16 @@
 minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   - "@kheopskit/core@7.0.2"
+  - "@talismn/balances@3.4.0"
+  - "@talismn/chain-connectors@1.2.1"
+  - "@talismn/chaindata-provider@2.6.1"
+  - "@talismn/crypto@1.5.0"
+  - "@talismn/on-chain-id@1.0.16"
+  - "@talismn/sapi@3.1.1"
+  - "@talismn/scale@3.0.1"
+  - "@talismn/seeded-falcon@0.1.1"
+  - "@talismn/token-rates@4.2.0"
+  - "@talismn/util@2.4.0"
 packages:
   - apps/*
 allowBuilds:
@@ -26,9 +36,5 @@ packageExtensions:
 overrides:
   # keeps a single React: signet-apps-sdk asks for react ^18.2.0
   "@talismn/signet-apps-sdk>react": ^19.3.1
-  # GHSA-ggr8-5vv4-36mx (high): write-package, under @polkadot-api/cli, asks for ^7.1.0
-  "deepmerge-ts@<8.0.0": ^8.0.2
   # GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4 (moderate), GHSA-3924-r96c-gp9w (low): graphql-config, under @graphql-codegen/cli, asks for ^10.0.0
   "graphql-config>minimatch": ^11.0.10
-  # GHSA-37g9-w4hg-h9qr (high): @talismn/balances and @talismn/chain-connectors pin viem 2.57.14, which pins ws 8.21.0
-  "ws@>=8.0.0 <8.23.0": ^8.23.1
