@@ -221,6 +221,9 @@ importers:
       '@kheopskit/core':
         specifier: 7.0.2
         version: 7.0.2(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))
+      '@kheopskit/react':
+        specifier: 7.0.2
+        version: 7.0.2(@kheopskit/core@7.0.2(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-api/metadata-builders':
         specifier: 0.15.4
         version: 0.15.4
@@ -314,9 +317,6 @@ importers:
       posthog-js:
         specifier: 1.466.2
         version: 1.466.2(@types/react@19.3.4)(react@19.3.1)
-      qrcode.react:
-        specifier: 4.2.0
-        version: 4.2.0(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -1557,6 +1557,14 @@ packages:
         optional: true
       viem:
         optional: true
+
+  '@kheopskit/react@7.0.2':
+    resolution: {integrity: sha512-NeQlkfCA++GcCm0s6K5Qza916X7yCxMQ7OMZtHtPnJaIfKUQ+s/lGqbqmuDnIDhYuHYFWj7IsLfr5hzE7TS2uA==}
+    peerDependencies:
+      '@kheopskit/core': ^7.0.2
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
+      rxjs: '>=7.0.0'
 
   '@metaplex-foundation/mpl-token-metadata@4.0.0':
     resolution: {integrity: sha512-LEHu0JbJ6rNRhYZLG3EqBd5B8MrdqlHiJMhKan19BzBYozM0HfwPv1GN+LstXvnCgzWikrulnDdyI/MH5gqvXw==}
@@ -7492,6 +7500,14 @@ snapshots:
       mipd: 0.0.7(typescript@7.0.2)
       polkadot-api: 3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2)
       viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
+
+  '@kheopskit/react@7.0.2(@kheopskit/core@7.0.2(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)':
+    dependencies:
+      '@kheopskit/core': 7.0.2(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))
+      qrcode.react: 4.2.0(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      rxjs: 7.8.2
 
   '@metaplex-foundation/mpl-token-metadata@4.0.0(@metaplex-foundation/umi@1.6.0)':
     dependencies:
