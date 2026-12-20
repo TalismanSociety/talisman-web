@@ -227,12 +227,11 @@ dialog {
 	margin: auto;
 }
 
-button,
-[role="button"] {
+:where(button, [role="button"]) {
 	cursor: pointer;
 }
 
-:disabled {
+:where(:disabled) {
 	cursor: default;
 }
 

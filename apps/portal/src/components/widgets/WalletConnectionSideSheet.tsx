@@ -37,7 +37,7 @@ const platformLabels = {
 
 const PlatformLabel = (props: { platforms: readonly WalletPlatform[] }) =>
 	props.platforms.length > 0 && (
-		<Text.BodySmall alpha="medium" className="ml-[0.4rem]">
+		<Text.BodySmall alpha="medium" className="ml-[0.4rem]!">
 			({props.platforms.map((platform) => platformLabels[platform]).join(" + ")})
 		</Text.BodySmall>
 	)

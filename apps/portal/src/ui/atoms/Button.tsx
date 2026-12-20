@@ -42,9 +42,9 @@ const variants = {
 	secondary: "bg-(color:--button-surface) text-gray-50",
 	surface: "bg-(color:--button-surface) text-gray-50",
 	outlined: "bg-transparent text-gray-50 border border-solid border-gray-50",
-	tonal: "bg-[#d5ff5c]/10 text-[#d5ff5c]",
+	tonal: "bg-[color:color-mix(in_srgb,#d5ff5c,transparent_90%)] text-[#d5ff5c]",
 	text: "bg-transparent text-[#d5ff5c]",
-	noop: "bg-transparent outline-none",
+	noop: "bg-transparent outline-none p-0",
 }
 
 const hoverStyles = {
@@ -108,7 +108,7 @@ export const Button = <T extends ButtonElementType = "button">({
 				props.disabled && "cursor-not-allowed",
 				props.disabled &&
 					(variant === undefined
-						? "bg-(color:--button-surface) text-gray-50/50"
+						? "bg-(color:--button-surface) text-[color:color-mix(in_srgb,#fafafa,transparent_50%)]"
 						: "[filter:grayscale(1)_brightness(0.5)]"),
 				hidden && "cursor-default opacity-0",
 				props["className"]

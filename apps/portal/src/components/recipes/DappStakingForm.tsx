@@ -89,7 +89,7 @@ export const DappStakingForm = Object.assign(
 				{props.amountInput}
 				<div className="cursor-pointer" onClick={props.onRequestDappChange}>
 					<label className="pointer-events-none">
-						<Text.BodySmall as="div" className="mb-[0.8rem]">
+						<Text.BodySmall as="div" className="mb-[0.8rem]!">
 							Select DApp
 						</Text.BodySmall>
 						<Select

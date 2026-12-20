@@ -107,7 +107,7 @@ export const SubtensorStakingForm = (props: SubtensorStakingFormProps) => {
 					onClick={props.onSelectSubnet}
 				>
 					<label className="pointer-events-none">
-						<Text.BodySmall as="div" className="mb-[0.8rem]">
+						<Text.BodySmall as="div" className="mb-[0.8rem]!">
 							Select Subnet
 						</Text.BodySmall>
 						<Select
@@ -133,7 +133,7 @@ export const SubtensorStakingForm = (props: SubtensorStakingFormProps) => {
 				onClick={isValidatorSelectDisabled ? () => null : props.onRequestChange}
 			>
 				<label className="pointer-events-none">
-					<Text.BodySmall as="div" className="mb-[0.8rem]">
+					<Text.BodySmall as="div" className="mb-[0.8rem]!">
 						Select Validator
 					</Text.BodySmall>
 					<Select

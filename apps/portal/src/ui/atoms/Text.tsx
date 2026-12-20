@@ -17,18 +17,18 @@ const typography = {
 	h4: "font-surtexpanded text-[18px] m-0",
 	bodyLarge: "font-surt text-[16px] font-normal m-0",
 	body: "font-surt text-[14px] font-normal m-0",
-	bodySmall: "font-surt text-[12px] font-normal m-0",
+	bodySmall: "font-surt text-[12px] font-normal m-0!",
 	noop: "",
 }
 
 const colors = {
-	high: "text-current!",
+	high: "text-[color:color-mix(in_srgb,currentcolor,transparent_0%)]!",
 	medium: "text-[color:color-mix(in_srgb,currentcolor,transparent_30%)]!",
 	disabled: "text-[color:color-mix(in_srgb,currentcolor,transparent_50%)]!",
 }
 
 const hoverColors = {
-	high: "hover:text-current!",
+	high: "hover:text-[color:color-mix(in_srgb,currentcolor,transparent_0%)]!",
 	medium: "hover:text-[color:color-mix(in_srgb,currentcolor,transparent_30%)]!",
 	disabled: "hover:text-[color:color-mix(in_srgb,currentcolor,transparent_50%)]!",
 }
