@@ -36,7 +36,7 @@ export const Icon = <T extends IconElementType = "figure">({
 		<Component
 			{...(props as any)}
 			className={cn(
-				"flex justify-center items-center m-0 p-0 border-none overflow-hidden [transition:0.25s] text-(color:--icon-color) bg-(color:--icon-bg) w-(--icon-size) h-(--icon-size) rounded-[calc(var(--icon-size)/2)]",
+				"flex justify-center items-center m-0 p-0 [border:none] overflow-hidden [transition:0.25s] text-(color:--icon-color) bg-(color:--icon-bg) w-(--icon-size) h-(--icon-size) rounded-[calc(var(--icon-size)/2)]",
 				props["className"]
 			)}
 			style={{
