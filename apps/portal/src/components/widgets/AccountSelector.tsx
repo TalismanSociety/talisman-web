@@ -44,7 +44,7 @@ const AccountSelector = ({
 
 	if (!hasActiveWalletConnection) {
 		return (
-			<Button onClick={openWalletConnectionSideSheet} css={{ width: "100%" }}>
+			<Button onClick={openWalletConnectionSideSheet} className="w-full">
 				Connect wallet
 			</Button>
 		)

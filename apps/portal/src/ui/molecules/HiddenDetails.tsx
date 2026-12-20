@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { cn } from "@/util/cn"
 
 export type HiddenDetailsProps = {
 	children: ReactNode
@@ -8,33 +9,24 @@ export type HiddenDetailsProps = {
 }
 
 export const HiddenDetails = (props: HiddenDetailsProps) => (
-	<div css={{ position: "relative" }}>
+	<div className="relative">
 		<div
-			css={[
-				{ "> *": { transition: ".5s", filter: "brightness(1) blur(0)" } },
-				props.hidden &&
-					(props.variant === "dim"
-						? { "> *": { filter: "brightness(0.8) blur(4px)" } }
-						: { "> *": { filter: "brightness(1.2) blur(4px)" } }),
-			]}
+			className={cn(
+				"[&>*]:[transition:0.5s]",
+				!props.hidden
+					? "[&>*]:[filter:brightness(1)_blur(0)]"
+					: props.variant === "dim"
+						? "[&>*]:[filter:brightness(0.8)_blur(4px)]"
+						: "[&>*]:[filter:brightness(1.2)_blur(4px)]"
+			)}
 		>
 			{props.children}
 		</div>
 		<div
-			css={[
-				{
-					position: "absolute",
-					display: "flex",
-					justifyContent: "center",
-					alignItems: "center",
-					inset: 0,
-					transition: ".5s",
-				},
-				!props.hidden && {
-					opacity: 0,
-					pointerEvents: "none",
-				},
-			]}
+			className={cn(
+				"absolute inset-0 flex items-center justify-center [transition:0.5s]",
+				!props.hidden && "pointer-events-none opacity-0"
+			)}
 		>
 			{props.overlay}
 		</div>

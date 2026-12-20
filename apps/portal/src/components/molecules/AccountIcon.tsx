@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import type { Account } from "@/domains/accounts/accounts"
 import { Eye } from "@/icons"
 import { Badge, BadgedBox } from "@/ui/atoms/Badge"
@@ -6,6 +5,7 @@ import type { IdenticonProps } from "@/ui/atoms/Identicon"
 import { Identicon } from "@/ui/atoms/Identicon"
 import { useSurfaceColorAtElevation } from "@/ui/atoms/Surface"
 import { Tooltip } from "@/ui/atoms/Tooltip"
+import { useTheme } from "@/ui/theme"
 
 export type AccountIconProps = Omit<IdenticonProps, "value"> & {
 	account: Pick<Account, "readonly" | "address">
@@ -25,7 +25,7 @@ export const AccountIcon = ({ account, ...props }: AccountIconProps) => {
 						<Badge
 							containerColor={surfaceColor}
 							contentColor={theme.color.onSurface}
-							css={{ fontSize: `calc(${size} / 3.5)` }}
+							style={{ fontSize: `calc(${size} / 3.5)` }}
 						>
 							<Eye />
 						</Badge>

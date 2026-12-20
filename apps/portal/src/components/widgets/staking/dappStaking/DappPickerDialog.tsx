@@ -32,7 +32,7 @@ const DappPickerDialog = (props: DappPickerDialogProps) => {
 
 	return (
 		<AlertDialog title={props.title} onRequestDismiss={props.onRequestDismiss} targetWidth="45rem">
-			<div css={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+			<div className="flex flex-col gap-[0.8rem]">
 				{props.stake.dapps.map(([dapp, info]) => {
 					const total = tokenAmount.fromPlanck(info.staked.voting + info.staked.build_and_earn)
 
@@ -47,25 +47,17 @@ const DappPickerDialog = (props: DappPickerDialogProps) => {
 							key={`${dapp.type}:${dapp.value}`}
 							onClick={() => selectDapp(dapp)}
 						>
-							<Surface
-								css={{
-									display: "flex",
-									justifyContent: "space-between",
-									alignItems: "center",
-									borderRadius: "1.6rem",
-									padding: "1rem 1.6rem",
-								}}
-							>
-								<div css={{ display: "flex", alignItems: "center", gap: "1.2rem" }}>
+							<Surface className="flex items-center justify-between rounded-[1.6rem] px-[1.6rem] py-[1rem]">
+								<div className="flex items-center gap-[1.2rem]">
 									{inTransition && dappInTransition === dapp ? (
 										<CircularProgressIndicator size="4rem" />
 									) : (
 										<img
 											src={registeredDapp?.iconUrl}
-											css={{ borderRadius: "2rem", width: "4rem", aspectRatio: "1 / 1" }}
+											className="aspect-square w-[4rem] rounded-[2rem]"
 										/>
 									)}
-									<Text.BodyLarge as="div" alpha="high" css={{ fontWeight: "bold" }}>
+									<Text.BodyLarge as="div" alpha="high" className="font-bold">
 										{registeredDapp?.name ?? truncateAddress(address)}{" "}
 									</Text.BodyLarge>
 								</div>

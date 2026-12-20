@@ -222,10 +222,7 @@ const StakeSideSheetContent = (props: Omit<StakeSideSheetProps, "onRequestDismis
 						value={x.id}
 						headlineContent={x.nativeToken?.symbol ?? x.name}
 						leadingIcon={
-							<img
-								src={x.nativeToken?.logo ?? x.logo}
-								css={{ width: "2.4rem", aspectRatio: "1 / 1" }}
-							/>
+							<img src={x.nativeToken?.logo ?? x.logo} className="aspect-square w-[2.4rem]" />
 						}
 					/>
 				))}
@@ -293,14 +290,14 @@ const _StakeSideSheet = (props: StakeSideSheetProps) => {
 				<Suspense
 					fallback={
 						<div>
-							<div css={{ visibility: "hidden", height: 0, overflow: "hidden" }}>
+							<div className="invisible h-0 overflow-hidden">
 								<InCompleteSelectionStakeForm
 									accountSelector={<Select />}
 									assetSelector={<Select />}
 									onRequestDappChange={() => {}}
 								/>
 							</div>
-							<div css={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
+							<div className="flex items-center justify-center">
 								<TalismanHandLoader />
 							</div>
 						</div>

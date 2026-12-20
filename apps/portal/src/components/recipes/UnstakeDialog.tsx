@@ -36,7 +36,7 @@ export const UnstakeDialog = (props: UnstakeDialogProps) => (
 		targetWidth="44rem"
 		content={
 			<>
-				<Text.Body as="p" css={{ marginBottom: "2.6rem" }}>
+				<Text.Body as="p" className="mb-[2.6rem]">
 					How much would you like to unstake?
 				</Text.Body>
 				<TextInput
@@ -55,19 +55,12 @@ export const UnstakeDialog = (props: UnstakeDialogProps) => (
 					}
 					value={props.amount}
 					onChange={(event) => props.onChangeAmount(event.target.value)}
-					css={{ fontSize: "3rem" }}
+					className="text-[3rem]"
 				/>
 				{props.expectedTokenAmount && props.expectedTokenAmount}
-				<div
-					css={{
-						display: "flex",
-						justifyContent: "space-between",
-						alignItems: "center",
-						marginTop: "1.6rem",
-					}}
-				>
+				<div className="mt-[1.6rem] flex items-center justify-between">
 					<Text.Body alpha="high">New staked total</Text.Body>
-					<div css={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+					<div className="flex flex-col items-end">
 						<Text.Body as="div" alpha="high">
 							{props.newAmount}
 						</Text.Body>
@@ -75,14 +68,7 @@ export const UnstakeDialog = (props: UnstakeDialogProps) => (
 					</div>
 				</div>
 				{props.rate && (
-					<div
-						css={{
-							display: "flex",
-							justifyContent: "space-between",
-							alignItems: "center",
-							marginTop: "1.6rem",
-						}}
-					>
+					<div className="mt-[1.6rem] flex items-center justify-between">
 						<Text.Body alpha="high">Rate</Text.Body>
 						<Text.Body as="div" alpha="high">
 							{props.rate}
@@ -90,16 +76,9 @@ export const UnstakeDialog = (props: UnstakeDialogProps) => (
 					</div>
 				)}
 				{props.lockDuration && (
-					<div
-						css={{
-							display: "flex",
-							justifyContent: "space-between",
-							alignItems: "center",
-							marginTop: "1.6rem",
-						}}
-					>
+					<div className="mt-[1.6rem] flex items-center justify-between">
 						<Text.Body alpha="high">Unbonding period</Text.Body>
-						<div css={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+						<div className="flex flex-col items-end">
 							<Text.Body as="div" alpha="high">
 								<Suspense fallback={<CircularProgressIndicator size="1em" />}>
 									{props.lockDuration}

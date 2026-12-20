@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import type { ExtendedRefs, Placement, ReferenceType, Strategy } from "@floating-ui/react"
 import {
 	autoPlacement,
@@ -14,8 +13,17 @@ import {
 	useRole,
 } from "@floating-ui/react"
 import { motion, stagger } from "motion/react"
-import type { DetailedHTMLProps, HTMLAttributes, HTMLProps, ReactElement, ReactNode } from "react"
+import type {
+	CSSProperties,
+	DetailedHTMLProps,
+	HTMLAttributes,
+	HTMLProps,
+	ReactElement,
+	ReactNode,
+} from "react"
 import { createContext, useContext, useEffect, useState, useTransition } from "react"
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 
 import { CircularProgressIndicator } from "../atoms/CircularProgressIndicator"
 import { FloatingPortal } from "../atoms/FloatingPortal"
@@ -80,11 +88,7 @@ const MenuContext = createContext<{
 const MenuButton = ({ children, ...props }: MenuButtonProps) => {
 	const { refs, getReferenceProps, open } = useContext(MenuContext)
 	return (
-		<div
-			ref={refs.setReference}
-			{...getReferenceProps(props)}
-			css={{ width: "fit-content", cursor: "pointer" }}
-		>
+		<div ref={refs.setReference} className="w-fit cursor-pointer" {...getReferenceProps(props)}>
 			{typeof children === "function" ? children({ open }) : children}
 		</div>
 	)
@@ -92,6 +96,7 @@ const MenuButton = ({ children, ...props }: MenuButtonProps) => {
 
 const MenuItems = (props: MenuItemsProps) => {
 	const theme = useTheme()
+	const radius = theme.shape.small
 	const [animating, setAnimating] = useState(false)
 	const { nodeId, x, y, strategy, refs, getFloatingProps, open, setOpen } = useContext(MenuContext)
 
@@ -126,22 +131,22 @@ const MenuItems = (props: MenuItemsProps) => {
 							overflow: "hidden",
 						},
 					}}
-					css={{
-						border: `1px solid ${theme.color.outlineVariant}`,
-						borderRadius: theme.shape.small,
-						overflow: "auto",
-						".talismn-ui-menu-item:first-child": { marginTop: "0.8rem" },
-						".talismn-ui-menu-item:last-child": { marginBottom: "0.8rem" },
-					}}
 					{...getFloatingProps({
 						...props,
+						className: cn(
+							"overflow-auto rounded-(--menu-radius) border border-solid border-(color:--menu-border)",
+							"[&_.talismn-ui-menu-item:first-child]:mt-[0.8rem] [&_.talismn-ui-menu-item:last-child]:mb-[0.8rem]",
+							props.className
+						),
 						style: {
+							"--menu-border": theme.color.outlineVariant,
+							"--menu-radius": typeof radius === "number" ? `${radius}px` : radius,
 							...props.style,
 							position: strategy,
 							top: y ?? 0,
 							left: x ?? 0,
 							width: "max-content",
-						},
+						} as CSSProperties,
 						children,
 					})}
 				/>
@@ -162,7 +167,7 @@ const MenuItem = Object.assign(
 		disabled,
 		...props
 	}: MenuItemProps) => {
-		const theme = useTheme()
+		const radius = useTheme().shape.extraSmall
 
 		const { getItemProps, setOpen } = useContext(MenuContext)
 
@@ -194,37 +199,25 @@ const MenuItem = Object.assign(
 					})
 				}}
 				disabled={disabled}
-				css={{
-					display: "contents",
-					textAlign: "unset",
-					cursor: "pointer",
-					":disabled": {
-						cursor: "not-allowed",
-						"> *": {
-							filter: "brightness(0.5)",
-						},
-					},
-					":not(:disabled)": {
-						"> *:hover": {
-							backgroundColor: useSurfaceColor(),
-						},
-					},
-				}}
+				className="contents cursor-pointer [text-align:unset] disabled:cursor-not-allowed disabled:[&>*]:brightness-50 [&:not(:disabled)>*:hover]:bg-(--menu-hover)"
+				style={{ "--menu-hover": useSurfaceColor() } as CSSProperties}
 			>
 				<motion.div
-					className={["talismn-ui-menu-item", props.className].join(" ")}
 					variants={{
 						true: { opacity: 1, transform: "translateY(0px)" },
 						false: { opacity: 0, transform: "translateY(20px)" },
-					}}
-					css={{
-						margin: "0 0.8rem",
-						borderRadius: theme.shape.extraSmall,
 					}}
 					onHoverStart={() => setHover(true)}
 					onHoverEnd={() => setHover(false)}
 					{...getItemProps({
 						...props,
+						className: cn(
+							"talismn-ui-menu-item mx-[0.8rem] my-0 rounded-(--menu-item-radius)",
+							props.className
+						),
+						style: {
+							"--menu-item-radius": typeof radius === "number" ? `${radius}px` : radius,
+						} as CSSProperties,
 						children,
 					})}
 				/>

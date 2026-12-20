@@ -19,31 +19,10 @@ export default function ErrorBoundaryFallback({
 }: ErrorBoundaryFallbackProps) {
 	const theme = useTheme()
 	return (
-		<div css={{ containerType: "inline-size" }}>
-			<Surface
-				css={{
-					display: "flex",
-					alignItems: "center",
-					justifyContent: "space-between",
-					borderRadius: "0.8rem",
-					padding: "1.6rem",
-				}}
-			>
-				<div
-					css={{
-						display: "flex",
-						alignItems: "center",
-						gap: "0.6rem",
-					}}
-				>
-					<img
-						src={logo}
-						css={{
-							width: "2em",
-							height: "2em",
-							borderRadius: "50%",
-						}}
-					/>
+		<div className="@container">
+			<Surface className="flex items-center justify-between rounded-[0.8rem] p-[1.6rem]">
+				<div className="flex items-center gap-[0.6rem]">
+					<img src={logo} className="size-[2em] rounded-[50%]" />
 					<div>
 						<Text.Body as="div" alpha="high">
 							{symbol}
@@ -52,12 +31,12 @@ export default function ErrorBoundaryFallback({
 					</div>
 				</div>
 
-				<div css={{ marginLeft: "auto" }}>
+				<div className="ml-auto">
 					<Tooltip content="Error loading staking provider data">
 						<TonalButton
 							leadingIcon={<StakeStatusIndicator status={"not_nominating"} />}
-							css={{
-								width: "100%",
+							className="w-full"
+							style={{
 								backgroundColor: `color-mix(in srgb, ${theme.color.error}, transparent 95%)`,
 								color: theme.color.error,
 							}}

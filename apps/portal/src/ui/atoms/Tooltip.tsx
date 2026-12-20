@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import {
 	autoUpdate,
 	flip,
@@ -27,7 +26,6 @@ export type TooltipProps = PropsWithChildren<{
 }>
 
 export const Tooltip = ({ placement = "right", ...props }: TooltipProps) => {
-	const theme = useTheme()
 	const surfaceColor = useSurfaceColorAtElevation((x) => x + 1)
 
 	const [open, setOpen] = useState(false)
@@ -55,21 +53,16 @@ export const Tooltip = ({ placement = "right", ...props }: TooltipProps) => {
 
 	return (
 		<>
-			<div ref={refs.setReference} css={{ display: "contents" }} {...getReferenceProps()}>
+			<div ref={refs.setReference} className="contents" {...getReferenceProps()}>
 				{props.children}
 			</div>
 			<FloatingPortal>
 				{open && Boolean(props.content) && (
 					<motion.div
 						ref={refs.setFloating}
-						css={{
-							pointerEvents: "none",
-							backgroundColor: surfaceColor,
-							padding: "0.6rem",
-							borderRadius: theme.shape.extraSmall,
-							zIndex: 50,
-						}}
+						className="pointer-events-none p-[0.6rem] rounded-[0.4rem] z-50"
 						style={{
+							backgroundColor: surfaceColor,
 							position: strategy,
 							top: y ?? 0,
 							left: x ?? 0,

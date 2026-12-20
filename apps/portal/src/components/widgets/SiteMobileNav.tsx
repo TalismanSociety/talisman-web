@@ -1,4 +1,3 @@
-import { keyframes, useTheme } from "@emotion/react"
 import type { ReactNode } from "react"
 import { createContext, useCallback, useContext } from "react"
 import { X } from "@/icons"
@@ -6,6 +5,8 @@ import { IconContext } from "@/icons/utils"
 import { Dialog } from "@/ui/atoms/Dialog"
 import { useSurfaceColorAtElevation } from "@/ui/atoms/Surface"
 import { Text } from "@/ui/atoms/Text"
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 
 export type SiteMobileNavProps = {
 	open?: boolean
@@ -17,65 +18,19 @@ export type SiteMobileNavProps = {
 
 const Context = createContext<Pick<SiteMobileNavProps, "open" | "onRequestDismiss">>({})
 
-const fadeIn = keyframes`
-  from {
-    opacity: 0;
-  }
-`
-
-const fadeOut = keyframes`
-  to {
-    opacity: 0;
-  }
-`
-
-const backdropKeyframes = keyframes`
-  from {
-    background: rgba(18,18,18,0);
-    backdrop-filter: blur(0);
-  }
-  to {
-    background: rgba(18,18,18,0.9);
-    backdrop-filter: blur(32px);
-  }
-`
-
-const backdropOutKeyframes = keyframes`
-  to {
-    background: rgba(18,18,18,0);
-    backdrop-filter: blur(0);
-  }
-`
-
 export const SiteMobileNav = Object.assign(
 	({ open, onRequestDismiss, headerIcon, children, footer }: SiteMobileNavProps) => (
 		<Dialog
 			open={open}
 			onRequestDismiss={onRequestDismiss}
-			css={{
-				width: "100%",
-				maxWidth: "100%",
-				height: "100%",
-				maxHeight: "100%",
-				border: "none",
-				margin: 0,
-				padding: 0,
-				backgroundColor: "transparent",
-				"&[open]": {
-					animation: `${fadeIn} .5s ease`,
-					"::backdrop": {
-						background: "rgba(18,18,18,0.9)",
-						backdropFilter: "blur(32px)",
-						animation: `${backdropKeyframes} .5s ease forwards`,
-					},
-				},
-				"&[data-closing]": {
-					animation: `${fadeOut} .3s ease forwards`,
-					"::backdrop": {
-						animation: `${backdropOutKeyframes} .3s ease forwards`,
-					},
-				},
-			}}
+			className={cn(
+				"m-0 h-full max-h-full w-full max-w-full border-none bg-transparent p-0",
+				"[&[open]:not([data-closing])]:animate-[portal-nav-fade-in_0.5s_ease]",
+				"[&[open]::backdrop]:bg-[rgba(18,18,18,0.9)] [&[open]::backdrop]:[backdrop-filter:blur(32px)]",
+				"[&[open]:not([data-closing])::backdrop]:animate-[portal-nav-backdrop-in_0.5s_ease_forwards]",
+				"data-closing:animate-[portal-nav-fade-out_0.3s_ease_forwards]",
+				"[&[data-closing]::backdrop]:animate-[portal-nav-backdrop-out_0.3s_ease_forwards]"
+			)}
 		>
 			<Context.Provider value={{ open, onRequestDismiss }}>
 				<div className="mx-auto flex h-full w-full max-w-screen-xl flex-col gap-8 overflow-auto px-8">
@@ -112,25 +67,15 @@ function SiteMobileNavItem({
 				onClick?.()
 				context.onRequestDismiss?.()
 			}, [context, onClick])}
-			css={{
-				border: "none",
+			className="w-full cursor-pointer border-none px-[4rem] py-[2.4rem] shadow-[0_2px_2px_rgba(0,0,0,0.25)] hover:brightness-120"
+			style={{
 				borderRadius: theme.shape.extraLarge,
-				boxShadow: "0px 2px 2px rgba(0, 0, 0, 0.25)",
-				width: "100%",
-				padding: "2.4rem 4rem",
 				backgroundColor: `color-mix(in srgb, ${useSurfaceColorAtElevation((x) => x + 1)}, transparent 60%)`,
-				cursor: "pointer",
-				":hover": { filter: "brightness(1.2)" },
 			}}
 		>
 			<Text.BodyLarge
 				alpha="high"
-				css={{
-					display: "flex",
-					alignItems: "center",
-					gap: "3.7rem",
-					"@media(min-width: 375px)": { fontSize: "2.4rem" },
-				}}
+				className="flex items-center gap-[3.7rem] min-[375px]:text-[2.4rem]"
 			>
 				<IconContext.Provider value={{ size: "1em" }}>{icon}</IconContext.Provider>
 				{label}

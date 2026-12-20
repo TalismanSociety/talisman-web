@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import { eachDayOfInterval, isSameDay, subDays } from "date-fns"
 import type { ReactNode } from "react"
 import { Suspense, useMemo } from "react"
@@ -24,7 +23,8 @@ import { useSurfaceColorAtElevation } from "@/ui/atoms/Surface"
 import { Text } from "@/ui/atoms/Text"
 import { DescriptionList } from "@/ui/molecules/DescriptionList"
 import { ListItem } from "@/ui/molecules/ListItem"
-import { SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR, SideSheet } from "@/ui/molecules/SideSheet"
+import { SideSheet } from "@/ui/molecules/SideSheet"
+import { useTheme } from "@/ui/theme"
 import { Decimal } from "@/util/Decimal"
 import { truncateAddress } from "@/util/truncateAddress"
 
@@ -55,33 +55,20 @@ const Stats = (props: {
 	const now = useMemo(() => props.currentDate ?? new Date(), [props.currentDate?.getTime()])
 
 	return (
-		<div
-			css={{
-				display: "flex",
-				flexDirection: "column",
-				gap: "2.4rem",
-				[SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR]: { width: "40rem" },
-			}}
-		>
+		<div className="flex flex-col gap-[2.4rem] md:w-[40rem]">
 			<ListItem
 				headlineContent={props.account.name ?? truncateAddress(props.account.address)}
 				supportingContent={truncateAddress(props.account.address)}
 				leadingContent={<AccountIcon account={props.account} size="4rem" />}
-				css={{ paddingRight: 0, paddingLeft: 0 }}
+				className="px-0"
 			/>
-			<Text.Body css={{ display: "flex", justifyContent: "space-between", gap: "0.8rem" }}>
+			<Text.Body className="flex justify-between gap-[0.8rem]">
 				<Text.Body>Pool</Text.Body>
 				<Text.Body>{props.poolName}</Text.Body>
 			</Text.Body>
-			<div
-				css={{
-					display: "grid",
-					gridTemplateColumns: "repeat(auto-fit, minmax(min(15rem, 100%), 1fr))",
-					gap: "2.4rem 0.8rem",
-				}}
-			>
+			<div className="grid grid-cols-[repeat(auto-fit,minmax(min(15rem,100%),1fr))] gap-x-[0.8rem] gap-y-[2.4rem]">
 				<ListItem
-					css={{ padding: 0 }}
+					className="p-0"
 					leadingContent={
 						<TonalIcon>
 							<Zap />
@@ -92,7 +79,7 @@ const Stats = (props: {
 				/>
 				{props.rewards !== undefined && (
 					<ListItem
-						css={{ padding: 0 }}
+						className="p-0"
 						leadingContent={
 							<TonalIcon>
 								<Earn />
@@ -103,7 +90,7 @@ const Stats = (props: {
 					/>
 				)}
 				<ListItem
-					css={{ padding: 0 }}
+					className="p-0"
 					leadingContent={
 						<TonalIcon>
 							<Percent />
@@ -113,7 +100,7 @@ const Stats = (props: {
 					headlineContent={props.apr}
 				/>
 				<ListItem
-					css={{ padding: 0 }}
+					className="p-0"
 					leadingContent={
 						<TonalIcon>
 							<Clock />
@@ -126,11 +113,11 @@ const Stats = (props: {
 			{props.last15DaysPayouts !== undefined && (
 				<PayoutsChart now={now} payouts={props.last15DaysPayouts} />
 			)}
-			<div css={{ flex: "33rem" }}>
+			<div className="flex-[33rem]">
 				{props.subscanPayoutsUrl !== undefined && (
-					<section css={{ marginBottom: "2.4rem" }}>
+					<section className="mb-[2.4rem]">
 						<Text.H4>Latest payouts</Text.H4>
-						<DescriptionList css={{ marginTop: "1.6rem", marginBottom: "1.6rem" }}>
+						<DescriptionList className="my-[1.6rem]">
 							{props.mostRecentPayouts !== undefined && (
 								<LatestPayouts payouts={props.mostRecentPayouts} />
 							)}
@@ -140,12 +127,8 @@ const Stats = (props: {
 									<Text.Noop.A
 										href={props.subscanPayoutsUrl}
 										target="_blank"
-										css={{
-											color: theme.color.primary,
-											display: "inline-flex",
-											alignItems: "center",
-											gap: "0.25em",
-										}}
+										className="inline-flex items-center gap-[0.25em]"
+										style={{ color: theme.color.primary }}
 									>
 										View all on Subscan <ExternalLink size="1em" />
 									</Text.Noop.A>
@@ -189,19 +172,13 @@ const PayoutsChart = (props: { now: Date; payouts: readonly PayoutEntry[] }) => 
 
 	return (
 		<section
-			css={{
-				flex: "2 1 auto",
-				display: "flex",
-				flexDirection: "column",
-				borderRadius: "0.8rem",
-				border: `solid 2px ${useSurfaceColorAtElevation((x) => x + 1)}`,
-				padding: "1.6rem",
-			}}
+			className="flex flex-[2_1_auto] flex-col rounded-[0.8rem] border-2 border-solid p-[1.6rem]"
+			style={{ borderColor: useSurfaceColorAtElevation((x) => x + 1) }}
 		>
-			<header css={{ display: "contents" }}>
+			<header className="contents">
 				<Text.H4>Payouts over last 15 days</Text.H4>
 			</header>
-			<div css={{ flex: 1 }}>
+			<div className="flex-1">
 				<VictoryChart
 					domainPadding={25}
 					height={225}
@@ -398,7 +375,7 @@ const ExistingPool = (props: { pool: DerivedPool }) => {
 const NominationPoolsStatisticsSideSheet = (props: NominationPoolsStatisticsSideSheetProps) => (
 	<SideSheet
 		title={
-			<div css={{ display: "flex", alignItems: "center", gap: "0.25em" }}>
+			<div className="flex items-center gap-[0.25em]">
 				<BarChart /> Statistics
 			</div>
 		}
@@ -407,13 +384,7 @@ const NominationPoolsStatisticsSideSheet = (props: NominationPoolsStatisticsSide
 		<ErrorBoundary>
 			<Suspense
 				fallback={
-					<div
-						css={{
-							display: "flex",
-							justifyContent: "center",
-							[SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR]: { width: "40rem" },
-						}}
-					>
+					<div className="flex justify-center md:w-[40rem]">
 						<CircularProgressIndicator size="4rem" />
 					</div>
 				}

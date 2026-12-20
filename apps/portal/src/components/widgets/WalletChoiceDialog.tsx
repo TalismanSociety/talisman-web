@@ -18,13 +18,13 @@ export const WalletChoiceDialog = () => {
 					targetWidth="40rem"
 					onRequestDismiss={() => choice.choose(undefined)}
 				>
-					<div css={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+					<div className="flex flex-col gap-[0.8rem]">
 						{choice.options.map((option) => (
 							<Clickable.WithFeedback
 								key={option.walletAccountId}
 								onClick={() => choice.choose(option)}
 							>
-								<Surface css={{ borderRadius: "1.6rem" }}>
+								<Surface className="rounded-[1.6rem]">
 									<ListItem
 										leadingContent={<AccountIcon account={option} size="3.2rem" />}
 										headlineContent={option.walletName}

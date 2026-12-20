@@ -234,7 +234,7 @@ export const AssetSelect = <T extends ChainInfo>(props: {
 	iconSize?: string | number
 }) => (
 	<Select
-		css={{ width: "100%" }}
+		className="w-full"
 		value={props.selectedChain.id}
 		renderSelected={
 			props.inTransition
@@ -261,7 +261,7 @@ export const AssetSelect = <T extends ChainInfo>(props: {
 					<img
 						alt={x.nativeToken?.symbol}
 						src={x.nativeToken?.logo}
-						css={{ width: props.iconSize ?? "2.4rem", height: props.iconSize ?? "2.4rem" }}
+						style={{ width: props.iconSize ?? "2.4rem", height: props.iconSize ?? "2.4rem" }}
 					/>
 				}
 				headlineContent={x.nativeToken?.symbol}

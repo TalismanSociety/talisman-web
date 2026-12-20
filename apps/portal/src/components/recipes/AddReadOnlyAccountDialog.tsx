@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import type { ReactNode } from "react"
 import Loader from "@/assets/icons/loader.svg?react"
 import { Button } from "@/ui/atoms/Button"
@@ -9,6 +8,7 @@ import { useSurfaceColor } from "@/ui/atoms/Surface"
 import { AlertDialog } from "@/ui/molecules/AlertDialog"
 import { ListItem } from "@/ui/molecules/ListItem"
 import { TextInput } from "@/ui/molecules/TextInput"
+import { useTheme } from "@/ui/theme"
 import { isNilOrWhitespace } from "@/util/nil"
 import { truncateAddress } from "@/util/truncateAddress"
 
@@ -38,7 +38,8 @@ const PopularAccount = (props: {
 			leadingContent={<Identicon value={props.address} size="3.2rem" />}
 			headlineContent={props.name}
 			supportingContent={props.description ?? truncateAddress(props.address)}
-			css={{ borderRadius: "1.2rem", backgroundColor: useSurfaceColor() }}
+			className="rounded-[1.2rem]"
+			style={{ backgroundColor: useSurfaceColor() }}
 		/>
 	</Clickable.WithFeedback>
 )
@@ -52,10 +53,7 @@ export const AddReadOnlyAccountDialog = Object.assign(
 				onRequestDismiss={props.onRequestDismiss}
 				title="Add watched account"
 				content={
-					<form
-						onSubmit={(event) => event.preventDefault()}
-						css={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}
-					>
+					<form onSubmit={(event) => event.preventDefault()} className="flex flex-col gap-[0.8rem]">
 						<TextInput
 							value={props.name}
 							onChange={(event) => props.onChangeName(event.target.value)}
@@ -76,36 +74,19 @@ export const AddReadOnlyAccountDialog = Object.assign(
 								leadingContent={<Identicon value={props.resultingAddress} size="4rem" />}
 								headlineContent={isNilOrWhitespace(props.name) ? undefined : props.name}
 								supportingContent={truncateAddress(props.resultingAddress)}
-								css={{
-									marginTop: "0.8rem",
-									border: `2px solid ${theme.color.outlineVariant}`,
-									borderRadius: "0.8rem",
-								}}
+								className="mt-[0.8rem] rounded-[0.8rem] border-2 border-solid"
+								style={{ borderColor: theme.color.outlineVariant }}
 							/>
 						)}
 						<Button
 							onClick={props.onConfirm}
 							disabled={props.confirmState === "disabled"}
-							css={{ width: "100%", marginTop: "2.4rem" }}
+							className="mt-[2.4rem] w-full"
 						>
 							Add
 						</Button>
-						<Hr css={{ marginTop: "3.2rem", marginBottom: "3.2rem" }}>
-							Or add one of the popular accounts
-						</Hr>
-						<div
-							css={{
-								display: "grid",
-								gridTemplateColumns: `repeat(1, minmax(0, 1fr))`,
-								gap: "1.6rem",
-								"@media(min-width: 562px)": {
-									gridTemplateColumns: `repeat(2, minmax(0, 1fr))`,
-								},
-								"@media(min-width: 1024px)": {
-									gridTemplateColumns: `repeat(3, minmax(0, 1fr))`,
-								},
-							}}
-						>
+						<Hr className="my-[3.2rem]">Or add one of the popular accounts</Hr>
+						<div className="grid grid-cols-1 gap-[1.6rem] min-[562px]:grid-cols-2 lg:grid-cols-3">
 							{props.popularAccounts}
 						</div>
 					</form>

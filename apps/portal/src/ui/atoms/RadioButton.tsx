@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import type { DetailedHTMLProps, InputHTMLAttributes } from "react"
 
 import { Surface } from "./Surface"
@@ -9,30 +8,12 @@ export type RadioButtonProps = DetailedHTMLProps<
 >
 
 export const RadioButton = (props: RadioButtonProps) => {
-	const theme = useTheme()
 	return (
 		<Surface
 			as="input"
 			type="radio"
 			checked={props.checked}
-			css={{
-				appearance: "none",
-				display: "inline-flex",
-				borderRadius: theme.shape.small,
-				width: "1.6rem",
-				height: "1.6rem",
-				":checked": {
-					":before": {
-						content: '""',
-						display: "block",
-						margin: "auto",
-						width: "0.8rem",
-						height: "0.8rem",
-						borderRadius: theme.shape.extraSmall,
-						backgroundColor: theme.color.primary,
-					},
-				},
-			}}
+			className="inline-flex appearance-none rounded-[0.8rem] size-[1.6rem] checked:before:block checked:before:m-auto checked:before:size-[0.8rem] checked:before:rounded-[0.4rem] checked:before:bg-[#d5ff5c]"
 		/>
 	)
 }

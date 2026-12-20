@@ -1,9 +1,9 @@
-import { useTheme } from "@emotion/react"
 import type { ButtonHTMLAttributes, DetailedHTMLProps, ReactNode } from "react"
 import { useMemo } from "react"
 import { IconContext } from "@/icons/utils"
-
+import { cn } from "@/util/cn"
 import type { ContentAlpha } from "../theme"
+import { useTheme } from "../theme"
 import { CircularProgressIndicator } from "./CircularProgressIndicator"
 import { useSurfaceColor } from "./Surface"
 import { Text } from "./Text"
@@ -54,33 +54,15 @@ export const Chip = ({
 			alpha={props.contentAlpha}
 			{...props}
 			disabled={functionallyDisabled}
-			css={[
-				{
-					color: contentColor,
-					lineHeight: "1em",
-					display: "inline-flex",
-					alignItems: "center",
-					gap: "0.25em",
-					border: "none",
-					borderRadius: theme.shape.full,
-					padding: "0.2em 0.8em",
-					background: containerColor,
-				},
-				props.onClick && {
-					cursor: "pointer",
-					transition: "ease",
-					":hover": { opacity: 0.8 },
-				},
-				loading && { cursor: "progress" },
-				props.disabled && {
-					opacity: theme.contentAlpha.disabled,
-					cursor: "not-allowed",
-					":hover": { opacity: theme.contentAlpha.disabled },
-				},
-				hasLeadingContent && {
-					paddingLeft: "0.7em",
-				},
-			]}
+			className={cn(
+				"leading-[1em] inline-flex items-center gap-[0.25em] border-none rounded-[100dvw] py-[0.2em] px-[0.8em]",
+				props.onClick && "cursor-pointer [transition:ease] hover:opacity-80",
+				loading && "cursor-progress",
+				props.disabled && "opacity-50 cursor-not-allowed hover:opacity-50",
+				hasLeadingContent && "pl-[0.7em]",
+				props.className
+			)}
+			style={{ color: contentColor, background: containerColor, ...props.style }}
 		>
 			<IconContext.Provider value={{ size: "1em" }}>
 				{loading ? <CircularProgressIndicator /> : leadingContent}

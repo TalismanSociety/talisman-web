@@ -1,5 +1,4 @@
-import { keyframes, useTheme } from "@emotion/react"
-
+import { cn } from "@/util/cn"
 import { useSurfaceColor, useSurfaceColorAtElevation } from "./Surface"
 
 export type SkeletonProps = React.DetailedHTMLProps<
@@ -9,45 +8,19 @@ export type SkeletonProps = React.DetailedHTMLProps<
 	animate?: boolean
 }
 
-const pulse = keyframes`
-  50% {
-    opacity: 0.5;
-  }
-`
-
-const pulseAnimation = { animation: `${pulse} 2s cubic-bezier(0.4, 0, 0.6, 1) infinite` }
-
 export const Skeleton = {
-	Surface: ({ animate = true, ...props }: SkeletonProps) => {
-		const theme = useTheme()
-		const surfaceColor = useSurfaceColor()
-		return (
-			<div
-				{...props}
-				css={[
-					{
-						borderRadius: theme.shape.medium,
-						background: surfaceColor,
-					},
-					animate && pulseAnimation,
-				]}
-			/>
-		)
-	},
-	Foreground: ({ animate, ...props }: SkeletonProps) => {
-		const theme = useTheme()
-		const elevatedSurfaceColor = useSurfaceColorAtElevation((x) => x + 1)
-		return (
-			<div
-				{...props}
-				css={[
-					{
-						backgroundColor: elevatedSurfaceColor,
-						borderRadius: theme.shape.medium,
-					},
-					animate && pulseAnimation,
-				]}
-			/>
-		)
-	},
+	Surface: ({ animate = true, ...props }: SkeletonProps) => (
+		<div
+			{...props}
+			className={cn("rounded-[1.2rem]", animate && "animate-pulse", props.className)}
+			style={{ background: useSurfaceColor(), ...props.style }}
+		/>
+	),
+	Foreground: ({ animate, ...props }: SkeletonProps) => (
+		<div
+			{...props}
+			className={cn("rounded-[1.2rem]", animate && "animate-pulse", props.className)}
+			style={{ backgroundColor: useSurfaceColorAtElevation((x) => x + 1), ...props.style }}
+		/>
+	),
 }

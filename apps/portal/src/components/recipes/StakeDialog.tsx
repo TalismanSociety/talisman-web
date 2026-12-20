@@ -3,7 +3,8 @@ import { Zap } from "@/icons"
 import { Text } from "@/ui/atoms/Text"
 import type { InfoCardProps } from "@/ui/molecules/InfoCard"
 import { InfoCard } from "@/ui/molecules/InfoCard"
-import { SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR, SideSheet } from "@/ui/molecules/SideSheet"
+import { SideSheet } from "@/ui/molecules/SideSheet"
+import { cn } from "@/util/cn"
 
 export type StakeDialogProps = {
 	open?: boolean
@@ -28,15 +29,11 @@ export const StakeDialog = Object.assign(
 				</div>
 			}
 			subtitle="Nomination pool staking"
-			css={{
-				[`${SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR}`]: {
-					minWidth: "51.2rem",
-				},
-			}}
+			className="md:min-w-[51.2rem]"
 		>
 			{stats}
 			{stakeInput}
-			<Text.Body as="p" css={{ marginTop: "4.8rem" }}>
+			<Text.Body as="p" className="mt-[4.8rem]">
 				Nomination pools allow participants to permissionlessly pool funds together to stake as a
 				group. Benefits of contributing your stake to a nomination pool include no staking minimum,
 				no need for a stash and controller account, and the selection of validators on your behalf.{" "}
@@ -48,12 +45,13 @@ export const StakeDialog = Object.assign(
 		LearnMore,
 		Stats: Object.assign(
 			(props: PropsWithChildren) => (
-				<section
-					{...props}
-					css={{ display: "flex", alignItems: "center", gap: "1.6rem", marginBottom: "1.6rem" }}
-				/>
+				<section {...props} className="mb-[1.6rem] flex items-center gap-[1.6rem]" />
 			),
-			{ Item: (props: InfoCardProps) => <InfoCard {...props} css={{ flex: 1 }} /> }
+			{
+				Item: (props: InfoCardProps) => (
+					<InfoCard {...props} className={cn("flex-1", props.className)} />
+				),
+			}
 		),
 	}
 )

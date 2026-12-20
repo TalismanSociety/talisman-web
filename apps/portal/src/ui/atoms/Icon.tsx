@@ -1,6 +1,7 @@
-import { useTheme } from "@emotion/react"
 import type { ComponentPropsWithoutRef, ElementType } from "react"
 import { IconContext } from "@/icons/utils"
+import { cn } from "@/util/cn"
+import { useTheme } from "../theme"
 
 import { useSurfaceColor } from "./Surface"
 
@@ -34,20 +35,15 @@ export const Icon = <T extends IconElementType = "figure">({
 	return (
 		<Component
 			{...(props as any)}
-			css={{
-				display: "flex",
-				justifyContent: "center",
-				alignItems: "center",
-				margin: 0,
-				padding: 0,
-				width: size,
-				height: size,
-				border: "none",
-				borderRadius: `calc(${size}/2)`,
-				color: contentColor,
-				backgroundColor: containerColor,
-				overflow: "hidden",
-				transition: ".25s",
+			className={cn(
+				"flex justify-center items-center m-0 p-0 border-none overflow-hidden [transition:0.25s] text-(color:--icon-color) bg-(color:--icon-bg) w-(--icon-size) h-(--icon-size) rounded-[calc(var(--icon-size)/2)]",
+				props["className"]
+			)}
+			style={{
+				"--icon-size": typeof size === "number" ? `${size}px` : size,
+				"--icon-color": contentColor,
+				"--icon-bg": containerColor,
+				...props["style"],
 			}}
 		>
 			<IconContext.Provider value={{ size: `calc(${size} * 0.5)` }}>

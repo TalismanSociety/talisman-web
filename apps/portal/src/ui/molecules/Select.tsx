@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import {
 	autoPlacement,
 	autoUpdate,
@@ -21,6 +20,8 @@ import React, {
 	useState,
 } from "react"
 import { ChevronDown, X } from "@/icons"
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 
 import { CircularProgressIndicator } from "../atoms/CircularProgressIndicator"
 import { FloatingPortal } from "../atoms/FloatingPortal"
@@ -53,35 +54,17 @@ type SelectItemProps = {
 }
 
 const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>((props, ref) => (
-	<div
-		ref={ref}
-		className={props.className}
-		css={{
-			display: "flex",
-			alignItems: "center",
-			gap: "1rem",
-			overflow: "hidden",
-		}}
-	>
+	<div ref={ref} className={cn("flex items-center gap-[1rem] overflow-hidden", props.className)}>
 		{props.leadingIcon && (
-			<figure
-				css={{ display: "flex", alignItems: "center", maxWidth: 40, maxHeight: 40, margin: 0 }}
-			>
+			<figure className="m-0 flex max-h-[40px] max-w-[40px] items-center">
 				{props.leadingIcon}
 			</figure>
 		)}
-		<div css={{ overflow: "hidden" }}>
-			<Text.Body
-				as="div"
-				alpha="high"
-				css={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
-			>
+		<div className="overflow-hidden">
+			<Text.Body as="div" alpha="high" className="truncate">
 				{props.headlineContent}
 			</Text.Body>
-			<Text.Body
-				as="div"
-				css={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
-			>
+			<Text.Body as="div" className="truncate">
 				{props.supportingContent}
 			</Text.Body>
 		</div>
@@ -257,13 +240,7 @@ export const Select = Object.assign(
 							tabIndex={index === activeIndex ? 0 : 1}
 							aria-selected={selected && index === activeIndex}
 							onClick={() => select(child.props.value)}
-							css={{
-								":hover": {
-									filter: "brightness(1.2)",
-								},
-								filter: selected ? "brightness(1.4)" : undefined,
-								cursor: "pointer",
-							}}
+							className={cn("cursor-pointer hover:brightness-120", selected && "brightness-140")}
 						>
 							{children}
 						</li>
@@ -281,14 +258,13 @@ export const Select = Object.assign(
 
 		return (
 			<motion.div
-				className={props.className}
+				className={cn("inline-block", props.className)}
 				initial="false"
 				animate={String(open)}
 				variants={{
 					true: { filter: "drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25))" },
 					false: { filter: "drop-shadow(0 0 0 rgba(0, 0, 0, 0.25))" },
 				}}
-				css={{ display: "inline-block" }}
 			>
 				<Surface
 					as={motion.button}
@@ -305,24 +281,11 @@ export const Select = Object.assign(
 							borderRadius: theme.shape.full,
 						},
 					}}
-					css={[
-						{
-							position: "relative",
-							display: "flex",
-							alignItems: "center",
-							justifyContent: "space-between",
-							gap: "1.6rem",
-							textAlign: "start",
-							padding: "0.75rem 1.25rem",
-							cursor: props.isDisabled ? "not-allowed" : "pointer",
-							width: "100%",
-						},
-						!detached &&
-							open && {
-								borderBottomLeftRadius: `0 !important`,
-								borderBottomRightRadius: `0 !important`,
-							},
-					]}
+					className={cn(
+						"relative flex w-full items-center justify-between gap-[1.6rem] px-[1.25rem] py-[0.75rem] text-start",
+						props.isDisabled ? "cursor-not-allowed" : "cursor-pointer",
+						!detached && open && "rounded-b-none!"
+					)}
 					{...getReferenceProps()}
 				>
 					{selectedChild ??
@@ -337,16 +300,10 @@ export const Select = Object.assign(
 								ref={inputRef}
 								placeholder={typeof props.placeholder === "string" ? props.placeholder : ""}
 								onFocus={() => setOpen(true)}
-								style={{
-									fontSize: "14px",
-									backgroundColor: "transparent",
-									padding: 0,
-									height: "max-content",
-									width: "100%",
-								}}
+								className="h-max w-full bg-transparent p-0 text-[14px]"
 							/>
 						) : (
-							<Text.Body as="div" css={{ pointerEvents: "none", userSelect: "none" }}>
+							<Text.Body as="div" className="pointer-events-none select-none">
 								<Text.Body alpha="disabled">{props.placeholder}</Text.Body>
 							</Text.Body>
 						))}
@@ -356,7 +313,7 @@ export const Select = Object.assign(
 						<X />
 					) : (
 						<ChevronDown
-							css={{ transform: open ? "rotate(180deg)" : undefined, transition: "ease 0.25s" }}
+							className={cn("[transition:ease_0.25s]", open && "[transform:rotate(180deg)]")}
 						/>
 					)}
 				</Surface>
@@ -379,32 +336,19 @@ export const Select = Object.assign(
 								transitionEnd: { visibility: "hidden" },
 							},
 						}}
-						css={[
-							{
-								margin: 0,
-								padding: 0,
-								backgroundColor: surfaceColor,
-								listStyle: "none",
-								li: {
-									padding: "1.2rem 1.25rem",
-									backgroundColor: surfaceColor,
-								},
-								// Top spacer for animation overlap
-								"::before": {
-									content: '""',
-									display: "block",
-									position: "sticky",
-									top: 0,
-									height: overlap,
-									backgroundColor: surfaceColor,
-								},
-							},
-							detached
-								? { borderRadius: cappedShape }
-								: { borderBottomLeftRadius: cappedShape, borderBottomRightRadius: cappedShape },
-						]}
+						className={cn(
+							"m-0 list-none p-0",
+							"[&_li]:bg-inherit [&_li]:px-[1.25rem] [&_li]:py-[1.2rem]",
+							// Top spacer for animation overlap
+							"before:sticky before:top-0 before:block before:bg-inherit before:content-['']",
+							detached ? "before:h-0" : "before:h-[6px]"
+						)}
 						{...getFloatingProps({
 							style: {
+								backgroundColor: surfaceColor,
+								...(detached
+									? { borderRadius: cappedShape }
+									: { borderBottomLeftRadius: cappedShape, borderBottomRightRadius: cappedShape }),
 								position: strategy,
 								top: y ?? 0,
 								left: x ?? 0,

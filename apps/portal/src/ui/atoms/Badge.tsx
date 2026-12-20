@@ -1,5 +1,6 @@
 import type { CSSProperties, PropsWithChildren, ReactNode } from "react"
 import { IconContext } from "@/icons/utils"
+import { cn } from "@/util/cn"
 
 import { Text } from "./Text"
 
@@ -14,21 +15,12 @@ export const Badge = ({ containerColor, contentColor, children, ...passProps }: 
 	<Text.BodySmall
 		as="div"
 		{...passProps}
-		css={(theme) => [
-			{
-				color: contentColor ?? theme.color.onError,
-				display: "inline-block",
-				borderRadius: theme.shape.full,
-				minWidth: "1.6em",
-				lineHeight: "1em",
-				padding: "0.3em",
-				backgroundColor: theme.color.error,
-				textAlign: "center",
-				svg: { display: "block" },
-			},
-			children === undefined && { minWidth: "revert", width: "0.8rem", height: "0.8rem" },
-		]}
-		style={{ backgroundColor: containerColor }}
+		className={cn(
+			"inline-block rounded-[100dvw] leading-[1em] p-[0.3em] text-center [&_svg]:block bg-[#d22424]",
+			children === undefined ? "size-[0.8rem] min-w-[revert]" : "min-w-[1.6em]",
+			passProps.className
+		)}
+		style={{ backgroundColor: containerColor, color: contentColor, ...passProps.style }}
 	>
 		<IconContext.Provider value={{ size: "1em" }}>{children}</IconContext.Provider>
 	</Text.BodySmall>
@@ -41,31 +33,13 @@ export type BadgedBoxProps = PropsWithChildren<{
 
 export const BadgedBox = ({ overlap = "rectangular", ...props }: BadgedBoxProps) => {
 	return (
-		<div
-			css={{
-				position: "relative",
-				// Trick to make parent height equal to child
-				display: "inline-flex",
-			}}
-		>
+		<div className="relative inline-flex">
 			{props.children}
 			<div
-				css={[
-					{
-						position: "absolute",
-						transform: "scale(1) translate(50%, -50%)",
-						transformOrigin: "100% 0% 0px",
-					},
-					overlap === "rectangular"
-						? {
-								top: 0,
-								right: 0,
-							}
-						: {
-								top: "14%",
-								right: "14%",
-							},
-				]}
+				className={cn(
+					"absolute origin-top-right [transform:scale(1)_translate(50%,-50%)]",
+					overlap === "rectangular" ? "top-0 right-0" : "top-[14%] right-[14%]"
+				)}
 			>
 				{props.badge}
 			</div>

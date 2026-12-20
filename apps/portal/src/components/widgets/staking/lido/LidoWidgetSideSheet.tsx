@@ -1,9 +1,8 @@
-import { ClassNames } from "@emotion/react"
 import { useEffect } from "react"
 import { useConnection, useSwitchChain } from "wagmi"
 import type { LidoSuite } from "@/domains/staking/lido/types"
 import { Zap } from "@/icons"
-import { SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR, SideSheet } from "@/ui/molecules/SideSheet"
+import { SideSheet } from "@/ui/molecules/SideSheet"
 
 type LidoWidgetSideSheetProps = {
 	url: string
@@ -22,35 +21,19 @@ const LidoWidgetSideSheet = (props: LidoWidgetSideSheetProps) => {
 	}, [chain?.id, props.lidoSuite.chain.id, switchChain])
 
 	return (
-		<ClassNames>
-			{({ css }) => (
-				<SideSheet
-					title={
-						<div className="flex items-center gap-2">
-							<Zap />
-							Stake
-						</div>
-					}
-					onRequestDismiss={props.onRequestDismiss}
-					css={{
-						display: "flex",
-						flexDirection: "column",
-					}}
-					contentContainerClassName={css({ flex: 1, padding: "0 !important" })}
-				>
-					<iframe
-						src={props.url}
-						css={{
-							flex: 1,
-							border: "none",
-							width: "100%",
-							height: "100%",
-							[SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR]: { width: "55rem" },
-						}}
-					/>
-				</SideSheet>
-			)}
-		</ClassNames>
+		<SideSheet
+			title={
+				<div className="flex items-center gap-2">
+					<Zap />
+					Stake
+				</div>
+			}
+			onRequestDismiss={props.onRequestDismiss}
+			className="flex flex-col"
+			contentContainerClassName="flex-1 p-0!"
+		>
+			<iframe src={props.url} className="h-full w-full flex-1 border-none md:w-[55rem]" />
+		</SideSheet>
 	)
 }
 

@@ -57,13 +57,13 @@ function Layout() {
 						<PortfolioAddressSearch />
 						<div>
 							<Text.BodyLarge as="div">Staking balance</Text.BodyLarge>
-							<Text.H3 as="div" css={{ marginTop: "0.125em" }}>
+							<Text.H3 as="div" className="mt-[0.125em]">
 								<TotalStaked />
 							</Text.H3>
 						</div>
 					</PageHeaderItem>
 				</PageHeader>
-				<Surface css={{ borderRadius: "1.6rem", padding: "1.6rem" }}>
+				<Surface className="rounded-[1.6rem] p-[1.6rem]">
 					<Outlet />
 				</Surface>
 			</div>

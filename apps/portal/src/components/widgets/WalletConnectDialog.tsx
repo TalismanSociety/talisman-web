@@ -35,7 +35,7 @@ const PairingCode = ({ uri }: { uri: string }) => {
 			title="WalletConnect pairing code"
 			size={256}
 			marginSize={4}
-			css={{ alignSelf: "center", maxWidth: "100%", height: "auto", borderRadius: "1.2rem" }}
+			className="h-auto max-w-full self-center rounded-[1.2rem]"
 		/>
 	)
 
@@ -47,12 +47,12 @@ const PairingCode = ({ uri }: { uri: string }) => {
 					: "Scan this code with your mobile wallet."}
 			</Text.Body>
 			{!touch && code}
-			<Button css={{ width: "100%" }} onClick={copy} aria-live="polite">
+			<Button className="w-full" onClick={copy} aria-live="polite">
 				{label}
 			</Button>
 			{touch && (
 				<>
-					<Button css={{ width: "100%" }} as="a" href={uri} variant="surface">
+					<Button className="w-full" as="a" href={uri} variant="surface">
 						Open wallet
 					</Button>
 					{code}
@@ -76,12 +76,12 @@ export const WalletConnectDialog = () => {
 			targetWidth="40rem"
 			onRequestDismiss={pairing.cancel}
 		>
-			<div css={{ display: "flex", flexDirection: "column", gap: "1.6rem", textAlign: "center" }}>
+			<div className="flex flex-col gap-[1.6rem] text-center">
 				{pairing.status === "connecting" && (
 					<div
 						role="status"
 						aria-label="Preparing code"
-						css={{ display: "grid", placeItems: "center", height: "25.6rem" }}
+						className="grid h-[25.6rem] place-items-center"
 					>
 						<CircularProgressIndicator size={32} />
 					</div>
@@ -90,7 +90,7 @@ export const WalletConnectDialog = () => {
 				{pairing.status === "error" && (
 					<>
 						<Text.Body role="alert">{errors[pairing.reason]}</Text.Body>
-						<Button css={{ width: "100%" }} onClick={pairing.retry}>
+						<Button className="w-full" onClick={pairing.retry}>
 							{pairing.reason === "expired" ? "New code" : "Try again"}
 						</Button>
 					</>

@@ -1,5 +1,6 @@
 import { forwardRef, useImperativeHandle, useRef } from "react"
 import { Search, XCircle } from "@/icons"
+import { cn } from "@/util/cn"
 
 import type { TextInputProps } from "./TextInput"
 import { TextInput } from "./TextInput"
@@ -25,14 +26,10 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>((props, re
 			trailingIcon={
 				<XCircle
 					size="1em"
-					css={[
-						{ cursor: "pointer", transition: "ease 0.5s" },
-						!hasValue && {
-							transform: "translateX(50%)",
-							opacity: 0,
-							pointerEvents: "none",
-						},
-					]}
+					className={cn(
+						"cursor-pointer [transition:ease_0.5s]",
+						!hasValue && "pointer-events-none opacity-0 [transform:translateX(50%)]"
+					)}
 					onClick={() => {
 						if (innerRef.current !== null) {
 							Object.getOwnPropertyDescriptor(

@@ -1,9 +1,9 @@
-import type { Theme } from "@emotion/react"
 import { createLink } from "@tanstack/react-router"
 import type { AnchorHTMLAttributes, ElementType } from "react"
 import { Zap } from "@/icons"
 import type { ButtonProps } from "@/ui/atoms/Button"
 import { Button } from "@/ui/atoms/Button"
+import { cn } from "@/util/cn"
 
 const StakeButton = <T extends ElementType>(props: Omit<ButtonProps<T>, "children">) => (
 	// @ts-expect-error
@@ -11,7 +11,7 @@ const StakeButton = <T extends ElementType>(props: Omit<ButtonProps<T>, "childre
 		{...props}
 		variant="surface"
 		leadingIcon={<Zap />}
-		css={(theme: Theme) => ({ color: theme.color.primary })}
+		className={cn("text-primary", props["className"])}
 	>
 		Stake
 	</Button>

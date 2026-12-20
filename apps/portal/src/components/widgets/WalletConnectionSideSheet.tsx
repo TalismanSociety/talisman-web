@@ -1,4 +1,3 @@
-import { ClassNames, useTheme } from "@emotion/react"
 import type { WalletPlatform } from "@kheopskit/core"
 import { bind } from "@react-rxjs/core"
 import { useSignetSdk } from "@talismn/signet-apps-sdk"
@@ -23,8 +22,10 @@ import { Hr } from "@/ui/atoms/Hr"
 import { Surface } from "@/ui/atoms/Surface"
 import { Text } from "@/ui/atoms/Text"
 import { ListItem } from "@/ui/molecules/ListItem"
-import { SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR, SideSheet } from "@/ui/molecules/SideSheet"
+import { SideSheet } from "@/ui/molecules/SideSheet"
 import { toast } from "@/ui/molecules/Toaster"
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 
 const talismanInstalled = "talismanEth" in globalThis
 
@@ -36,7 +37,7 @@ const platformLabels = {
 
 const PlatformLabel = (props: { platforms: readonly WalletPlatform[] }) =>
 	props.platforms.length > 0 && (
-		<Text.BodySmall alpha="medium" css={{ marginLeft: "0.4rem" }}>
+		<Text.BodySmall alpha="medium" className="ml-[0.4rem]">
 			({props.platforms.map((platform) => platformLabels[platform]).join(" + ")})
 		</Text.BodySmall>
 	)
@@ -68,30 +69,20 @@ const ConnectionChip = (props: ConnectionButtonProps) => {
 		<Chip
 			{...props}
 			size="lg"
-			css={{
-				border: `1px solid ${connectionColor}`,
-				borderRadius: "2rem",
-				background: "transparent",
-				padding: "0.6rem 0.8rem",
-				pointerEvents: "none",
-			}}
+			containerColor="transparent"
+			className={cn(
+				"pointer-events-none rounded-[2rem] border border-solid px-[0.8rem] py-[0.6rem]",
+				props.className
+			)}
+			style={{ borderColor: connectionColor, ...props.style }}
 			leadingContent={
 				<div
-					css={{
-						position: "relative",
-						width: "1.4rem",
-						height: "1.4rem",
-						border: `0.2rem solid color-mix(in srgb, ${connectionColor}, transparent 70%)`,
-						borderRadius: "0.7rem",
-					}}
+					className="relative size-[1.4rem] rounded-[0.7rem] border-[0.2rem] border-solid"
+					style={{ borderColor: `color-mix(in srgb, ${connectionColor}, transparent 70%)` }}
 				>
 					<div
-						css={{
-							position: "absolute",
-							inset: "0.2rem",
-							borderRadius: "50%",
-							backgroundColor: connectionColor,
-						}}
+						className="absolute inset-[0.2rem] rounded-[50%]"
+						style={{ backgroundColor: connectionColor }}
 					/>
 				</div>
 			}
@@ -113,12 +104,7 @@ type WalletConnectionProps = {
 	nonInteractive?: boolean
 }
 
-const itemStyle = () => ({
-	borderRadius: "1.2rem",
-	cursor: "pointer",
-	":hover": { filter: "brightness(1.2)" },
-	[SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR]: { minWidth: "40rem" },
-})
+const ITEM_CLASS_NAME = "cursor-pointer rounded-[1.2rem] hover:brightness-120 md:min-w-[40rem]"
 
 const WalletConnection = (props: WalletConnectionProps) => {
 	const [hovered, setHovered] = useState(false)
@@ -127,11 +113,7 @@ const WalletConnection = (props: WalletConnectionProps) => {
 			as={ListItem}
 			leadingContent={
 				props.iconUrl ? (
-					<img
-						src={props.iconUrl}
-						alt={props.name}
-						css={{ width: "2.4rem", aspectRatio: "1 / 1" }}
-					/>
+					<img src={props.iconUrl} alt={props.name} className="aspect-square w-[2.4rem]" />
 				) : (
 					<Wallet size="2.4rem" />
 				)
@@ -143,7 +125,7 @@ const WalletConnection = (props: WalletConnectionProps) => {
 			onClick={props.connected ? props.onDisconnectRequest : props.onConnectRequest}
 			onMouseEnter={() => setHovered(!props.nonInteractive)}
 			onMouseLeave={() => setHovered(false)}
-			css={itemStyle}
+			className={ITEM_CLASS_NAME}
 		/>
 	)
 }
@@ -154,35 +136,22 @@ const InstallTalisman = () => {
 	}
 
 	return (
-		<a
-			href="https://talisman.xyz/download"
-			target="_blank"
-			css={{ display: "contents" }}
-			rel="noopener"
-		>
+		<a href="https://talisman.xyz/download" target="_blank" className="contents" rel="noopener">
 			<Surface
 				as={ListItem}
 				headlineContent={<WalletName name="Talisman" platforms={["polkadot", "ethereum"]} />}
 				leadingContent={
-					<img
-						src={talismanWalletLogo}
-						alt="Talisman"
-						css={{ width: "2.4rem", aspectRatio: "1 / 1" }}
-					/>
+					<img src={talismanWalletLogo} alt="Talisman" className="aspect-square w-[2.4rem]" />
 				}
 				trailingContent={
 					<Chip
 						size="lg"
-						css={{
-							border: `1px solid transparent`,
-							borderRadius: "2rem",
-							padding: "0.6rem 0.8rem",
-						}}
+						className="rounded-[2rem] border border-solid border-transparent px-[0.8rem] py-[0.6rem]"
 					>
 						Install wallet
 					</Chip>
 				}
-				css={itemStyle}
+				className={ITEM_CLASS_NAME}
 			/>
 		</a>
 	)
@@ -191,7 +160,7 @@ const InstallTalisman = () => {
 const WalletSection = (props: PropsWithChildren<{ title: string }>) => (
 	<section>
 		<h4 className="mb-[16px] text-[1.8rem] font-bold">{props.title}</h4>
-		<div css={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>{props.children}</div>
+		<div className="flex flex-col gap-[0.4rem]">{props.children}</div>
 	</section>
 )
 
@@ -290,72 +259,57 @@ type WalletConnectionSideSheetProps = {
 const WalletConnectionSideSheetComponent = (props: WalletConnectionSideSheetProps) => {
 	const { inSignet } = useSignetSdk()
 	return (
-		<ClassNames>
-			{({ css }) => (
-				<SideSheet
-					title="Connect wallet"
-					headerClassName={css({ marginBottom: "3.2rem" })}
-					onRequestDismiss={props.onRequestDismiss}
-				>
-					{!inSignet && (
-						<Text.Body as="h3" css={{ marginBottom: "3.2rem" }}>
-							Select the wallet to connect to Talisman Portal
-						</Text.Body>
-					)}
-					{inSignet ? (
-						<WalletConnection
-							name="Signet"
-							platforms={[]}
-							// TODO: update to signet official domain for logo
-							iconUrl="https://legendary-griffin-27eef8.netlify.app/logo192.png"
-							connected
-							nonInteractive
-							onConnectRequest={() => {}}
-							onDisconnectRequest={() => {}}
-						/>
-					) : (
-						<div css={{ display: "flex", flexDirection: "column", gap: "2.4rem" }}>
-							<Suspense
-								fallback={
-									<div css={{ [SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR]: { minWidth: "40rem" } }} />
-								}
-							>
-								<WalletSection title="Installed wallets">
-									<InstallTalisman />
-									<SubstrateWalletConnections />
-									<EvmWalletConnections />
-								</WalletSection>
-								<ExternalWalletConnections />
-								<SubstrateAccountsHint />
-							</Suspense>
-							<div>
-								<Hr css={{ marginTop: "1.6rem", marginBottom: "1.6rem" }}>
-									Don't want to connect a wallet?
-								</Hr>
-								<AddReadOnlyAccountDialog>
-									{({ onToggleOpen }) => (
-										<button css={{ display: "contents", cursor: "pointer" }} onClick={onToggleOpen}>
-											<Text.BodyLarge
-												as="div"
-												alpha="high"
-												css={{
-													display: "flex",
-													justifyContent: "center",
-													alignItems: "center",
-													gap: "2rem",
-												}}
-											>
-												<Eye size="2rem" css={{ verticalAlign: "text-top" }} /> Add watched account
-											</Text.BodyLarge>
-										</button>
-									)}
-								</AddReadOnlyAccountDialog>
-							</div>
-						</div>
-					)}
-				</SideSheet>
+		<SideSheet
+			title="Connect wallet"
+			headerClassName="mb-[3.2rem]"
+			onRequestDismiss={props.onRequestDismiss}
+		>
+			{!inSignet && (
+				<Text.Body as="h3" className="mb-[3.2rem]">
+					Select the wallet to connect to Talisman Portal
+				</Text.Body>
 			)}
-		</ClassNames>
+			{inSignet ? (
+				<WalletConnection
+					name="Signet"
+					platforms={[]}
+					// TODO: update to signet official domain for logo
+					iconUrl="https://legendary-griffin-27eef8.netlify.app/logo192.png"
+					connected
+					nonInteractive
+					onConnectRequest={() => {}}
+					onDisconnectRequest={() => {}}
+				/>
+			) : (
+				<div className="flex flex-col gap-[2.4rem]">
+					<Suspense fallback={<div className="md:min-w-[40rem]" />}>
+						<WalletSection title="Installed wallets">
+							<InstallTalisman />
+							<SubstrateWalletConnections />
+							<EvmWalletConnections />
+						</WalletSection>
+						<ExternalWalletConnections />
+						<SubstrateAccountsHint />
+					</Suspense>
+					<div>
+						<Hr className="my-[1.6rem]">Don't want to connect a wallet?</Hr>
+						<AddReadOnlyAccountDialog>
+							{({ onToggleOpen }) => (
+								<button className="contents cursor-pointer" onClick={onToggleOpen}>
+									<Text.BodyLarge
+										as="div"
+										alpha="high"
+										className="flex items-center justify-center gap-[2rem]"
+									>
+										<Eye size="2rem" className="align-text-top" /> Add watched account
+									</Text.BodyLarge>
+								</button>
+							)}
+						</AddReadOnlyAccountDialog>
+					</div>
+				</div>
+			)}
+		</SideSheet>
 	)
 }
 

@@ -18,7 +18,7 @@ export const FloatingPortal = (props: PropsWithChildren & { id?: string }) => {
 
 	return (
 		<>
-			<div ref={setElement} css={{ display: "none" }} />
+			<div ref={setElement} className="hidden" />
 			{root && createPortal(props.children, root, props.id)}
 		</>
 	)

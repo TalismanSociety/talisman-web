@@ -115,7 +115,7 @@ const UseTalismanWallet = () => (
 						target="_blank"
 						rel="noopener noreferrer"
 						href="https://talisman.xyz/download/"
-						css={(theme) => ({ color: theme.color.primary })}
+						className="text-primary"
 					>
 						Talisman Wallet
 					</Text.Body.A>{" "}

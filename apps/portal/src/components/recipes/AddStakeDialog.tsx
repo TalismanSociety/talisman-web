@@ -33,7 +33,7 @@ export type AddStakeDialogProps = AddStakeFormProps & {
 
 export const AddStakeForm = (props: AddStakeFormProps) => (
 	<div>
-		{props.accountSelector && <div css={{ marginBottom: "2.6rem" }}>{props.accountSelector}</div>}
+		{props.accountSelector && <div className="mb-[2.6rem]">{props.accountSelector}</div>}
 		<TextInput
 			type="number"
 			inputMode="decimal"
@@ -50,18 +50,11 @@ export const AddStakeForm = (props: AddStakeFormProps) => (
 			}
 			value={props.amount}
 			onChange={(event) => props.onChangeAmount(event.target.value)}
-			css={{ fontSize: "3rem" }}
+			className="text-[3rem]"
 		/>
-		<div
-			css={{
-				display: "flex",
-				justifyContent: "space-between",
-				alignItems: "center",
-				marginTop: "1.6rem",
-			}}
-		>
+		<div className="mt-[1.6rem] flex items-center justify-between">
 			<Text.Body alpha="high">New staked total</Text.Body>
-			<div css={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+			<div className="flex flex-col items-end">
 				<Text.Body as="div" alpha="high">
 					{props.newAmount}
 				</Text.Body>
@@ -75,14 +68,7 @@ export const AddStakeForm = (props: AddStakeFormProps) => (
 			</div>
 		)}
 		{props.rate && (
-			<div
-				css={{
-					display: "flex",
-					justifyContent: "space-between",
-					alignItems: "center",
-					marginTop: "1.6rem",
-				}}
-			>
+			<div className="mt-[1.6rem] flex items-center justify-between">
 				<Text.Body alpha="high">Rate</Text.Body>
 				<Text.Body as="div" alpha="high">
 					{props.rate}
@@ -93,7 +79,7 @@ export const AddStakeForm = (props: AddStakeFormProps) => (
 			onClick={props.onConfirm}
 			disabled={props.confirmState === "disabled"}
 			loading={props.confirmState === "pending"}
-			css={{ width: "100%", marginTop: "4.6rem" }}
+			className="mt-[4.6rem] w-full"
 		>
 			{props.approvalNeeded ? "Approve Spend" : "Stake"}
 		</Button>
@@ -108,7 +94,7 @@ export const AddStakeDialog = (props: AddStakeDialogProps) => (
 		content={
 			<>
 				{props.banner}
-				<Text.Body as="p" css={{ marginBottom: "2.6rem" }}>
+				<Text.Body as="p" className="mb-[2.6rem]">
 					{props.message}
 				</Text.Body>
 				<AddStakeForm {...props} />

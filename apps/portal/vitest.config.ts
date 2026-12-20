@@ -1,16 +1,11 @@
 import path from "node:path"
-import babel from "@rolldown/plugin-babel"
 import react from "@vitejs/plugin-react"
 import svgr from "vite-plugin-svgr"
 import { defineConfig, mergeConfig } from "vitest/config"
 
 export default mergeConfig(
 	{
-		plugins: [
-			react({ jsxImportSource: "@emotion/react" }),
-			babel({ plugins: ["@emotion/babel-plugin"] }),
-			svgr(),
-		],
+		plugins: [react(), svgr()],
 		resolve: {
 			alias: {
 				"@": path.resolve(import.meta.dirname, "./src"),

@@ -1,5 +1,6 @@
-import { useTheme } from "@emotion/react"
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 
 import { useSurfaceColor } from "../atoms/Surface"
 import { Text } from "../atoms/Text"
@@ -12,19 +13,24 @@ export type InfoCardProps = {
 }
 
 export const InfoCard = (props: InfoCardProps) => {
-	const theme = useTheme()
+	const radius = useTheme().shape.small
 	return (
 		<article
-			className={props.className}
-			css={{ borderRadius: theme.shape.small, padding: "1.6rem", background: useSurfaceColor() }}
+			className={cn("rounded-(--card-radius) bg-(color:--card-bg) p-[1.6rem]", props.className)}
+			style={
+				{
+					"--card-radius": typeof radius === "number" ? `${radius}px` : radius,
+					"--card-bg": useSurfaceColor(),
+				} as CSSProperties
+			}
 		>
-			<Text.Body as="h4" css={{ fontSize: "1.2rem", margin: 0, marginBottom: "1.6rem" }}>
+			<Text.Body as="h4" className="m-0 mb-[1.6rem] text-[1.2rem]">
 				{props.overlineContent}
 			</Text.Body>
-			<Text.Body as="div" alpha="high" css={{ fontSize: "1.4rem", marginBottom: "0.4rem" }}>
+			<Text.Body as="div" alpha="high" className="mb-[0.4rem] text-[1.4rem]">
 				{props.headlineContent}
 			</Text.Body>
-			<Text.Body as="div" css={{ fontSize: "1.2rem" }}>
+			<Text.Body as="div" className="text-[1.2rem]">
 				{props.supportingContent}
 			</Text.Body>
 		</article>

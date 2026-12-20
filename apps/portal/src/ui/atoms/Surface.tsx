@@ -1,6 +1,7 @@
-import { useTheme } from "@emotion/react"
 import type { ComponentPropsWithRef, ElementType, JSX, JSXElementConstructor, Ref } from "react"
 import { createContext, forwardRef, useContext } from "react"
+import { cn } from "@/util/cn"
+import { useTheme } from "../theme"
 
 type PropsOf<T extends keyof JSX.IntrinsicElements | JSXElementConstructor<unknown>> =
 	JSX.LibraryManagedAttributes<T, ComponentPropsWithRef<T>>
@@ -42,7 +43,12 @@ export const Surface = forwardRef(
 		const backgroundColor = useSurfaceColorAtElevation(elevation)
 
 		return (
-			<Element ref={ref} {...(props as any)} css={{ backgroundColor }}>
+			<Element
+				ref={ref}
+				{...(props as any)}
+				className={cn("bg-(color:--surface-color)", props["className"])}
+				style={{ "--surface-color": backgroundColor, ...props["style"] }}
+			>
 				{props["children"] && (
 					<SurfaceElevationContext.Provider value={elevation + 1}>
 						{props["children"]}

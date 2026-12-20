@@ -1,7 +1,7 @@
-import { useTheme } from "@emotion/react"
 import type { ElementType, PropsWithChildren, ReactNode } from "react"
-import { useCallback, useMemo, useTransition } from "react"
+import { useCallback, useTransition } from "react"
 import { IconContext } from "@/icons/utils"
+import { cn } from "@/util/cn"
 
 import { CircularProgressIndicator } from "./CircularProgressIndicator"
 import { useSurfaceColor } from "./Surface"
@@ -37,6 +37,26 @@ type PolymorphicButtonProps<T extends ButtonElementType = "button"> = PropsWithC
 export type ButtonProps<T extends ButtonElementType = "button"> = PolymorphicButtonProps<T> &
 	Omit<React.ComponentPropsWithoutRef<T>, keyof PolymorphicButtonProps<T>>
 
+const variants = {
+	primary: "bg-[#d5ff5c] text-[#121212]",
+	secondary: "bg-(color:--button-surface) text-gray-50",
+	surface: "bg-(color:--button-surface) text-gray-50",
+	outlined: "bg-transparent text-gray-50 border border-solid border-gray-50",
+	tonal: "bg-[#d5ff5c]/10 text-[#d5ff5c]",
+	text: "bg-transparent text-[#d5ff5c]",
+	noop: "bg-transparent outline-none",
+}
+
+const hoverStyles = {
+	primary: "hover:opacity-60",
+	secondary: "hover:opacity-60",
+	surface: "hover:opacity-60",
+	outlined: "hover:text-[#121212] hover:bg-gray-50",
+	tonal: "hover:opacity-60",
+	text: "",
+	noop: "hover:brightness-150",
+}
+
 export const Button = <T extends ButtonElementType = "button">({
 	as = "button" as T,
 	variant,
@@ -47,8 +67,6 @@ export const Button = <T extends ButtonElementType = "button">({
 	withTransition = false,
 	...props
 }: ButtonProps<T>) => {
-	const theme = useTheme()
-
 	const [isPending, startTransition] = useTransition()
 	const loading = _loading || isPending
 
@@ -56,86 +74,7 @@ export const Button = <T extends ButtonElementType = "button">({
 
 	const surfaceColor = useSurfaceColor()
 
-	const variantStyle = useMemo(() => {
-		switch (variant) {
-			case "secondary":
-			case "surface":
-				return {
-					backgroundColor: surfaceColor,
-					color: theme.color.onSurface,
-					":hover": {
-						opacity: 0.6,
-					},
-				}
-			case "outlined":
-				return {
-					backgroundColor: "transparent",
-					color: theme.color.onBackground,
-					borderStyle: "solid",
-					borderColor: theme.color.onBackground,
-					borderWidth: 1,
-					":hover": {
-						color: theme.color.background,
-						backgroundColor: theme.color.onBackground,
-					},
-				}
-			case "tonal":
-				return {
-					backgroundColor: `color-mix(in srgb, ${theme.color.primary}, transparent 90%)`,
-					color: theme.color.primary,
-					":hover": {
-						opacity: 0.6,
-					},
-				}
-			case "text":
-				return {
-					backgroundColor: "transparent",
-					color: theme.color.primary,
-				}
-			case "noop":
-				return {
-					padding: "none",
-					margin: "none",
-					background: "none",
-					border: "none",
-					outline: "none",
-					":hover": {
-						filter: "brightness(1.5)",
-					},
-				}
-			case undefined:
-				return {
-					backgroundColor: theme.color.primaryContainer,
-					color: theme.color.onPrimary,
-					":hover": {
-						opacity: 0.6,
-					},
-				}
-		}
-	}, [
-		surfaceColor,
-		theme.color.background,
-		theme.color.onBackground,
-		theme.color.onPrimary,
-		theme.color.onSurface,
-		theme.color.primary,
-		theme.color.primaryContainer,
-		variant,
-	])
-
-	const variantDisabledStyle = useMemo(() => {
-		switch (variant) {
-			case undefined:
-				return {
-					backgroundColor: surfaceColor,
-					color: `color-mix(in srgb, ${theme.color.onSurface}, transparent ${Math.round(
-						(1 - theme.contentAlpha.disabled) * 100
-					)}%)`,
-				}
-			default:
-				return { filter: "grayscale(1) brightness(0.5)" }
-		}
-	}, [surfaceColor, theme.color.onSurface, theme.contentAlpha.disabled, variant])
+	const appearance = variant ?? "primary"
 
 	const hasLeadingIcon = Boolean(loading) || leadingIcon !== undefined
 
@@ -159,36 +98,24 @@ export const Button = <T extends ButtonElementType = "button">({
 			{...(props as any)}
 			onClick={onClick}
 			disabled={disabled}
-			css={[
-				theme.typography.body,
-				{
-					textAlign: "center",
-					display: "inline-flex",
-					padding: "1.156rem 2.4rem",
-					width: "fit-content",
-					border: "none",
-					borderRadius: theme.shape.full,
-					cursor: "pointer",
-					transition: ".25s",
-					...variantStyle,
-					...(disabled ? { ":hover": undefined } : {}),
-				},
-				hasLeadingIcon && { paddingInlineStart: "1.6rem" },
-				trailingIcon && { paddingInlineEnd: "1.6rem" },
-				loading && { cursor: "wait" },
-				props.disabled && [{ cursor: "not-allowed" }, variantDisabledStyle],
-				hidden && { cursor: "default", pointerEvent: "none", opacity: 0 },
-			]}
+			className={cn(
+				"m-0 font-surt text-[14px] font-normal text-center inline-flex py-[1.156rem] px-[2.4rem] w-fit border-none rounded-[100dvw] cursor-pointer [transition:0.25s]",
+				variants[appearance],
+				!disabled && hoverStyles[appearance],
+				hasLeadingIcon && "ps-[1.6rem]",
+				Boolean(trailingIcon) && "pe-[1.6rem]",
+				loading && "cursor-wait",
+				props.disabled && "cursor-not-allowed",
+				props.disabled &&
+					(variant === undefined
+						? "bg-(color:--button-surface) text-gray-50/50"
+						: "[filter:grayscale(1)_brightness(0.5)]"),
+				hidden && "cursor-default opacity-0",
+				props["className"]
+			)}
+			style={{ "--button-surface": surfaceColor, ...props["style"] }}
 		>
-			<div
-				css={{
-					flex: 1,
-					display: "flex",
-					justifyContent: "center",
-					alignItems: "center",
-					gap: "0.8rem",
-				}}
-			>
+			<div className="flex-1 flex justify-center items-center gap-[0.8rem]">
 				{hasLeadingIcon && (
 					<IconContext.Provider value={{ size: "1.8rem" }}>
 						{(() => {
@@ -197,17 +124,17 @@ export const Button = <T extends ButtonElementType = "button">({
 							}
 
 							if (leadingIcon) {
-								return <div css={{ display: "flex" }}>{leadingIcon}</div>
+								return <div className="flex">{leadingIcon}</div>
 							}
 
 							return undefined
 						})()}
 					</IconContext.Provider>
 				)}
-				<span css={{ textAlign: "center" }}>{props.children}</span>
+				<span className="text-center">{props.children}</span>
 				{trailingIcon && (
 					<IconContext.Provider value={{ size: "1.8rem" }}>
-						<div css={{ display: "flex" }}>{trailingIcon}</div>
+						<div className="flex">{trailingIcon}</div>
 					</IconContext.Provider>
 				)}
 			</div>

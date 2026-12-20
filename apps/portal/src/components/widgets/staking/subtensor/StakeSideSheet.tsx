@@ -86,10 +86,7 @@ const StakeSideSheetContent = ({
 						value={x.id}
 						headlineContent={x.nativeToken?.symbol ?? x.name}
 						leadingIcon={
-							<img
-								src={x.nativeToken?.logo ?? x.logo}
-								css={{ width: "2.4rem", aspectRatio: "1 / 1" }}
-							/>
+							<img src={x.nativeToken?.logo ?? x.logo} className="aspect-square w-[2.4rem]" />
 						}
 					/>
 				))}
@@ -197,7 +194,7 @@ const StakeSideSheetForChain = (props: StakeSideSheetProps) => {
 					fallback={
 						<div>
 							{/* Dummy spacer */}
-							<div css={{ visibility: "hidden", height: 0, overflow: "hidden" }}>
+							<div className="invisible h-0 overflow-hidden">
 								<IncompleteSelectionStakeForm
 									accountSelector={<Select />}
 									assetSelector={<Select />}
@@ -206,7 +203,7 @@ const StakeSideSheetForChain = (props: StakeSideSheetProps) => {
 									isSelectSubnetDisabled
 								/>
 							</div>
-							<div css={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
+							<div className="flex items-center justify-center">
 								<TalismanHandLoader />
 							</div>
 						</div>
