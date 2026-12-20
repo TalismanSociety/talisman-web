@@ -1,6 +1,6 @@
-import { useTheme } from "@emotion/react"
 import type { ElementType, PropsWithChildren } from "react"
 import { useCallback, useTransition } from "react"
+import { cn } from "@/util/cn"
 import { CircularProgressIndicator } from "./CircularProgressIndicator"
 import type { IconProps } from "./Icon"
 import { Icon, SurfaceIcon, TonalIcon } from "./Icon"
@@ -41,26 +41,22 @@ const BaseIconButtonFactory =
 			[props, withTransition]
 		)
 
-		const theme = useTheme()
 		return (
 			<Element
 				as="button"
 				{...props}
 				onClick={onClick}
-				css={[
-					{
-						cursor: "pointer",
-						":hover": {
-							filter: "brightness(1.2)",
-						},
-					},
-					props.disabled && {
-						opacity: theme.contentAlpha.disabled,
-						color: disabledContentColor,
-						backgroundColor: disabledContainerColor,
-						cursor: "not-allowed",
-					},
-				]}
+				className={cn(
+					"cursor-pointer hover:brightness-120",
+					props.disabled && "opacity-50 cursor-not-allowed",
+					props["className"]
+				)}
+				style={{
+					...(props.disabled && disabledContentColor && { color: disabledContentColor }),
+					...(props.disabled &&
+						disabledContainerColor && { backgroundColor: disabledContainerColor }),
+					...props["style"],
+				}}
 			>
 				{loading ? <CircularProgressIndicator /> : props.children}
 			</Element>

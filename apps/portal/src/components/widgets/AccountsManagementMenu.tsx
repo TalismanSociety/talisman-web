@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import type React from "react"
 import type { ReactNode } from "react"
 import { useMemo } from "react"
@@ -30,6 +29,8 @@ import { IconButton } from "@/ui/atoms/IconButton"
 import { Text } from "@/ui/atoms/Text"
 import { Tooltip } from "@/ui/atoms/Tooltip"
 import { Menu } from "@/ui/molecules/Menu"
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 import { truncateAddress } from "@/util/truncateAddress"
 
 const EvmChip = () => {
@@ -57,13 +58,13 @@ const AccountsManagementSurfaceIconButton = (props: { size?: number | string }) 
 			<AccountIcon
 				account={selectedAccounts[0]!}
 				size={props.size ?? "2.4rem"}
-				css={{ cursor: "pointer" }}
+				className="cursor-pointer"
 			/>
 		)
 	}
 
 	return (
-		<SurfaceIcon size={props.size} contentColor={theme.color.primary} css={{ cursor: "pointer" }}>
+		<SurfaceIcon size={props.size} contentColor={theme.color.primary} className="cursor-pointer">
 			<Users />
 		</SurfaceIcon>
 	)
@@ -84,11 +85,11 @@ const AccountsManagementAddress = ({
 	return (
 		<>
 			{onChainId && (
-				<div css={{ display: showOnChainId ? "block" : "none", color: theme.color.primary }}>
+				<div className={showOnChainId ? "block" : "hidden"} style={{ color: theme.color.primary }}>
 					{onChainId}
 				</div>
 			)}
-			<div css={{ display: onChainId && showOnChainId ? "none" : "block" }}>
+			<div className={onChainId && showOnChainId ? "hidden" : "block"}>
 				{name ?? truncateAddress(address)}
 			</div>
 		</>
@@ -114,7 +115,7 @@ export const AccountsManagementMenu = Object.assign(
 			if (portfolioAccounts.length <= 0) {
 				return (
 					<Menu.Item.Button
-						className={props.className}
+						className={cn("my-0!", props.className)}
 						headlineContent="Connect wallet"
 						leadingContent={
 							<SurfaceIcon contentColor={theme.color.primary}>
@@ -148,19 +149,11 @@ export const AccountsManagementMenu = Object.assign(
 				<Menu.Button>{props.button}</Menu.Button>
 				<Menu.Items>
 					{({ toggleOpen }) => (
-						<section css={{ width: "min(36.2rem, 100vw)" }}>
-							<section css={{ marginTop: "1.6rem" }}>
+						<section className="w-[min(36.2rem,100vw)]">
+							<section className="mt-[1.6rem]">
 								<Text.Body
 									as="header"
-									css={{
-										display: "flex",
-										justifyContent: "space-between",
-										alignItems: "center",
-										gap: "0.5rem",
-										fontWeight: "bold",
-										marginBottom: "1.6rem",
-										padding: "0 1.6rem",
-									}}
+									className="mb-[1.6rem] flex items-center justify-between gap-[0.5rem] px-[1.6rem] py-0 font-bold"
 								>
 									<div className="flex items-center gap-2">
 										<Logo className="h-[1em] w-[1em]" />
@@ -174,18 +167,16 @@ export const AccountsManagementMenu = Object.assign(
 								{portfolioAccounts.map((x, index) => (
 									<Menu.Item.Button
 										key={index}
-										className={selectedAddresses?.includes(x.address) ? "bg-primary-faint" : ""}
+										className={cn(
+											"my-0!",
+											selectedAddresses?.includes(x.address) && "bg-primary-faint"
+										)}
 										headlineContent={<AnimatedFiatNumber end={fiatBalance(x.address)} />}
 										overlineContent={({ hover }) => (
 											<div
-												css={
-													x.canSignEvm && {
-														display: "flex",
-														alignItems: "center",
-														gap: "0.8rem",
-														marginBottom: "0.25rem",
-													}
-												}
+												className={cn(
+													x.canSignEvm && "mb-[0.25rem] flex items-center gap-[0.8rem]"
+												)}
 											>
 												<AccountsManagementAddress
 													name={x.name}
@@ -204,7 +195,7 @@ export const AccountsManagementMenu = Object.assign(
 													event.stopPropagation()
 													void copyAddressToClipboard(x.address)
 												}}
-												css={{ cursor: "pointer" }}
+												className="cursor-pointer"
 											>
 												<Copy />
 											</SurfaceIcon>
@@ -217,13 +208,7 @@ export const AccountsManagementMenu = Object.assign(
 							<section>
 								<Text.Body
 									as="header"
-									css={{
-										display: "flex",
-										alignItems: "center",
-										gap: "0.5rem",
-										fontWeight: "bold",
-										padding: "1.6rem",
-									}}
+									className="flex items-center gap-[0.5rem] p-[1.6rem] font-bold"
 								>
 									<Eye size="1em" />
 									Followed accounts
@@ -243,14 +228,14 @@ export const AccountsManagementMenu = Object.assign(
 												leadingContent={<AccountIcon account={account} size="4rem" />}
 												revealTrailingContentOnHover
 												trailingContent={
-													<div css={{ display: "flex" }}>
+													<div className="flex">
 														<SurfaceIcon
 															size="3.5rem"
 															onClick={(event: React.MouseEvent) => {
 																event.stopPropagation()
 																void copyAddressToClipboard(account.address)
 															}}
-															css={{ cursor: "pointer" }}
+															className="cursor-pointer"
 														>
 															<Copy />
 														</SurfaceIcon>

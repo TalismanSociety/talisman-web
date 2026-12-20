@@ -1,10 +1,11 @@
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import Logo from "@/assets/logo.svg?react"
 import { ExternalLink, User } from "@/icons"
 import { Button } from "@/ui/atoms/Button"
 import { useSurfaceColor, useSurfaceColorAtElevation } from "@/ui/atoms/Surface"
 import { Text } from "@/ui/atoms/Text"
 import { Tooltip } from "@/ui/atoms/Tooltip"
+import { cn } from "@/util/cn"
 
 export type StakeTargetSelectorItemProps = {
 	selected?: boolean
@@ -36,59 +37,22 @@ export const StakeTargetSelectorItem = (props: StakeTargetSelectorItemProps) => 
 	return (
 		<article
 			onClick={props.onClick}
-			className={props.className}
-			css={[
-				{
-					padding: "0.8rem 1.6rem",
-					borderRadius: "0.8rem",
-					border: "1px solid transparent",
-					backgroundColor: useSurfaceColor(),
-					cursor: "pointer",
-					":hover": {
-						filter: "brightness(1.8)",
-					},
-				},
-				(props.selected || props.highlighted) && {
-					borderColor: surfaceVariant,
-					filter: "brightness(1.6)",
-				},
-			]}
+			className={cn(
+				"cursor-pointer rounded-[0.8rem] border border-solid bg-(color:--item-bg) px-[1.6rem] py-[0.8rem] hover:brightness-[1.8]",
+				props.selected || props.highlighted
+					? "border-(color:--item-border) brightness-[1.6]"
+					: "border-transparent",
+				props.className
+			)}
+			style={{ "--item-bg": useSurfaceColor(), "--item-border": surfaceVariant } as CSSProperties}
 		>
-			<header
-				css={{
-					display: "flex",
-					justifyContent: "space-between",
-					alignItems: "baseline",
-					gap: "1rem",
-					marginBottom: "0.6rem",
-				}}
-			>
+			<header className="mb-[0.6rem] flex items-baseline justify-between gap-[1rem]">
 				<Tooltip content={props.name}>
-					<div
-						css={{
-							display: "flex",
-							alignItems: "baseline",
-							gap: "0.8rem",
-							overflow: "hidden",
-						}}
-					>
+					<div className="flex items-baseline gap-[0.8rem] overflow-hidden">
 						{props.logo && (
-							<img
-								src={props.logo}
-								css={{ borderRadius: "0.8rem", width: "1.6rem", aspectRatio: "1 / 1" }}
-							/>
+							<img src={props.logo} className="aspect-square w-[1.6rem] rounded-[0.8rem]" />
 						)}
-						<Text.Body
-							alpha={alpha}
-							css={{
-								flex: 1,
-								fontWeight: "bold",
-								margin: 0,
-								overflow: "hidden",
-								whiteSpace: "nowrap",
-								textOverflow: "ellipsis",
-							}}
-						>
+						<Text.Body alpha={alpha} className="m-0 flex-1 truncate font-bold">
 							{props.name}
 						</Text.Body>
 					</div>
@@ -102,21 +66,12 @@ export const StakeTargetSelectorItem = (props: StakeTargetSelectorItemProps) => 
 			<Tooltip content={props.balanceDescription}>
 				<Text.Body alpha={alpha}>{props.balance}</Text.Body>
 			</Tooltip>
-			<Text.Body
-				as="div"
-				alpha={alpha}
-				css={{
-					display: "flex",
-					justifyContent: "space-between",
-					alignItems: "center",
-					marginTop: "0.6rem",
-				}}
-			>
-				<div css={{ display: "flex", alignItems: "center" }}>
-					<div css={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+			<Text.Body as="div" alpha={alpha} className="mt-[0.6rem] flex items-center justify-between">
+				<div className="flex items-center">
+					<div className="flex items-center gap-[0.6rem]">
 						<Tooltip content={props.countDescription}>
 							{props.count ? (
-								<div css={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+								<div className="flex items-center gap-[0.4rem]">
 									<Text.Body alpha={alpha}>{props.count}</Text.Body>
 									<User size="1.4rem" />
 								</div>

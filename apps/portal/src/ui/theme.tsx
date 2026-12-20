@@ -1,9 +1,3 @@
-import {
-	css,
-	ThemeProvider as EmotionThemeProvider,
-	Global,
-	useTheme as useEmotionTheme,
-} from "@emotion/react"
 import type { PropsWithChildren } from "react"
 import { createContext, useContext } from "react"
 
@@ -15,29 +9,6 @@ type Typography = {
 }
 
 export interface Theme {
-	/** @deprecated */
-	primary: string
-	/** @deprecated */
-	secondary: string
-	/** @deprecated */
-	background: string
-	/** @deprecated */
-	foreground: string
-	/** @deprecated */
-	mid: string
-	/** @deprecated */
-	dim: string
-	/** @deprecated */
-	light: string
-	/** @deprecated */
-	dark: string
-	/** @deprecated */
-	text: string
-	/** @deprecated */
-	activeBackground: string
-	/** @deprecated */
-	controlBackground: string
-
 	typography: {
 		h1: Typography
 		h2: Typography
@@ -80,25 +51,7 @@ export interface Theme {
 	}
 }
 
-type TalismanTheme = Theme
-
-declare module "@emotion/react" {
-	export interface Theme extends TalismanTheme {}
-}
-
 const greenDark: Theme = {
-	primary: "213,255,92",
-	secondary: "0,0,255",
-	background: "18,18,18",
-	foreground: "165,165,165", // #a5a5a5
-	mid: "150,150,150",
-	dim: "90,90,90", // #5a5a5a
-	light: "250,250,250", // #fafafa
-	dark: "0,0,0",
-	text: "250,250,250", // #fafafa
-	activeBackground: "56,56,56", // #383838
-	controlBackground: "38,38,38",
-
 	typography: {
 		h1: { fontFamily: "'SurtExpanded', sans-serif", fontSize: 56, margin: 0 },
 		h2: { fontFamily: "'SurtExpanded', sans-serif", fontSize: 32, margin: 0 },
@@ -145,66 +98,10 @@ export type ContentAlpha = keyof Theme["contentAlpha"]
 
 export const theme = { greenDark }
 
-export const useTheme = useEmotionTheme
+const ThemeContext = createContext(greenDark)
 
-export type ThemeProviderProps = PropsWithChildren<
-	| {
-			merge: true
-			theme?: {
-				typography?: Partial<Theme["typography"]>
-				color?: Partial<Theme["color"]>
-				contentAlpha?: Partial<Theme["contentAlpha"]>
-				shape?: Partial<Theme["shape"]>
-			}
-	  }
-	| { merge?: false | undefined; theme: Theme }
->
+export const useTheme = () => useContext(ThemeContext)
 
-const ThemeHasRootContext = createContext(false)
-
-export const ThemeProvider = ({
-	theme: propsTheme = greenDark,
-	merge = false,
-	children,
-}: ThemeProviderProps) => {
-	const hasRoot = useContext(ThemeHasRootContext)
-	const parentTheme = useEmotionTheme()
-
-	const theme: Theme = !merge
-		? (propsTheme as Theme)
-		: ({
-				typography: { ...parentTheme.typography, ...propsTheme.typography },
-				color: { ...parentTheme.color, ...propsTheme.color },
-				contentAlpha: { ...parentTheme.contentAlpha, ...propsTheme.contentAlpha },
-				shape: { ...parentTheme.shape, ...propsTheme.shape },
-			} as Theme)
-
-	return (
-		<>
-			{!hasRoot && theme.color !== undefined && theme.typography !== undefined && (
-				<Global
-					styles={css`
-            :root {
-              color: ${theme.color.onBackground};
-              font-family: ${theme.typography.body.fontFamily}, sans-serif;
-              font-size: 10px;
-              font-weight: ${theme.typography.body.fontWeight ?? "revert"};
-              background-color: ${theme.color.background};
-            }
-
-            body {
-              font-size: ${theme.typography.body.fontSize}px;
-            }
-          `}
-				/>
-			)}
-			{hasRoot ? (
-				<EmotionThemeProvider theme={theme}>{children}</EmotionThemeProvider>
-			) : (
-				<ThemeHasRootContext.Provider value={true}>
-					<EmotionThemeProvider theme={theme}>{children}</EmotionThemeProvider>
-				</ThemeHasRootContext.Provider>
-			)}
-		</>
-	)
-}
+export const ThemeProvider = ({ theme, children }: PropsWithChildren<{ theme: Theme }>) => (
+	<ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>
+)

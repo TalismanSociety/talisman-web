@@ -1,6 +1,7 @@
 import type { HTMLMotionProps } from "motion/react"
 import { motion } from "motion/react"
 import type { ReactNode } from "react"
+import { cn } from "@/util/cn"
 
 import { Text } from "../atoms/Text"
 
@@ -26,14 +27,12 @@ export const ListItem = ({
 			animate="initial"
 			whileHover="hover"
 			{...props}
-			css={{ display: "flex", alignItems: "center", gap: "0.8rem", padding: "1.3rem 1.6rem" }}
+			className={cn("flex items-center gap-[0.8rem] px-[1.6rem] py-[1.3rem]", props.className)}
 		>
 			{leadingContent && (
-				<div css={{ display: "flex", justifyContent: "center", justifyItems: "center" }}>
-					{leadingContent}
-				</div>
+				<div className="flex justify-center justify-items-center">{leadingContent}</div>
 			)}
-			<header css={{ flex: 1, overflow: "hidden" }}>
+			<header className="flex-1 overflow-hidden">
 				{overlineContent && <Text.BodySmall as="div">{overlineContent}</Text.BodySmall>}
 				<Text.Body as="div" alpha="high">
 					{headlineContent}
@@ -49,7 +48,7 @@ export const ListItem = ({
 						},
 						hover: { opacity: 1 },
 					}}
-					css={{ display: "flex", justifyContent: "center", justifyItems: "center" }}
+					className="flex justify-center justify-items-center"
 				>
 					{trailingContent}
 				</motion.div>

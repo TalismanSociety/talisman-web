@@ -13,12 +13,12 @@ export type ErrorMessageProps = {
 export const ErrorMessage = Object.assign(
 	(props: ErrorMessageProps) => (
 		<article
-			css={[
-				{ display: "flex", alignItems: "center", gap: "1.6rem" },
-				props.orientation === "horizontal" ? {} : { flexDirection: "column", textAlign: "center" },
-			]}
+			className={cn(
+				"flex items-center gap-[1.6rem]",
+				props.orientation !== "horizontal" && "flex-col text-center"
+			)}
 		>
-			<figure css={{ margin: 0 }}>
+			<figure className="m-0">
 				<TalismanDeadHandIcon
 					className={cn(
 						"text-[20rem] text-red-500",
@@ -27,12 +27,12 @@ export const ErrorMessage = Object.assign(
 				/>
 			</figure>
 			<div
-				css={[
-					{ display: "flex", flexDirection: "column" },
+				className={cn(
+					"flex",
 					props.orientation === "horizontal"
-						? { flexDirection: "row", gap: "0.8rem" }
-						: { alignItems: "center", gap: "1.6rem" },
-				]}
+						? "flex-row gap-[0.8rem]"
+						: "flex-col items-center gap-[1.6rem]"
+				)}
 			>
 				<div>
 					<Text.BodyLarge as="header" alpha="high">
@@ -46,7 +46,7 @@ export const ErrorMessage = Object.assign(
 	),
 	{
 		Actions: (props: DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>) => (
-			<div {...props} css={{ display: "flex", alignItems: "center", gap: "0.8rem" }} />
+			<div {...props} className={cn("flex items-center gap-[0.8rem]", props.className)} />
 		),
 	}
 )

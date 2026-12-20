@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import clsx from "clsx"
 import type { ReactNode } from "react"
 import { Suspense } from "react"
@@ -13,8 +12,9 @@ import { DescriptionList } from "@/ui/molecules/DescriptionList"
 import { ListItem } from "@/ui/molecules/ListItem"
 import { Select } from "@/ui/molecules/Select"
 import type { SideSheetProps } from "@/ui/molecules/SideSheet"
-import { SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR, SideSheet } from "@/ui/molecules/SideSheet"
+import { SideSheet } from "@/ui/molecules/SideSheet"
 import { TextInput } from "@/ui/molecules/TextInput"
+import { useTheme } from "@/ui/theme"
 import { cn } from "@/util/cn"
 import { Maybe } from "@/util/monads"
 
@@ -62,13 +62,14 @@ const AmountInput = (props: AmountInputProps) => {
 				<Button
 					disabled={props.disabled}
 					variant="surface"
-					css={{ fontSize: theme.typography.bodySmall.fontSize, padding: "0.3rem 0.8rem" }}
+					className="px-[0.8rem] py-[0.3rem]"
+					style={{ fontSize: theme.typography.bodySmall.fontSize }}
 					onClick={props.disabled ? undefined : props.onRequestMaxAmount}
 				>
 					Max
 				</Button>
 			}
-			css={{ fontSize: "3rem" }}
+			className="text-[3rem]"
 		/>
 	)
 }
@@ -96,45 +97,33 @@ export const SubtensorStakingForm = (props: SubtensorStakingFormProps) => {
 	const isValidatorSelectDisabled = hasDTaoStaking && !netuidParam
 
 	return (
-		<Surface
-			css={{
-				display: "flex",
-				flexDirection: "column",
-				gap: "1.6rem",
-				borderRadius: "1.6rem",
-				padding: "1.6rem",
-				width: "auto",
-			}}
-		>
+		<Surface className="flex w-auto flex-col gap-[1.6rem] rounded-[1.6rem] p-[1.6rem]">
 			{props.accountSelector}
 			{props.amountInput}
 
 			{hasDTaoStaking && (
 				<div
-					css={{ cursor: props.isSelectSubnetDisabled ? "not-allowed" : "pointer" }}
+					className={props.isSelectSubnetDisabled ? "cursor-not-allowed" : "cursor-pointer"}
 					onClick={props.onSelectSubnet}
 				>
-					<label css={{ pointerEvents: "none" }}>
-						<Text.BodySmall as="div" css={{ marginBottom: "0.8rem" }}>
+					<label className="pointer-events-none">
+						<Text.BodySmall as="div" className="mb-[0.8rem]!">
 							Select Subnet
 						</Text.BodySmall>
 						<Select
 							loading={props.subnetSelectionInProgress}
 							placeholder={
-								<ListItem
-									headlineContent="Select a subnet"
-									css={{ padding: "0.8rem", paddingLeft: 0 }}
-								/>
+								<ListItem headlineContent="Select a subnet" className="p-[0.8rem] pl-0" />
 							}
 							renderSelected={() =>
 								props.selectedSubnetName === undefined ? undefined : (
 									<ListItem
 										headlineContent={props.selectedSubnetName}
-										css={{ padding: "0.8rem", paddingLeft: 0 }}
+										className="p-[0.8rem] pl-0"
 									/>
 								)
 							}
-							css={{ width: "100%" }}
+							className="w-full"
 						/>
 					</label>
 				</div>
@@ -143,28 +132,22 @@ export const SubtensorStakingForm = (props: SubtensorStakingFormProps) => {
 				className={cn(isValidatorSelectDisabled ? "cursor-not-allowed" : "cursor-pointer")}
 				onClick={isValidatorSelectDisabled ? () => null : props.onRequestChange}
 			>
-				<label css={{ pointerEvents: "none" }}>
-					<Text.BodySmall as="div" css={{ marginBottom: "0.8rem" }}>
+				<label className="pointer-events-none">
+					<Text.BodySmall as="div" className="mb-[0.8rem]!">
 						Select Validator
 					</Text.BodySmall>
 					<Select
 						loading={props.selectionInProgress}
 						isDisabled
 						placeholder={
-							<ListItem
-								headlineContent="Select a validator"
-								css={{ padding: "0.8rem", paddingLeft: 0 }}
-							/>
+							<ListItem headlineContent="Select a validator" className="p-[0.8rem] pl-0" />
 						}
 						renderSelected={() =>
 							props.selectedName === undefined ? undefined : (
-								<ListItem
-									headlineContent={props.selectedName}
-									css={{ padding: "0.8rem", paddingLeft: 0 }}
-								/>
+								<ListItem headlineContent={props.selectedName} className="p-[0.8rem] pl-0" />
 							)
 						}
-						css={{ width: "100%" }}
+						className="w-full"
 					/>
 				</label>
 			</div>
@@ -178,14 +161,14 @@ export const SubtensorStakingForm = (props: SubtensorStakingFormProps) => {
 						<DescriptionList.Description>
 							<DescriptionList.Term>Already staked</DescriptionList.Term>
 							<DescriptionList.Details>
-								<Text css={{ color: "#38D448" }}>{props.currentStakedBalance}</Text>
+								<Text className="text-[#38D448]">{props.currentStakedBalance}</Text>
 							</DescriptionList.Details>
 						</DescriptionList.Description>
 					)}
 					{!hasDTaoStaking && (
 						<DescriptionList.Description>
 							<DescriptionList.Term>Estimated earning</DescriptionList.Term>
-							<DescriptionList.Details css={{ wordBreak: "break-all" }}>
+							<DescriptionList.Details className="break-all">
 								{props.estimatedRewards}
 							</DescriptionList.Details>
 						</DescriptionList.Description>
@@ -199,7 +182,7 @@ export const SubtensorStakingForm = (props: SubtensorStakingFormProps) => {
 }
 SubtensorStakingForm.AmountInput = AmountInput
 SubtensorStakingForm.StakeButton = (props: Omit<ButtonProps, "children">) => (
-	<Button {...props} css={{ marginTop: "1.6rem", width: "auto" }}>
+	<Button {...props} className={cn("mt-[1.6rem] w-auto", props.className)}>
 		Stake
 	</Button>
 )
@@ -227,7 +210,7 @@ export const SubtensorStakingSideSheet = ({
 			}
 			subtitle="Bittensor staking"
 		>
-			<div css={{ [SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR]: { minWidth: "42rem" } }}>
+			<div className="md:min-w-[42rem]">
 				<BannerWarningBittensorStaking classNames="my-4" />
 				{children}
 				<div

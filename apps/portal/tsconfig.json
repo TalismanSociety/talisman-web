@@ -10,7 +10,6 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "jsxImportSource": "@emotion/react",
     "strict": true,
     "allowUnusedLabels": false,
     "allowUnreachableCode": false,

@@ -454,7 +454,7 @@ export const StakePositionErrorBoundary = (props: StakePositionErrorBoundaryProp
 								{...props}
 								leadingIcon={<StakeStatusIndicator status={"not_nominating"} />}
 								className="!w-full"
-								css={{
+								style={{
 									backgroundColor: `color-mix(in srgb, ${theme.color.error}, transparent 95%)`,
 									color: theme.color.error,
 								}}

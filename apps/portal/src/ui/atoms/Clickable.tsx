@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, DetailedHTMLProps } from "react"
+import { cn } from "@/util/cn"
 
 export type ClickableProps = DetailedHTMLProps<
 	ButtonHTMLAttributes<HTMLButtonElement>,
@@ -14,15 +15,10 @@ export const Clickable = Object.assign(
 	(props: ClickableProps) => (
 		<button
 			{...props}
-			css={{
-				textAlign: "unset",
-				outline: "none",
-				margin: 0,
-				border: "none",
-				padding: 0,
-				background: "none",
-				cursor: "pointer",
-			}}
+			className={cn(
+				"[text-align:unset] outline-none m-0 border-none p-0 bg-transparent cursor-pointer",
+				props.className
+			)}
 		/>
 	),
 	{
@@ -32,10 +28,7 @@ export const Clickable = Object.assign(
 		WithFeedback: (props: ClickableProps) => (
 			<Clickable
 				{...props}
-				css={{
-					":hover": { filter: "brightness(1.2)" },
-					":active": { opacity: 0.8 },
-				}}
+				className={cn("hover:brightness-120 active:opacity-80", props.className)}
 			/>
 		),
 	}

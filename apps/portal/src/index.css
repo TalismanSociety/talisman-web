@@ -1,12 +1,11 @@
 @import "./ui/assets/css/talismn.css";
-/* Keep Preflight and utilities in the same cascade as the unlayered Emotion styles. */
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css";
 @import "tw-animate-css";
 @import "tailwindcss/utilities.css" source(none);
 
 @source "./**/*.{ts,tsx}";
-@source not "./ui";
+@source not "./ui/assets";
 @source not "./icons";
 
 @custom-variant hover (&:hover);
@@ -17,7 +16,6 @@
 	padding-inline: 2rem;
 }
 
-/* Resolve the tokens where they are used. Emotion also defines --color-* on :root. */
 @theme inline {
 	--font-surtexpanded: SurtExpanded, sans-serif;
 	--font-surt: Surt, sans-serif;
@@ -29,7 +27,7 @@
 	--color-white-10: rgb(255 255 255 / 10%);
 	--color-white-15: rgb(255 255 255 / 15%);
 
-	--color-border: hsl(var(--border));
+	--color-border: var(--border);
 	--color-input: hsl(var(--input));
 	--color-ring: hsl(var(--ring));
 	--color-background: hsl(var(--background));
@@ -95,6 +93,8 @@
 	--popover-foreground: 224 71.4% 4.1%;
 
 	--primary: 75.46 100% 68.04%;
+	--primary-rgb: 213, 255, 92;
+	--color-primary: rgb(var(--primary-rgb));
 	--primary-foreground: 210 20% 98%;
 
 	--secondary: 220 14.3% 95.9%;
@@ -109,7 +109,7 @@
 	--destructive: 0 84.2% 60.2%;
 	--destructive-foreground: 210 20% 98%;
 
-	--border: 220 13% 91%;
+	--border: currentColor;
 	--input: 220 13% 91%;
 	--ring: 224 71.4% 4.1%;
 
@@ -141,7 +141,7 @@
 	--destructive: 0 62.8% 30.6%;
 	--destructive-foreground: 210 20% 98%;
 
-	--border: 215 27.9% 16.9%;
+	--border: hsl(215 27.9% 16.9%);
 	--input: 215 27.9% 16.9%;
 	--ring: 216 12.2% 83.9%;
 }
@@ -150,24 +150,213 @@
 	@apply border-border;
 }
 
+@font-face {
+	font-family: "SurtExtended";
+	font-weight: 800;
+	src: url("./assets/fonts/Surt-SemiBoldExtended.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "ATApocRevelations";
+	font-weight: 400;
+	src: url("./assets/fonts/AT-Apoc-Revelations.woff") format("woff");
+}
+
+* {
+	-webkit-font-smoothing: antialiased;
+	color: inherit;
+}
+
+:root,
 body {
-	@apply bg-background text-foreground;
+	font-family: "Surt", sans-serif;
+	font-size: 10px;
+	font-weight: 400;
+	scroll-behavior: smooth;
+	background: #121212;
+	color: #fafafa;
+}
+
+body,
+p,
+input,
+select {
+	font-size: 1.6rem;
+}
+
+p {
+	line-height: 1.6em;
+}
+
+a {
+	text-decoration: none;
+	transition: all 0.15s;
+}
+
+hr {
+	opacity: 0.15;
+	height: 0;
+	border: none;
+	border-bottom: 1px solid currentColor;
+}
+
+button {
+	font: inherit;
+}
+
+strong {
+	font-weight: 700;
+}
+
+@keyframes portal-spin {
+	to {
+		transform: rotateZ(360deg);
+	}
+}
+
+svg.feather-loader {
+	opacity: 0.4;
+	animation: portal-spin linear 3s infinite;
+}
+
+.muted {
+	font-size: 0.8em;
+	opacity: 0.4;
 }
 
 dialog {
 	margin: auto;
 }
 
-button,
-[role="button"] {
+:where(button, [role="button"]) {
 	cursor: pointer;
 }
 
-:disabled {
+:where(:disabled) {
 	cursor: default;
 }
 
 input::placeholder,
 textarea::placeholder {
 	color: var(--color-gray-400);
+}
+
+@keyframes portal-slide-in-right {
+	from {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes portal-slide-out-right {
+	to {
+		transform: translateX(100%);
+	}
+}
+
+@keyframes portal-slide-up {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+@keyframes portal-slide-down {
+	to {
+		transform: translateY(100%);
+	}
+}
+
+@keyframes portal-backdrop-in {
+	from {
+		background: rgba(0, 0, 0, 0);
+		backdrop-filter: blur(0);
+	}
+	to {
+		background: rgba(0, 0, 0, 0.6);
+		backdrop-filter: blur(16px);
+	}
+}
+
+@keyframes portal-backdrop-out {
+	to {
+		background: rgba(0, 0, 0, 0);
+		backdrop-filter: blur(0);
+	}
+}
+
+@keyframes portal-dialog-show {
+	from {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+}
+
+@keyframes portal-dialog-hide {
+	to {
+		opacity: 0;
+		transform: translateY(2rem);
+	}
+}
+
+@keyframes portal-nav-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes portal-nav-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes portal-nav-backdrop-in {
+	from {
+		background: rgba(18, 18, 18, 0);
+		backdrop-filter: blur(0);
+	}
+	to {
+		background: rgba(18, 18, 18, 0.9);
+		backdrop-filter: blur(32px);
+	}
+}
+
+@keyframes portal-nav-backdrop-out {
+	to {
+		background: rgba(18, 18, 18, 0);
+		backdrop-filter: blur(0);
+	}
+}
+
+@keyframes portal-loader-fade {
+	from {
+		opacity: 0.25;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.portal-loader path {
+	animation: portal-loader-fade 1s linear infinite;
+}
+.portal-loader path:nth-of-type(8) {
+	animation-delay: 125ms;
+}
+.portal-loader path:nth-of-type(6) {
+	animation-delay: 250ms;
+}
+.portal-loader path:nth-of-type(4) {
+	animation-delay: 375ms;
+}
+.portal-loader path:nth-of-type(2) {
+	animation-delay: 500ms;
+}
+.portal-loader path:nth-of-type(7) {
+	animation-delay: 625ms;
+}
+.portal-loader path:nth-of-type(5) {
+	animation-delay: 750ms;
+}
+.portal-loader path:nth-of-type(3) {
+	animation-delay: 875ms;
 }

@@ -1,27 +1,21 @@
-import { useTheme } from "@emotion/react"
 import type { DetailedHTMLProps, HTMLAttributes, PropsWithChildren } from "react"
+import { cn } from "@/util/cn"
 
 import { Text } from "./Text"
 
 type HrProps = PropsWithChildren<DetailedHTMLProps<HTMLAttributes<HTMLHRElement>, HTMLHRElement>>
 
 export const Hr = ({ children, ...props }: HrProps) => {
-	const theme = useTheme()
-	const baseStyle = {
-		height: 0,
-		border: "none",
-		borderBottom: `1px solid ${theme.color.outlineVariant}`,
-	}
-
+	const line = "h-0 border-0 border-b border-solid border-gray-750"
 	if (!children) {
-		return <hr {...props} css={baseStyle} />
+		return <hr {...props} className={cn(line, props.className)} />
 	}
 
 	return (
-		<div {...props} css={{ display: "flex", alignItems: "center", gap: "1.6rem" }}>
-			<div css={[baseStyle, { flex: 1 }]} />
+		<div {...props} className={cn("flex items-center gap-[1.6rem]", props.className)}>
+			<div className={cn(line, "flex-1")} />
 			<Text.Body>{children}</Text.Body>
-			<div css={[baseStyle, { flex: 1 }]} />
+			<div className={cn(line, "flex-1")} />
 		</div>
 	)
 }

@@ -1,6 +1,7 @@
-import { keyframes, useTheme } from "@emotion/react"
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import { X } from "@/icons"
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 
 import type { DialogProps } from "../atoms/Dialog"
 import { Dialog } from "../atoms/Dialog"
@@ -17,140 +18,50 @@ export type SideSheetProps = Omit<DialogProps, "title"> & {
 	contentContainerClassName?: string
 }
 
-const slideInRight = keyframes`
-  from {
-    transform: translateX(100%);
-  }
-`
-
-const slideOutRight = keyframes`
-  to {
-    transform: translateX(100%);
-  }
-`
-
-const slideUp = keyframes`
-  from {
-    transform: translateY(100%);
-  }
-`
-
-const slideDown = keyframes`
-  to {
-    transform: translateY(100%);
-  }
-`
-
-const backdropKeyframes = keyframes`
-  from {
-    background: rgba(0,0,0,0);
-    backdrop-filter: blur(0);
-  }
-  to {
-    background: rgba(0,0,0,0.6);
-    backdrop-filter: blur(16px);
-  }
-`
-
-const backdropOutKeyframes = keyframes`
-  to {
-    background: rgba(0,0,0,0);
-    backdrop-filter: blur(0);
-  }
-`
-
-const SIDE_SHEET_WIDE_BREAK_POINT = "768px"
-
-export const SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR = `@media(min-width: ${SIDE_SHEET_WIDE_BREAK_POINT})`
-
 export const SideSheet = ({ title, children, ...props }: SideSheetProps) => {
 	const theme = useTheme()
 	return (
 		<Dialog
 			{...props}
-			css={{
-				background: theme.color.background,
-				border: "none",
-				width: "100%",
-				maxWidth: "100%",
-				height: "100%",
-				maxHeight: "100%",
-				padding: 0,
-				"&[open]": {
-					animation: `${slideUp} .5s`,
-					"::backdrop": {
-						background: "rgba(0,0,0,0.6)",
-						backdropFilter: "blur(16px)",
-						animation: `${backdropKeyframes} .5s forwards`,
-					},
-				},
-				"&[data-closing]": {
-					animation: `${slideDown} .3s forwards`,
-					"::backdrop": {
-						animation: `${backdropOutKeyframes} .3s forwards`,
-					},
-				},
-				[`${SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR}`]: {
-					width: "min-content",
-					marginLeft: "auto",
-					marginRight: 0,
-					"&[open]": {
-						animation: `${slideInRight} .5s`,
-					},
-					"&[data-closing]": {
-						animation: `${slideOutRight} .3s forwards`,
-					},
-				},
-			}}
+			className={cn(
+				"h-full max-h-full w-full max-w-full border-none bg-(color:--sheet-bg) p-0 md:mr-0 md:ml-auto md:w-min",
+				"[&[open]:not([data-closing])]:animate-[portal-slide-up_0.5s] data-closing:animate-[portal-slide-down_0.3s_forwards]",
+				"md:[&[open]:not([data-closing])]:animate-[portal-slide-in-right_0.5s] md:data-closing:animate-[portal-slide-out-right_0.3s_forwards]",
+				"[&[open]::backdrop]:bg-[rgba(0,0,0,0.6)] [&[open]::backdrop]:backdrop-blur-[16px]",
+				"[&[open]:not([data-closing])::backdrop]:animate-[portal-backdrop-in_0.5s_forwards] [&[data-closing]::backdrop]:animate-[portal-backdrop-out_0.3s_forwards]",
+				props.className
+			)}
+			style={{ "--sheet-bg": theme.color.background, ...props.style } as CSSProperties}
 		>
 			<header
-				className={props.headerClassName}
-				css={{
-					marginBottom: "2.2rem",
-					padding: "2.4rem 2.4rem 0 2.4rem",
-					[`${SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR}`]: {
-						padding: "4.8rem 4.8rem 0 4.8rem",
-						marginBottom: "4.8rem 4.8rem 0 4.8rem",
-					},
-				}}
+				className={cn(
+					"mb-[2.2rem] px-[2.4rem] pt-[2.4rem] pb-0 md:px-[4.8rem] md:pt-[4.8rem]",
+					props.headerClassName
+				)}
 			>
 				<div>
-					<div
-						css={{
-							display: "flex",
-							justifyContent: "space-between",
-							alignItems: "center",
-							gap: "1rem",
-						}}
-					>
-						<Text.H2 css={{ margin: 0 }}>{title}</Text.H2>
+					<div className="flex items-center justify-between gap-[1rem]">
+						<Text.H2 className="m-0">{title}</Text.H2>
 						<IconButton onClick={props.onRequestDismiss}>
 							<X />
 						</IconButton>
 					</div>
 					{props.subtitle && (
-						<Text.BodyLarge as="div" css={{ marginTop: "1.6rem" }}>
+						<Text.BodyLarge as="div" className="mt-[1.6rem]">
 							{props.subtitle}
 						</Text.BodyLarge>
 					)}
 				</div>
 			</header>
 			<div
-				className={props.contentContainerClassName}
-				css={{
-					padding: "0 2.4rem 2.4rem 2.4rem",
-					[`${SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR}`]: {
-						padding: "0 4.8rem 4.8rem 4.8rem",
-					},
-				}}
+				className={cn(
+					"px-[2.4rem] pt-0 pb-[2.4rem] md:px-[4.8rem] md:pb-[4.8rem]",
+					props.contentContainerClassName
+				)}
 			>
 				{children}
 			</div>
-			<Toaster
-				position={
-					useMediaQuery(SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR) ? "bottom-right" : "bottom-center"
-				}
-			/>
+			<Toaster position={useMediaQuery("(min-width: 768px)") ? "bottom-right" : "bottom-center"} />
 		</Dialog>
 	)
 }

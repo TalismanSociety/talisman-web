@@ -15,7 +15,7 @@ import { Surface } from "@/ui/atoms/Surface"
 import { Text } from "@/ui/atoms/Text"
 import { Tooltip } from "@/ui/atoms/Tooltip"
 import { InfoCard } from "@/ui/molecules/InfoCard"
-import { SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR, SideSheet } from "@/ui/molecules/SideSheet"
+import { SideSheet } from "@/ui/molecules/SideSheet"
 
 import useGetSeekStakeApr from "../hooks/seek/useGetSeekStakeApr"
 import useGetSeekStakeUnlockDuration from "../hooks/seek/useGetSeekStakeUnlockDuration"
@@ -70,17 +70,9 @@ const AddStakeSideSheet = () => {
 					}
 					subtitle="Talisman Staking"
 					onRequestDismiss={handleRequestDismiss}
-					css={{ [SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR]: { width: "48rem" } }}
+					className="md:w-[48rem]"
 				>
-					<div
-						css={{
-							display: "flex",
-							gap: "1.6rem",
-							marginBottom: "1.6rem",
-							flexWrap: "wrap",
-							"> *": { flex: 1 },
-						}}
-					>
+					<div className="mb-[1.6rem] flex flex-wrap gap-[1.6rem] [&>*]:flex-1">
 						<InfoCard
 							overlineContent="Rewards APR"
 							headlineContent={
@@ -94,7 +86,7 @@ const AddStakeSideSheet = () => {
 							headlineContent={<div>{formatDistance(0, unlockDuration)}</div>}
 						/>
 					</div>
-					<Surface css={{ padding: "1.6rem", borderRadius: "1.6rem" }}>
+					<Surface className="rounded-[1.6rem] p-[1.6rem]">
 						<AddStakeForm
 							confirmState={
 								!isReady || Number(amountInput) === 0

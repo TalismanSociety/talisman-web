@@ -10,14 +10,7 @@ type AssetProps = {
 
 const Asset = ({ chainId, logo, symbol, chainName }: AssetProps) => {
 	return (
-		<div
-			css={{
-				gridArea: "asset",
-				display: "flex",
-				alignItems: "center",
-				gap: "1.2rem",
-			}}
-		>
+		<div className="flex items-center gap-[1.2rem] [grid-area:asset]">
 			<AssetLogoWithChain chainId={chainId} assetLogoUrl={logo} />
 			<div className="truncate">
 				<Text.Body as="div" alpha="high">

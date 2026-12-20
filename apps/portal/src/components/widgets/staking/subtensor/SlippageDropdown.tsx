@@ -131,7 +131,7 @@ export const SlippageDropdown = () => {
 									</div>
 								</div>
 							}
-							css={{ fontSize: "2rem" }}
+							className="text-[2rem]"
 							onChange={(e) => {
 								const val = parseFloat(e.target.value)
 								setIsAuto(false)

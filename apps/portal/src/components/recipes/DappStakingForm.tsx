@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import type { ReactNode } from "react"
 import { Suspense } from "react"
 import { Zap } from "@/icons"
@@ -11,9 +10,10 @@ import { InfoCard } from "@/ui/molecules/InfoCard"
 import { ListItem } from "@/ui/molecules/ListItem"
 import { Select } from "@/ui/molecules/Select"
 import type { SideSheetProps } from "@/ui/molecules/SideSheet"
-import { SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR, SideSheet } from "@/ui/molecules/SideSheet"
+import { SideSheet } from "@/ui/molecules/SideSheet"
 import { TextInput } from "@/ui/molecules/TextInput"
-
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 import { Maybe } from "@/util/monads"
 
 type AmountInputProps =
@@ -57,13 +57,14 @@ const AmountInput = (props: AmountInputProps) => {
 				<Button
 					disabled={props.disabled}
 					variant="surface"
-					css={{ fontSize: theme.typography.bodySmall.fontSize, padding: "0.3rem 0.8rem" }}
+					className="px-[0.8rem] py-[0.3rem]"
+					style={{ fontSize: theme.typography.bodySmall.fontSize }}
 					onClick={props.disabled ? undefined : props.onRequestMaxAmount}
 				>
 					Max
 				</Button>
 			}
-			css={{ fontSize: "3rem" }}
+			className="text-[3rem]"
 		/>
 	)
 }
@@ -83,21 +84,12 @@ export type DappStakingFormProps = {
 export const DappStakingForm = Object.assign(
 	(props: DappStakingFormProps) => {
 		return (
-			<Surface
-				css={{
-					display: "flex",
-					flexDirection: "column",
-					gap: "1.6rem",
-					borderRadius: "1.6rem",
-					padding: "1.6rem",
-					width: "auto",
-				}}
-			>
+			<Surface className="flex w-auto flex-col gap-[1.6rem] rounded-[1.6rem] p-[1.6rem]">
 				{props.accountSelector}
 				{props.amountInput}
-				<div css={{ cursor: "pointer" }} onClick={props.onRequestDappChange}>
-					<label css={{ pointerEvents: "none" }}>
-						<Text.BodySmall as="div" css={{ marginBottom: "0.8rem" }}>
+				<div className="cursor-pointer" onClick={props.onRequestDappChange}>
+					<label className="pointer-events-none">
+						<Text.BodySmall as="div" className="mb-[0.8rem]!">
 							Select DApp
 						</Text.BodySmall>
 						<Select
@@ -110,29 +102,29 @@ export const DappStakingForm = Object.assign(
 										leadingContent={
 											<img
 												src={props.selectedDappLogo}
-												css={{ borderRadius: "0.8rem", width: "1.6rem", aspectRatio: "1 / 1" }}
+												className="aspect-square w-[1.6rem] rounded-[0.8rem]"
 											/>
 										}
-										css={{ padding: "0.8rem", paddingLeft: 0 }}
+										className="p-[0.8rem] pl-0"
 									/>
 								)
 							}
-							css={{ width: "100%" }}
+							className="w-full"
 						/>
 					</label>
 				</div>
-				<DescriptionList css={{ marginTop: "1.6rem", marginBottom: "1.6rem" }}>
+				<DescriptionList className="my-[1.6rem]">
 					{props.currentStakedBalance !== undefined && (
 						<DescriptionList.Description>
 							<DescriptionList.Term>Already staked</DescriptionList.Term>
 							<DescriptionList.Details>
-								<Text css={{ color: "#38D448" }}>{props.currentStakedBalance}</Text>
+								<Text className="text-[#38D448]">{props.currentStakedBalance}</Text>
 							</DescriptionList.Details>
 						</DescriptionList.Description>
 					)}
 					<DescriptionList.Description>
 						<DescriptionList.Term>Estimated earning</DescriptionList.Term>
-						<DescriptionList.Details css={{ wordBreak: "break-all" }}>
+						<DescriptionList.Details className="break-all">
 							{props.estimatedRewards}
 						</DescriptionList.Details>
 					</DescriptionList.Description>
@@ -144,7 +136,7 @@ export const DappStakingForm = Object.assign(
 	{
 		AmountInput,
 		StakeButton: (props: Omit<ButtonProps, "children">) => (
-			<Button {...props} css={{ marginTop: "1.6rem", width: "auto" }}>
+			<Button {...props} className={cn("mt-[1.6rem] w-auto", props.className)}>
 				Stake
 			</Button>
 		),
@@ -176,16 +168,8 @@ export const DappStakingSideSheet = ({
 			}
 			subtitle="Astar DApp staking"
 		>
-			<div css={{ [SIDE_SHEET_WIDE_BREAK_POINT_SELECTOR]: { minWidth: "42rem" } }}>
-				<section
-					css={{
-						display: "flex",
-						alignItems: "center",
-						gap: "1.6rem",
-						marginBottom: "1.6rem",
-						"> *": { flex: 1 },
-					}}
-				>
+			<div className="md:min-w-[42rem]">
+				<section className="mb-[1.6rem] flex items-center gap-[1.6rem] [&>*]:flex-1">
 					<InfoCard
 						overlineContent="Rewards"
 						headlineContent={
@@ -204,7 +188,7 @@ export const DappStakingSideSheet = ({
 					/>
 				</section>
 				{form}
-				<Text.Body as="p" css={{ marginTop: "6.4rem" }}>
+				<Text.Body as="p" className="mt-[6.4rem]">
 					The <Text.Body alpha="high">minimum amount</Text.Body> to stake for users is{" "}
 					<Suspense fallback={<CircularProgressIndicator size="1em" />}>
 						<Text.Body alpha="high">{minimumStake}</Text.Body>

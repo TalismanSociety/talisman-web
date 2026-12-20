@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react"
+import { cn } from "@/util/cn"
 
 import { Text } from "../atoms/Text"
 
@@ -27,19 +28,19 @@ const Details = (
 	<Text.Body
 		as="dd"
 		alpha={useContext(DescriptionListContext).emphasis === "details" ? "high" : undefined}
-		css={{ display: "flex", flexDirection: "column", alignItems: "flex-end", textAlign: "end" }}
 		{...props}
+		className={cn("flex flex-col items-end text-end", props.className)}
 	/>
 )
 
 const Description = (
 	props: React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>
-) => <div css={{ display: "flex", justifyContent: "space-between" }} {...props} />
+) => <div {...props} className={cn("flex justify-between", props.className)} />
 
 export const DescriptionList = Object.assign(
 	(props: DescriptionListProps) => (
 		<DescriptionListContext.Provider value={{ emphasis: props.emphasis ?? "term" }}>
-			<dl {...props} css={{ "> * + *": { marginTop: "1.6rem" }, margin: 0 }} />
+			<dl {...props} className={cn("m-0 [&>*+*]:mt-[1.6rem]", props.className)} />
 		</DescriptionListContext.Provider>
 	),
 	{ Description, Term, Details }

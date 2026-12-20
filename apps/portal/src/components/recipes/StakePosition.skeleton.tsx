@@ -1,38 +1,33 @@
 import type { SkeletonProps } from "@/ui/atoms/Skeleton"
 import { Skeleton } from "@/ui/atoms/Skeleton"
-import { useSurfaceColor } from "@/ui/atoms/Surface"
 import { Text } from "@/ui/atoms/Text"
 import { ListItem } from "@/ui/molecules/ListItem"
+import { cn } from "@/util/cn"
 
 export const StakePositionSkeleton = (props: SkeletonProps) => (
 	<Skeleton.Surface
 		{...props}
 		animate={props.animate}
-		css={{
-			borderRadius: "0.8rem",
-			backgroundColor: useSurfaceColor(),
-		}}
+		className={cn("rounded-[0.8rem]", props.className)}
 	>
 		<ListItem
-			leadingContent={
-				<Skeleton.Foreground css={{ width: "4rem", height: "4rem", borderRadius: "2rem" }} />
-			}
+			leadingContent={<Skeleton.Foreground className="size-[4rem] rounded-[2rem]" />}
 			headlineContent={
 				<Text.Body>
-					<Skeleton.Foreground css={{ height: "0.75em", marginBottom: "0.25em", width: 80 }} />
+					<Skeleton.Foreground className="mb-[0.25em] h-[0.75em] w-[80px]" />
 				</Text.Body>
 			}
 			supportingContent={
 				<Text.Body>
-					<Skeleton.Foreground css={{ height: "0.75em", width: 140 }} />
+					<Skeleton.Foreground className="h-[0.75em] w-[140px]" />
 				</Text.Body>
 			}
 			trailingContent={
-				<div css={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-					<Text.BodyLarge as="div" css={{ fontWeight: "bold" }}>
-						<Skeleton.Foreground css={{ height: "0.75em", marginBottom: "0.25em", width: 80 }} />
+				<div className="flex flex-col items-end">
+					<Text.BodyLarge as="div" className="font-bold">
+						<Skeleton.Foreground className="mb-[0.25em] h-[0.75em] w-[80px]" />
 					</Text.BodyLarge>
-					<Skeleton.Foreground css={{ height: "0.75em", width: 60 }} />
+					<Skeleton.Foreground className="h-[0.75em] w-[60px]" />
 				</div>
 			}
 		/>

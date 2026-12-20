@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import { AnimatePresence } from "motion/react"
 import { useId, useState } from "react"
 import { type Consent, type ConsentKind, setConsent, useConsent } from "@/domains/analytics/consent"
@@ -7,6 +6,7 @@ import { Surface } from "@/ui/atoms/Surface"
 import { Switch } from "@/ui/atoms/Switch"
 import { Text } from "@/ui/atoms/Text"
 import { AlertDialog } from "@/ui/molecules/AlertDialog"
+import { useTheme } from "@/ui/theme"
 import { closePrivacySettings, usePrivacySettingsOpen } from "./privacySettingsOpen"
 
 export const PRIVACY_POLICY_URL = "https://docs.talisman.xyz/talisman/about/privacy-policy"
@@ -46,16 +46,10 @@ const CategoryRow = ({
 	const id = useId()
 	return (
 		<Surface
-			css={{
-				display: "flex",
-				alignItems: "center",
-				justifyContent: "space-between",
-				gap: "1.6rem",
-				borderRadius: theme.shape.medium,
-				padding: "1.6rem",
-			}}
+			className="flex items-center justify-between gap-[1.6rem] p-[1.6rem]"
+			style={{ borderRadius: theme.shape.medium }}
 		>
-			<div css={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+			<div className="flex flex-col gap-[0.4rem]">
 				<Text.Body id={`${id}-title`} alpha="high">
 					{category.title}
 				</Text.Body>
@@ -94,7 +88,7 @@ const PrivacySettingsBody = () => {
 			}
 			confirmButton={<Button onClick={save}>Save</Button>}
 		>
-			<div css={{ display: "flex", flexDirection: "column", gap: "1.6rem" }}>
+			<div className="flex flex-col gap-[1.6rem]">
 				<Text.Body as="p">
 					Choose what the Talisman Portal may collect to improve the app. It never collects wallet
 					addresses or names, and does not store your IP address.{" "}
@@ -102,7 +96,7 @@ const PrivacySettingsBody = () => {
 						Privacy policy
 					</Text.Body.A>
 				</Text.Body>
-				<div css={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+				<div className="flex flex-col gap-[0.8rem]">
 					<CategoryRow category={ESSENTIAL} checked disabled />
 					{(Object.entries(CATEGORIES) as [ConsentKind, Category][]).map(([kind, category]) => (
 						<CategoryRow

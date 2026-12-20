@@ -1,4 +1,3 @@
-import { useTheme } from "@emotion/react"
 import { formatDistanceToNowStrict } from "date-fns"
 import { motion } from "motion/react"
 import type { ReactNode } from "react"
@@ -6,6 +5,8 @@ import { isValidElement, useEffect, useMemo, useRef, useState } from "react"
 import type { Toast, ToastPosition } from "react-hot-toast/headless"
 import { resolveValue, toast as toaster } from "react-hot-toast/headless"
 import { Check, X } from "@/icons"
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 
 import { CircularProgressIndicator } from "../atoms/CircularProgressIndicator"
 import { SurfaceIconButton } from "../atoms/IconButton"
@@ -73,17 +74,11 @@ export const ToastBar = ({ toast }: ToastBarProps) => {
 		<motion.div
 			ref={ref}
 			key={toast.id}
-			css={{
-				position: "relative",
-				display: "flex",
-				alignItems: "center",
-				gap: "1.2rem",
-				border: `1px solid ${theme.color.outlineVariant}`,
-				padding: "1.6rem",
+			className="relative flex cursor-grab items-center gap-[1.2rem] border border-solid p-[1.6rem] [filter:drop-shadow(0_2px_5px_rgba(0,0,0,0.06))]"
+			style={{
+				borderColor: theme.color.outlineVariant,
 				borderRadius: theme.shape.small,
 				backgroundColor: surfaceColor,
-				filter: "drop-shadow(0 2px 5px rgba(0, 0, 0, 0.06))",
-				cursor: "grab",
 			}}
 			initial={{ ...origin, opacity: 0, scale: 0.8 }}
 			animate={{
@@ -107,21 +102,15 @@ export const ToastBar = ({ toast }: ToastBarProps) => {
 			{...toast.ariaProps}
 		>
 			{useMemo(() => {
-				const commonCss = {
-					flexShrink: 0,
-					display: "flex",
-					justifyContent: "center",
-					alignItems: "center",
-					width: "4rem",
-					height: "4rem",
-					borderRadius: theme.shape.full,
-				}
+				const iconClassName = "flex size-[4rem] shrink-0 items-center justify-center"
+				const iconStyle = { borderRadius: theme.shape.full }
 
 				if (toast.icon !== undefined) {
 					return (
 						<div
-							css={{
-								...commonCss,
+							className={iconClassName}
+							style={{
+								...iconStyle,
 								backgroundColor: toast.iconTheme?.primary,
 								color: toast.iconTheme?.secondary,
 							}}
@@ -137,11 +126,8 @@ export const ToastBar = ({ toast }: ToastBarProps) => {
 					case "success":
 						return (
 							<div
-								css={{
-									...commonCss,
-									backgroundColor: "rgba(56, 212, 72, 0.25)",
-									color: "#38D448",
-								}}
+								className={cn(iconClassName, "bg-[rgba(56,212,72,0.25)] text-[#38D448]")}
+								style={iconStyle}
 							>
 								<Check size="2rem" />
 							</div>
@@ -149,11 +135,8 @@ export const ToastBar = ({ toast }: ToastBarProps) => {
 					case "error":
 						return (
 							<div
-								css={{
-									...commonCss,
-									backgroundColor: "rgba(210, 36, 36, 0.25)",
-									color: "#D22424",
-								}}
+								className={cn(iconClassName, "bg-[rgba(210,36,36,0.25)] text-[#D22424]")}
+								style={iconStyle}
 							>
 								<X size="2rem" />
 							</div>
@@ -163,11 +146,11 @@ export const ToastBar = ({ toast }: ToastBarProps) => {
 				return undefined
 			}, [theme.shape.full, toast])}
 			<Text.Body as="div">
-				<Text.Body css={{ display: "flex", justifyContent: "space-between", gap: "1rem" }}>
+				<Text.Body className="flex justify-between gap-[1rem]">
 					<Text.Body alpha="high">{headlineContent}</Text.Body>
 					<Text.Body
 						alpha="disabled"
-						css={{ textAlign: "end", alignSelf: "first baseline", minWidth: "11rem" }}
+						className="min-w-[11rem] text-end [align-self:first_baseline]"
 					>
 						{createdAtDistance}
 					</Text.Body>
@@ -178,12 +161,12 @@ export const ToastBar = ({ toast }: ToastBarProps) => {
 				// https://github.com/framer/motion/issues/2563
 				animate={{ transitionEnd: { display: "none" } }}
 				variants={{ hover: { display: "revert" } }}
-				css={{ display: "none", position: "absolute", top: "-0.75rem", left: "-0.75rem" }}
+				className="absolute -top-[0.75rem] -left-[0.75rem] hidden"
 			>
 				<SurfaceIconButton
 					size="2rem"
 					onClick={() => toaster.dismiss(toast.id)}
-					css={{ border: `1px solid ${theme.color.outlineVariant}` }}
+					style={{ border: `1px solid ${theme.color.outlineVariant}` }}
 				>
 					<X />
 				</SurfaceIconButton>

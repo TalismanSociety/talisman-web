@@ -39,7 +39,10 @@ export const SubnetSelectorCard = ({
 	return (
 		<article
 			onClick={() => onClick(subnetPool)}
-			css={[{ backgroundColor: surfaceColor }, isHighlighted && { borderColor: surfaceVariant }]}
+			style={{
+				backgroundColor: surfaceColor,
+				borderColor: isHighlighted ? surfaceVariant : undefined,
+			}}
 			className={cn(
 				"flex min-h-[9.6rem] cursor-pointer flex-col justify-between rounded-[0.8rem] border border-transparent px-[1.6rem] py-[0.8rem] filter hover:brightness-[1.8]",
 				isHighlighted && "border-[#000] brightness-[1.6]"
@@ -49,7 +52,7 @@ export const SubnetSelectorCard = ({
 				<div className="flex items-baseline gap-[0.8rem] overflow-hidden">
 					<Text.Body
 						alpha={alpha}
-						className="m-0 flex flex-1 items-center gap-4 overflow-hidden text-ellipsis whitespace-nowrap font-bold"
+						className="m-0 flex flex-1 items-center gap-4 overflow-hidden text-ellipsis whitespace-nowrap"
 					>
 						<div>{name}</div>
 						<div className="rounded-md bg-gray-700 px-2 py-0.5">{symbol}</div>

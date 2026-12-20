@@ -76,33 +76,14 @@ export const StakeTargetSelectorDialog = Object.assign(
 				targetWidth="83rem"
 				content={
 					<div className={selectedItems[0] ? "min-h-[54.5rem]" : "min-h-[42rem]"}>
-						<Text.Body as="h3" css={{ marginBottom: "0.6rem" }}>
+						<Text.Body as="h3" className="mb-[0.6rem]">
 							{props.currentSelectionLabel}
 						</Text.Body>
-						<div
-							css={{
-								display: "grid",
-								gridTemplateColumns: "minmax(0, 1fr)",
-								gap: "1.6rem",
-								"@media (min-width: 768px)": {
-									display: "grid",
-									gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)",
-									gap: "1.6rem 0.8rem",
-								},
-							}}
-						>
+						<div className="grid grid-cols-1 gap-[1.6rem] md:grid-cols-3 md:gap-x-[0.8rem]">
 							{selectedItems[0]}
 						</div>
-						<div
-							css={{
-								display: "flex",
-								justifyContent: "space-between",
-								alignItems: "center",
-								marginTop: "1.6rem",
-								marginBottom: "1rem",
-							}}
-						>
-							<Text.Body as="h3" css={{ marginTop: "1.6rem", marginBottom: "0.6rem" }}>
+						<div className="mt-[1.6rem] mb-[1rem] flex items-center justify-between">
+							<Text.Body as="h3" className="mt-[1.6rem] mb-[0.6rem]">
 								{props.selectionLabel}
 							</Text.Body>
 							<div className="flex items-center gap-4">
@@ -133,8 +114,7 @@ export const StakeTargetSelectorDialog = Object.assign(
 										renderSelected={(value) => `Sort by: ${value}`}
 										value={sortMethod}
 										onChangeValue={handleSortMethodChange}
-										css={{ minWidth: "22rem" }}
-										className="text-[14px] text-gray-400"
+										className="min-w-[22rem] text-[14px] text-gray-400"
 										isDisabled={props.isSortDisabled}
 									>
 										{Object.keys(props.sortMethods).length === 0 ? (
@@ -147,18 +127,7 @@ export const StakeTargetSelectorDialog = Object.assign(
 								) : null}
 							</div>
 						</div>
-						<motion.div
-							css={{
-								display: "grid",
-								gridTemplateColumns: "minmax(0, 1fr)",
-								gap: "1.6rem",
-								"@media (min-width: 768px)": {
-									display: "grid",
-									gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)",
-									gap: "1.6rem 0.8rem",
-								},
-							}}
-						>
+						<motion.div className="grid grid-cols-1 gap-[1.6rem] md:grid-cols-3 md:gap-x-[0.8rem]">
 							{nonSelectedItems
 								.slice(page * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE + ITEMS_PER_PAGE)
 								.flatMap((item, index, array) => [
@@ -177,7 +146,7 @@ export const StakeTargetSelectorDialog = Object.assign(
 										? Array.from({ length: ITEMS_PER_PAGE - array.length }, (_, index) => (
 												<div
 													key={`dummy${String(index)}`}
-													css={{ opacity: 0, pointerEvents: "none" }}
+													className="pointer-events-none opacity-0"
 												>
 													{item}
 												</div>
@@ -185,13 +154,13 @@ export const StakeTargetSelectorDialog = Object.assign(
 										: []),
 								])}
 						</motion.div>
-						<div css={{ display: "flex", justifyContent: "end", marginTop: "0.6rem", gap: "1rem" }}>
+						<div className="mt-[0.6rem] flex gap-[1rem] [justify-content:end]">
 							<Button
 								variant="noop"
 								onClick={() => setPage((page) => page - 1)}
 								hidden={!hasPreviousPage}
 							>
-								<div css={{ display: "flex", alignItems: "center", userSelect: "none" }}>
+								<div className="flex items-center select-none">
 									<ChevronLeft />
 									<div>Previous Page</div>
 								</div>
@@ -201,7 +170,7 @@ export const StakeTargetSelectorDialog = Object.assign(
 								onClick={() => setPage((page) => page + 1)}
 								hidden={!hasNextPage}
 							>
-								<div css={{ display: "flex", alignItems: "center", userSelect: "none" }}>
+								<div className="flex items-center select-none">
 									<div>Next Page</div>
 									<ChevronRight />
 								</div>
@@ -226,7 +195,7 @@ export const StakeTargetSelectorDialog = Object.assign(
 					</Button>
 				}
 				onRequestDismiss={props.onRequestDismiss}
-				css={{ padding: "3.2rem" }}
+				className="p-[3.2rem]"
 			/>
 		)
 	},

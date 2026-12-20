@@ -101,7 +101,7 @@ const ErrorBoundaryDebuggerChildren = (
 
 	return (
 		<div
-			css={{ display: "contents", "> *": { outline: "1px dotted red" } }}
+			className="contents [&>*]:[outline:1px_dotted_red]"
 			onContextMenu={(event) => {
 				event.preventDefault()
 				event.stopPropagation()

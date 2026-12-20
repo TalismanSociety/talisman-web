@@ -16,6 +16,7 @@ import { Text } from "@/ui/atoms/Text"
 import { Tooltip } from "@/ui/atoms/Tooltip"
 import { DescriptionList } from "@/ui/molecules/DescriptionList"
 import { TextInput } from "@/ui/molecules/TextInput"
+import { cn } from "@/util/cn"
 import { isNilOrWhitespace } from "@/util/nil"
 
 const AssetSelectorContext = createContext<ReactNode>(null)
@@ -48,7 +49,7 @@ const AmountInput = (props: AmountInputProps) => (
 			)
 		}
 		trailingSupportingText={<SurfaceChip onClick={props.onRequestMaxAmount}>Max</SurfaceChip>}
-		css={{ fontSize: "3rem" }}
+		className="text-[3rem]"
 	/>
 )
 
@@ -75,20 +76,18 @@ const PoolInfo = (props: PoolInfoProps) => {
 				false: { backgroundColor: "transparent" },
 			}}
 			whileHover={{ backgroundColor: surfaceColor }}
-			css={{ padding: "0.8rem", borderRadius: "0.8rem" }}
+			className="rounded-[0.8rem] p-[0.8rem]"
 		>
 			<div
 				role="button"
 				aria-label="Show pool detail"
 				onClick={props.noPoolsAvailable ? undefined : () => setExpanded((x) => !x)}
-				css={{
-					display: "flex",
-					justifyContent: "space-between",
-					alignItems: "center",
-					cursor: props.noPoolsAvailable ? undefined : "pointer",
-				}}
+				className={cn(
+					"flex items-center justify-between",
+					!props.noPoolsAvailable && "cursor-pointer"
+				)}
 			>
-				<div css={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
+				<div className="flex items-center gap-[0.8rem]">
 					<StakeStatusIndicator status={props.status} />
 					<Text.Body
 						alpha={expanded ? "high" : "medium"}
@@ -110,18 +109,9 @@ const PoolInfo = (props: PoolInfoProps) => {
 			</div>
 			<motion.div
 				variants={{ true: { opacity: 1, height: "auto" }, false: { opacity: 0, height: 0 } }}
-				css={{ overflow: "hidden" }}
+				className="overflow-hidden"
 			>
-				<dl
-					css={{
-						"> div": {
-							display: "flex",
-						},
-						dd: {
-							marginLeft: "1.6rem",
-						},
-					}}
-				>
+				<dl className="[&>div]:flex [&_dd]:ml-[1.6rem]">
 					<div>
 						<Text.Body as="dt">Total Staked</Text.Body>
 						<Text.Body as="dd" alpha="high">
@@ -144,7 +134,7 @@ const PoolInfo = (props: PoolInfoProps) => {
 					as="div"
 					role="button"
 					alpha="high"
-					css={{ textDecoration: "underline", cursor: "pointer", marginBottom: "0.8rem" }}
+					className="mb-[0.8rem] cursor-pointer underline"
 					onClick={props.onRequestPoolChange}
 				>
 					Pick a different pool
@@ -160,15 +150,7 @@ type ClaimPermissionProps = {
 }
 
 const ClaimPermission = (props: ClaimPermissionProps) => (
-	<Surface
-		css={{
-			display: "flex",
-			justifyContent: "space-between",
-			alignItems: "center",
-			borderRadius: "0.8rem",
-			padding: "0.8rem 1.6rem",
-		}}
-	>
+	<Surface className="flex items-center justify-between rounded-[0.8rem] px-[1.6rem] py-[0.8rem]">
 		<Text.Body as="div">
 			Claim permission:{" "}
 			<TonalChip size="sm" contentColor={props.permission === undefined ? "#F48F45" : "#38D448"}>
@@ -190,7 +172,7 @@ const ClaimPermission = (props: ClaimPermissionProps) => (
 			contentAlpha="high"
 			size="lg"
 			leadingContent={<Settings />}
-			css={{ padding: "0.6rem 0.8rem" }}
+			className="px-[0.8rem] py-[0.6rem]"
 			onClick={props.onChangeRequest}
 		>
 			Manage
@@ -204,10 +186,10 @@ type EstimatedYieldProps = {
 }
 
 const EstimatedYield = (props: EstimatedYieldProps) => (
-	<DescriptionList css={{ marginTop: "1.6rem", marginBottom: "1.6rem" }}>
+	<DescriptionList className="my-[1.6rem]">
 		<DescriptionList.Description>
 			<DescriptionList.Term>Estimated earnings</DescriptionList.Term>
-			<DescriptionList.Details css={{ wordBreak: "break-all" }}>
+			<DescriptionList.Details className="break-all">
 				<Text.Body alpha="high">{props.amount}</Text.Body>
 				<Text.Body>{props.fiatAmount}</Text.Body>
 			</DescriptionList.Details>
@@ -239,19 +221,17 @@ const ExistingPool = Object.assign(
 	(props: ExistingPoolProps) => (
 		<div>
 			<DescriptionList>
-				<DescriptionList.Description css={{ alignItems: "center" }}>
+				<DescriptionList.Description className="items-center">
 					<DescriptionList.Term>Asset</DescriptionList.Term>
 					<DescriptionList.Details>{useContext(AssetSelectorContext)}</DescriptionList.Details>
 				</DescriptionList.Description>
 				<DescriptionList.Description>
-					<div
-						css={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.8rem" }}
-					>
+					<div className="flex items-center justify-center gap-[0.8rem]">
 						<DescriptionList.Term>Pool</DescriptionList.Term>
 						<StakeStatusIndicator status={props.status} />
 					</div>
 					<DescriptionList.Details>
-						<Text.Body css={{ fontSize: "1.4rem" }}>{props.name}</Text.Body>
+						<Text.Body className="text-[1.4rem]">{props.name}</Text.Body>
 					</DescriptionList.Details>
 				</DescriptionList.Description>
 				<DescriptionList.Description>
@@ -266,11 +246,7 @@ const ExistingPool = Object.assign(
 				<DescriptionList.Description>
 					<DescriptionList.Term>Rewards</DescriptionList.Term>
 					<DescriptionList.Details>
-						<Text.Body
-							as="div"
-							alpha="high"
-							css={{ display: "flex", alignItems: "center", gap: "0.5em" }}
-						>
+						<Text.Body as="div" alpha="high" className="flex items-center gap-[0.5em]">
 							{props.claimChip}
 							{props.rewards}
 						</Text.Body>
@@ -297,7 +273,7 @@ const ExistingPool = Object.assign(
 									</div>
 								}
 							>
-								<div css={{ display: "flex", alignItems: "center", gap: "0.5em" }}>
+								<div className="flex items-center gap-[0.5em]">
 									<Clock size="1em" />
 									<Text.Body as="div" alpha="high">
 										{props.unlocking}
@@ -312,11 +288,7 @@ const ExistingPool = Object.assign(
 					<DescriptionList.Description>
 						<DescriptionList.Term>Withdrawable</DescriptionList.Term>
 						<DescriptionList.Details>
-							<Text.Body
-								as="div"
-								alpha="high"
-								css={{ display: "flex", alignItems: "center", gap: "0.5em" }}
-							>
+							<Text.Body as="div" alpha="high" className="flex items-center gap-[0.5em]">
 								{props.withdrawChip} {props.withdrawable}
 							</Text.Body>
 							<Text.Body as="div">{props.withdrawableFiatAmount}</Text.Body>
@@ -324,9 +296,9 @@ const ExistingPool = Object.assign(
 					</DescriptionList.Description>
 				)}
 			</DescriptionList>
-			{props.claimPermission && <div css={{ marginBottom: "1.6rem" }}>{props.claimPermission}</div>}
+			{props.claimPermission && <div className="mb-[1.6rem]">{props.claimPermission}</div>}
 			{!props.readonly && (
-				<div css={{ display: "flex", gap: "0.8rem" }}>
+				<div className="flex gap-[0.8rem]">
 					{props.addButton}
 					{props.unstakeButton}
 				</div>
@@ -337,12 +309,12 @@ const ExistingPool = Object.assign(
 		ClaimChip: (props: ChipProps) => <TonalChip {...props}>Claim</TonalChip>,
 		WithdrawChip: (props: ChipProps) => <SurfaceChip {...props}>Withdraw</SurfaceChip>,
 		AddButton: (props: ButtonProps) => (
-			<Button variant="outlined" {...props} css={{ flex: 1 }}>
+			<Button variant="outlined" {...props} className={cn("flex-1", props.className)}>
 				Add
 			</Button>
 		),
 		UnstakeButton: (props: ButtonProps) => (
-			<Button variant="outlined" {...props} css={{ flex: 1 }}>
+			<Button variant="outlined" {...props} className={cn("flex-1", props.className)}>
 				Unstake
 			</Button>
 		),
@@ -370,15 +342,7 @@ export const StakeForm = Object.assign(
 				<AssetSelectorContext.Provider
 					value={<motion.div layoutId="asset-selector">{props.assetSelector}</motion.div>}
 				>
-					<Surface
-						css={{
-							display: "flex",
-							flexDirection: "column",
-							gap: "1.6rem",
-							borderRadius: "1.6rem",
-							padding: "1.6rem",
-						}}
-					>
+					<Surface className="flex flex-col gap-[1.6rem] rounded-[1.6rem] p-[1.6rem]">
 						{props.accountSelector}
 						{props.existingPool ? (
 							props.existingPool
@@ -402,7 +366,7 @@ export const StakeForm = Object.assign(
 		PoolInfo,
 		EstimatedYield,
 		StakeButton: (props: ButtonProps) => (
-			<Button {...props} css={{ width: "100%" }}>
+			<Button {...props} className={cn("w-full", props.className)}>
 				Stake
 			</Button>
 		),

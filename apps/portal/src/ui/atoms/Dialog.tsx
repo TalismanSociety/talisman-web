@@ -1,5 +1,6 @@
 import { usePresence } from "motion/react"
 import React, { useEffect, useRef, useState } from "react"
+import { cn } from "@/util/cn"
 
 export type DialogProps = Omit<
 	React.DetailedHTMLProps<React.DialogHTMLAttributes<HTMLDialogElement>, HTMLDialogElement>,
@@ -106,8 +107,6 @@ export const Dialog = React.forwardRef<HTMLDialogElement, DialogProps>(function 
 	}
 
 	return (
-		// NOTE: can't do the following because of this issue https://github.com/emotion-js/emotion/issues/3038
-		// {open && <Global styles={{ body: { overflow: 'hidden' } }} />}
 		<dialog
 			ref={(element) => {
 				if (typeof ref === "function") {
@@ -119,14 +118,9 @@ export const Dialog = React.forwardRef<HTMLDialogElement, DialogProps>(function 
 				setElement(element)
 			}}
 			// https://github.com/whatwg/html/issues/7732
-			css={{
-				overscrollBehavior: "contain",
-				"::backdrop": {
-					overscrollBehavior: "contain",
-				},
-			}}
 			data-closing={phase === "closing" || undefined}
 			{...props}
+			className={cn("overscroll-contain backdrop:overscroll-contain", props.className)}
 			inert={!isPresent || props.inert}
 			onKeyDown={(event) => {
 				props.onKeyDown?.(event)

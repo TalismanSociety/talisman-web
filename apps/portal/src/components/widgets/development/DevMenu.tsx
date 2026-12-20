@@ -77,7 +77,7 @@ const DevMenu = () => {
 		>
 			<div className="grid grid-cols-[1fr_auto] items-center gap-6">
 				<header className="col-span-2 flex items-center gap-4">
-					<Text.H4 css={{ flex: 1 }}>Development</Text.H4>
+					<Text.H4 className="flex-1">Development</Text.H4>
 					<TonalChip size="lg" onClick={() => setHidden(true)}>
 						Hide
 					</TonalChip>

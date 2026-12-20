@@ -20,7 +20,6 @@
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.4.0",
-    "@emotion/react": "^11.14.0",
     "@floating-ui/react": "^0.27.20",
     "@graphql-typed-document-node/core": "^3.2.0",
     "@kheopskit/core": "7.0.2",
@@ -68,13 +67,10 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.19",
     "@cloudflare/vite-plugin": "^1.72.2",
-    "@emotion/babel-plugin": "^11.13.5",
     "@graphql-codegen/cli": "8.0.0",
     "@graphql-codegen/client-preset": "7.0.1",
     "@playwright/test": "^1.66.0",
-    "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",

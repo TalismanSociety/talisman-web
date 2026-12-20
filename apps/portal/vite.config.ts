@@ -1,7 +1,6 @@
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { cloudflare } from "@cloudflare/vite-plugin"
-import babel from "@rolldown/plugin-babel"
 import tailwindcss from "@tailwindcss/vite"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import react from "@vitejs/plugin-react"
@@ -41,8 +40,7 @@ export default defineConfig({
 			spa: { enabled: true, prerender: { outputPath: "/index" } },
 			router: { routeFileIgnorePattern: "\\.test\\.tsx?$" },
 		}),
-		react({ jsxImportSource: "@emotion/react" }),
-		babel({ plugins: ["@emotion/babel-plugin"] }),
+		react(),
 		svgr(),
 		inBrowser(wasm()),
 	],

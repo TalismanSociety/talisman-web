@@ -1,5 +1,4 @@
-import { useTheme } from "@emotion/react"
-import type { PropsWithChildren } from "react"
+import type { CSSProperties, PropsWithChildren } from "react"
 import { createContext, Suspense, useContext } from "react"
 import { TalismanHandLoader } from "@/components/legacy/TalismanHandLoader"
 import { Calculate, Info } from "@/icons"
@@ -11,6 +10,8 @@ import { Text } from "@/ui/atoms/Text"
 import { Tooltip } from "@/ui/atoms/Tooltip"
 import { AlertDialog } from "@/ui/molecules/AlertDialog"
 import { HiddenDetails } from "@/ui/molecules/HiddenDetails"
+import { useTheme } from "@/ui/theme"
+import { cn } from "@/util/cn"
 
 const Context = createContext({
 	isSkeleton: false,
@@ -29,26 +30,20 @@ const PermissionOption = (props: PermissionOptionProps) => {
 	return (
 		<div
 			onClick={props.onCheck}
-			css={[
+			className={cn(
+				"flex-1 cursor-pointer rounded-[1.2rem] border-[1.4px] border-solid p-[1.6rem]",
+				!props.checked && "opacity-(--option-opacity) hover:opacity-(--option-hover-opacity)"
+			)}
+			style={
 				{
-					flex: 1,
-					border: `1.4px solid ${theme.color.onBackground}`,
-					borderRadius: "1.2rem",
-					padding: "1.6rem",
-					cursor: "pointer",
-				},
-				!props.checked && {
-					opacity: theme.contentAlpha.disabled / 2,
-					":hover": { opacity: theme.contentAlpha.medium },
-				},
-			]}
+					borderColor: theme.color.onBackground,
+					"--option-opacity": theme.contentAlpha.disabled / 2,
+					"--option-hover-opacity": theme.contentAlpha.medium,
+				} as CSSProperties
+			}
 		>
-			<header css={{ marginBottom: "1.6rem" }}>
-				<Text.BodyLarge
-					alpha="high"
-					as="div"
-					css={{ display: "flex", justifyContent: "space-between" }}
-				>
+			<header className="mb-[1.6rem]">
+				<Text.BodyLarge alpha="high" as="div" className="flex justify-between">
 					<div>{props.name}</div>
 					<RadioButton checked={props.checked === true} />
 				</Text.BodyLarge>
@@ -76,7 +71,7 @@ export const PoolClaimPermissionForm = (props: PoolClaimPermissionFormProps) => 
 
 	return (
 		<div>
-			<div className="flex items-center gap-2" css={{ marginBottom: "1.6rem" }}>
+			<div className="mb-[1.6rem] flex items-center gap-2">
 				<label className="flex items-center gap-2">
 					<Switch
 						checked={props.permission !== undefined}
@@ -95,21 +90,10 @@ export const PoolClaimPermissionForm = (props: PoolClaimPermissionFormProps) => 
 						</>
 					}
 				>
-					<Info size="1em" css={{ verticalAlign: "middle" }} />
+					<Info size="1em" className="align-middle" />
 				</Tooltip>
 			</div>
-			<Surface
-				css={{
-					display: "flex",
-					flexDirection: "column",
-					gap: "1.6rem",
-					borderRadius: "1.6rem",
-					padding: "1.6rem",
-					"@media(min-width: 768px)": {
-						flexDirection: "row",
-					},
-				}}
-			>
+			<Surface className="flex flex-col gap-[1.6rem] rounded-[1.6rem] p-[1.6rem] md:flex-row">
 				<PermissionOption
 					name={props.isTalismanPool ? "Auto compound" : "Allow compound"}
 					description={
@@ -141,7 +125,7 @@ export const PoolClaimPermissionForm = (props: PoolClaimPermissionFormProps) => 
 					onCheck={() => props.onChangePermission("all")}
 				/>
 			</Surface>
-			<div css={{ display: "flex", gap: "1.6rem", marginTop: "4.6rem", "> *": { flex: 1 } }}>
+			<div className="mt-[4.6rem] flex gap-[1.6rem] [&>*]:flex-1">
 				{onRequestDismiss && (
 					<Button disabled={context.isSkeleton} variant="outlined" onClick={onRequestDismiss}>
 						Cancel

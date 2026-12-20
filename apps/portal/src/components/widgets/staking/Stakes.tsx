@@ -22,15 +22,7 @@ const NoStakePrompt = (props: { className?: string }) => (
 		<HiddenDetails
 			hidden
 			overlay={
-				<div
-					css={{
-						display: "flex",
-						flexDirection: "column",
-						justifyContent: "center",
-						alignItems: "center",
-						gap: "3.2rem",
-					}}
-				>
+				<div className="flex flex-col items-center justify-center gap-[3.2rem]">
 					<Text.Body>You have no staked assets yet...</Text.Body>
 					<Button as={Link} variant="outlined" to="/staking">
 						Get started
@@ -38,7 +30,7 @@ const NoStakePrompt = (props: { className?: string }) => (
 				</div>
 			}
 		>
-			<section css={{ display: "flex", flexDirection: "column", gap: "1.6rem" }}>
+			<section className="flex flex-col gap-[1.6rem]">
 				<StakePosition.Skeleton animate={false} />
 				<StakePosition.Skeleton animate={false} />
 			</section>
@@ -97,7 +89,7 @@ const Stakes = () => {
 						</LoadingSuspense>
 					</ErrorBoundary>
 				</StakesLoadingSkeleton>
-				<NoStakePrompt css={{ display: "none", ":only-child": { display: "revert" } }} />
+				<NoStakePrompt className="hidden only:[display:revert]" />
 			</StakePositionList>
 		</div>
 	)

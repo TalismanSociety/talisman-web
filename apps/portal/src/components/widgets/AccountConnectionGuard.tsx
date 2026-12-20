@@ -34,7 +34,7 @@ export const AccountConnectionGuard = ({ children, noSuspense }: AccountConnecti
 	if (!shouldShowGuard) return children
 
 	return (
-		<div css={{ display: "flex", width: "100%", height: "100%", alignItems: "center" }}>
+		<div className="flex size-full items-center">
 			<Welcome
 				walletButton={<Welcome.WalletButton onClick={openWalletConnectionSideSheet} />}
 				addressInput={<Welcome.AddressInput value={addressInput} onChangeText={setAddressInput} />}
@@ -52,7 +52,7 @@ export const AccountConnectionGuard = ({ children, noSuspense }: AccountConnecti
 						onClick={() => setLookupAccountAddress(x.address)}
 					/>
 				))}
-				css={{ flex: 1, margin: "auto" }}
+				className="m-auto flex-1"
 			/>
 		</div>
 	)
