@@ -32,6 +32,20 @@
 
 On a branch, run `--dry-run --check-queries` only. There is one live project, so a real run from a branch would write the branch's spec before review. Note in the PR that a real run is due from `main` after merge, with `--seed` when the PR adds events.
 
+## Retry a missing release marker
+
+[PostHog release annotations](https://github.com/TalismanSociety/talisman-web/actions/workflows/posthog-annotations.yml) runs on `main` every half hour. It checks the past seven days of published production releases. A manual retry can reach further back. Both paths require the tagged commit to be in the history of `production` and contain the annotation workflow.
+
+The same commit can have an earlier live build and a preview named `production`. The observer uses the first successful `Workers Builds: talisman-portal` production check that completed at or after publication. It verifies the build URL and Worker version ID. The project marker reads `Release <first seven characters of the SHA>` and uses the check's original completion time.
+
+1. Copy the exact `production-YYYY-MM-DD-HHMMSS` tag from [Releases](https://github.com/TalismanSociety/talisman-web/releases).
+2. Open **PostHog release annotations** and choose **Run workflow** on `main`. Enter the tag. This retries only the marker and leaves deployment, provisioning and seeding alone.
+3. Look for the full SHA, confirmation time and `created` or `already present` in the log. If Cloudflare has yet to confirm success, wait for the next scheduled run. If markers conflict, inspect them in PostHog. The workflow leaves them untouched.
+
+The `posthog-annotations` environment restricts `POSTHOG_ANNOTATIONS_KEY` to `main`. Limit the key to `annotation:write` for Portal project `13668`. API errors fail the observer independently of deployment. Every retry checks existing markers first, even if PostHog saved a marker before the connection failed.
+
+At the first production release after rollout, confirm that the project has exactly one marker at the Cloudflare confirmation time. Check that the next scheduled run reports `already present` for that SHA.
+
 ## Add a tile, a dashboard or an alert
 
 - Tiles and dashboards live in `DASHBOARDS` in `dashboards.ts`; build queries with the helpers in `queries.ts`. Start each tile description with its measure: events, sessions (`$session_id`), visitors (unique `distinct_id`) or reports. Persons are never created, so never use person properties or cohorts.
@@ -87,6 +101,8 @@ The script owns every dashboard and insight tagged `managed-by-code`, and never 
 | File                            | Owns                                                                                            |
 | ------------------------------- | ----------------------------------------------------------------------------------------------- |
 | `provision.ts`                  | The CLI: flags, env, the real PostHog client and the exit code                                  |
+| `observe.ts`                    | Production releases, tag checks and Cloudflare confirmation times                               |
+| `annotation.ts`                 | Project marker lookup and creation                                                              |
 | `run.ts`                        | The steps, each behind the 403 guard, and the query check                                       |
 | `catalog.ts`                    | The snapshot of the app catalog: events, merged properties, `$exception` and the super property |
 | `dashboards.ts`, `queries.ts`   | The dashboards and alerts as data, the query builders and the spec check                        |

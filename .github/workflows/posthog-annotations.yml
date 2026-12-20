@@ -1,0 +1,43 @@
+name: PostHog release annotations
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published production tag to retry
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  annotate:
+    if: github.repository == 'TalismanSociety/talisman-web' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: portal-posthog-annotations
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      checks: read
+    environment:
+      name: posthog-annotations
+      deployment: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Record confirmed production deployments
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          POSTHOG_ANNOTATIONS_KEY: ${{ secrets.POSTHOG_ANNOTATIONS_KEY }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: node apps/portal/scripts/posthog/observe.ts
