@@ -93,6 +93,8 @@
 	--popover-foreground: 224 71.4% 4.1%;
 
 	--primary: 75.46 100% 68.04%;
+	--primary-rgb: 213, 255, 92;
+	--color-primary: rgb(var(--primary-rgb));
 	--primary-foreground: 210 20% 98%;
 
 	--secondary: 220 14.3% 95.9%;
@@ -108,7 +110,6 @@
 	--destructive-foreground: 210 20% 98%;
 
 	--border: currentColor;
-	--color-primary: #d5ff5c;
 	--input: 220 13% 91%;
 	--ring: 224 71.4% 4.1%;
 
