@@ -115,7 +115,7 @@ export const AccountsManagementMenu = Object.assign(
 			if (portfolioAccounts.length <= 0) {
 				return (
 					<Menu.Item.Button
-						className={props.className}
+						className={cn("my-0!", props.className)}
 						headlineContent="Connect wallet"
 						leadingContent={
 							<SurfaceIcon contentColor={theme.color.primary}>
@@ -167,7 +167,10 @@ export const AccountsManagementMenu = Object.assign(
 								{portfolioAccounts.map((x, index) => (
 									<Menu.Item.Button
 										key={index}
-										className={selectedAddresses?.includes(x.address) ? "bg-primary-faint" : ""}
+										className={cn(
+											"my-0!",
+											selectedAddresses?.includes(x.address) && "bg-primary-faint"
+										)}
 										headlineContent={<AnimatedFiatNumber end={fiatBalance(x.address)} />}
 										overlineContent={({ hover }) => (
 											<div

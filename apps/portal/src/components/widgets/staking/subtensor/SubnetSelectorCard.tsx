@@ -52,7 +52,7 @@ export const SubnetSelectorCard = ({
 				<div className="flex items-baseline gap-[0.8rem] overflow-hidden">
 					<Text.Body
 						alpha={alpha}
-						className="m-0 flex flex-1 items-center gap-4 overflow-hidden text-ellipsis whitespace-nowrap font-bold"
+						className="m-0 flex flex-1 items-center gap-4 overflow-hidden text-ellipsis whitespace-nowrap"
 					>
 						<div>{name}</div>
 						<div className="rounded-md bg-gray-700 px-2 py-0.5">{symbol}</div>
