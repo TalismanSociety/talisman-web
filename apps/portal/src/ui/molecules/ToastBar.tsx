@@ -166,8 +166,7 @@ export const ToastBar = ({ toast }: ToastBarProps) => {
 				<SurfaceIconButton
 					size="2rem"
 					onClick={() => toaster.dismiss(toast.id)}
-					className="border border-solid"
-					style={{ borderColor: theme.color.outlineVariant }}
+					style={{ border: `1px solid ${theme.color.outlineVariant}` }}
 				>
 					<X />
 				</SurfaceIconButton>
