@@ -27,7 +27,7 @@ export const ConsentBanner = () => {
 			<Text.Body id={messageId} as="p" alpha="high">
 				We use cookies to help improve your experience.
 			</Text.Body>
-			<div className="grid grid-cols-[repeat(3,1fr)] gap-[0.8rem] [&>*]:w-full">
+			<div className="grid grid-cols-[repeat(3,1fr)] gap-[0.8rem]">
 				<Button variant="outlined" className={PILL} onClick={rejectAll}>
 					Reject
 				</Button>
