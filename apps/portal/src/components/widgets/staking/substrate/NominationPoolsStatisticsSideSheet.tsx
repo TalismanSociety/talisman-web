@@ -50,8 +50,6 @@ const Stats = (props: {
 	unbondings: Array<{ eta: string; amount: string }>
 	subscanPayoutsUrl?: string
 }) => {
-	const theme = useTheme()
-
 	const now = useMemo(() => props.currentDate ?? new Date(), [props.currentDate?.getTime()])
 
 	return (
@@ -127,8 +125,7 @@ const Stats = (props: {
 									<Text.Noop.A
 										href={props.subscanPayoutsUrl}
 										target="_blank"
-										className="inline-flex items-center gap-[0.25em]"
-										style={{ color: theme.color.primary }}
+										className="inline-flex items-center gap-[0.25em] text-(color:--color-primary)"
 									>
 										View all on Subscan <ExternalLink size="1em" />
 									</Text.Noop.A>
