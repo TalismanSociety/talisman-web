@@ -3,7 +3,7 @@
   "name": "talisman-web",
   "license": "GPL-3.0-or-later",
   "type": "module",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "prepare": "test ! -d .git || { git config --local --unset core.hooksPath '^\\.husky'; simple-git-hooks; }",
     "dev": "pnpm --filter @talismn/portal dev",
@@ -21,10 +21,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "knip": "^6.56.0",
+    "knip": "^6.56.2",
     "simple-git-hooks": "^2.14.0",
     "vitest": "^5.1.2",
-    "wrangler": "4.171.0"
+    "wrangler": "4.175.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec biome check --error-on-warnings --no-errors-on-unmatched --staged"
