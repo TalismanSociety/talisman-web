@@ -1,4 +1,7 @@
 minimumReleaseAge: 4320
+minimumReleaseAgeExclude:
+  - "@kheopskit/core@7.1.0"
+  - "@kheopskit/react@7.1.0"
 packages:
   - apps/*
 allowBuilds:

@@ -219,11 +219,11 @@ importers:
         specifier: ^3.3.0
         version: 3.3.0(graphql@17.1.0)
       '@kheopskit/core':
-        specifier: 7.0.2
-        version: 7.0.2(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))
+        specifier: 7.1.0
+        version: 7.1.0(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))
       '@kheopskit/react':
-        specifier: 7.0.2
-        version: 7.0.2(@kheopskit/core@7.0.2(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
+        specifier: 7.1.0
+        version: 7.1.0(@kheopskit/core@7.1.0(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)
       '@polkadot-api/metadata-builders':
         specifier: 0.15.4
         version: 0.15.4
@@ -1531,8 +1531,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
-  '@kheopskit/core@7.0.2':
-    resolution: {integrity: sha512-U2lVP7M6fR+/pzc1XfhnYJb0s7w9GgrOooE5ho04t2+JRMKYwknALBGSIYufAg4B4/cMrw837lXt9TjrvbOwSg==}
+  '@kheopskit/core@7.1.0':
+    resolution: {integrity: sha512-/h4qzxwhhyAHCZmp2ihLPMP0wlYFFtaUftREkWlfA03wBLrF1vPikOmDKRxMR1ksF1nmrxcCc+ouq0xelBZ2fw==}
     peerDependencies:
       '@solana/kit': '>=6.0.0'
       '@wallet-standard/app': '>=1.1.0'
@@ -1558,10 +1558,10 @@ packages:
       viem:
         optional: true
 
-  '@kheopskit/react@7.0.2':
-    resolution: {integrity: sha512-NeQlkfCA++GcCm0s6K5Qza916X7yCxMQ7OMZtHtPnJaIfKUQ+s/lGqbqmuDnIDhYuHYFWj7IsLfr5hzE7TS2uA==}
+  '@kheopskit/react@7.1.0':
+    resolution: {integrity: sha512-eN/E1od1y1I1p+iJGoo+NhNk9r09RRxSWehsjx0qHZigXF/aX1oALHS9EZ38gkKvw6Etb01LqjK5/8hWnzpMhw==}
     peerDependencies:
-      '@kheopskit/core': ^7.0.2
+      '@kheopskit/core': ^7.1.0
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
       rxjs: '>=7.0.0'
@@ -7488,11 +7488,10 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kheopskit/core@7.0.2(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))':
+  '@kheopskit/core@7.1.0(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))':
     dependencies:
       '@noble/hashes': 2.5.0
       '@scure/base': 2.5.1
-      lodash-es: 4.18.1
       rxjs: 7.8.2
     optionalDependencies:
       '@solana/kit': 8.6.0(typescript@7.0.2)
@@ -7501,9 +7500,9 @@ snapshots:
       polkadot-api: 3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2)
       viem: 2.58.14(typescript@7.0.2)(zod@4.6.7)
 
-  '@kheopskit/react@7.0.2(@kheopskit/core@7.0.2(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)':
+  '@kheopskit/react@7.1.0(@kheopskit/core@7.1.0(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7)))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rxjs@7.8.2)':
     dependencies:
-      '@kheopskit/core': 7.0.2(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))
+      '@kheopskit/core': 7.1.0(@solana/kit@8.6.0(typescript@7.0.2))(@walletconnect/universal-provider@2.26.2(typescript@7.0.2)(zod@4.6.7))(mipd@0.0.7(typescript@7.0.2))(polkadot-api@3.3.2(esbuild@0.28.2)(rxjs@7.8.2)(supports-color@10.2.2))(rxjs@7.8.2)(viem@2.58.14(typescript@7.0.2)(zod@4.6.7))
       qrcode.react: 4.2.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

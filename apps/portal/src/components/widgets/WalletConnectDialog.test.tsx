@@ -54,6 +54,33 @@ it("uses the current code for both mobile actions and cancels only the current p
 	await vi.waitFor(() => expect(cancel).toHaveBeenCalledOnce())
 })
 
+it("keeps the code active when a drag crosses the dialog edge in either direction", async () => {
+	stubModalDialogs()
+	const cancel = vi.fn(() => pairing$.next(null))
+	pairing$.next({ status: "pending", uri: "wc:drag@2", cancel })
+	const { unmount } = render(<WalletConnectDialog />)
+	const copy = await screen.findByRole("button", { name: "Copy link" })
+	const dialog = screen.getByRole("dialog")
+	vi.spyOn(dialog, "getBoundingClientRect").mockReturnValue(new DOMRect(100, 100, 400, 500))
+	const inside = { clientX: 200, clientY: 500 }
+	const outside = { clientX: 20, clientY: 20 }
+
+	// A cross-boundary drag can send the click to the common ancestor, the dialog.
+	fireEvent.pointerDown(copy, inside)
+	fireEvent.pointerUp(dialog, outside)
+	fireEvent.click(dialog, outside)
+	fireEvent.pointerDown(dialog, outside)
+	fireEvent.pointerUp(copy, inside)
+	fireEvent.click(dialog, outside)
+	expect(cancel).not.toHaveBeenCalled()
+
+	fireEvent.pointerDown(dialog, outside)
+	fireEvent.pointerUp(dialog, outside)
+	fireEvent.click(dialog, outside)
+	expect(cancel).toHaveBeenCalledOnce()
+	unmount()
+})
+
 it("keeps an active pairing through Strict Mode effect replay and cancels it on exit", async () => {
 	stubModalDialogs()
 	const cancel = vi.fn(() => pairing$.next(null))

@@ -1,7 +1,5 @@
 import { WalletConnectDialog as PairingDialog } from "@kheopskit/react/walletconnect"
-import { useEffect, useRef } from "react"
 import { KheopskitProvider } from "@/domains/extension/kheopskit"
-import { portalWalletConnect } from "@/domains/extension/walletconnect"
 import { cn } from "@/util/cn"
 
 // KheopsKit's 16rem QR code would be 160px at Portal's 10px root.
@@ -23,28 +21,8 @@ const dialogClass = cn(
 	"[&_p]:order-1 [&_button:not(.close)]:order-2 [&_a]:order-3"
 )
 
-export const WalletConnectDialog = () => {
-	// The shared dialog unsubscribes on unmount, but Portal keeps the wallet stream alive.
-	const mounted = useRef(false)
-	useEffect(() => {
-		mounted.current = true
-		let cancel: (() => void) | undefined
-		const subscription = portalWalletConnect.pairing$.subscribe((pairing) => {
-			cancel = pairing?.cancel
-		})
-		return () => {
-			mounted.current = false
-			subscription.unsubscribe()
-			// Strict Mode immediately sets the effect up again during its mount check.
-			queueMicrotask(() => {
-				if (!mounted.current) cancel?.()
-			})
-		}
-	}, [])
-
-	return (
-		<KheopskitProvider>
-			<PairingDialog className={dialogClass} />
-		</KheopskitProvider>
-	)
-}
+export const WalletConnectDialog = () => (
+	<KheopskitProvider>
+		<PairingDialog className={dialogClass} cancelOnUnmount />
+	</KheopskitProvider>
+)
