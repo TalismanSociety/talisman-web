@@ -8,7 +8,7 @@ import { cn } from "@/util/cn"
 import { ErrorBoundary } from "./ErrorBoundary"
 
 const focusRing =
-	"[&_button:focus-visible]:outline-2! [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[#d5ff5c]!"
+	"[&_:is(button,a):focus-visible]:[outline:2px_solid_#d5ff5c]! [&_:is(button,a):focus-visible]:outline-offset-2!"
 
 // KheopsKit's 16rem QR code would be 160px at Portal's 10px root.
 const dialogClass = cn(
