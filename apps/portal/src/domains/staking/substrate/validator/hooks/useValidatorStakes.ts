@@ -58,7 +58,10 @@ const withAccounts = (
 	positions.flatMap((position) => {
 		const account = accounts.find(({ address }) => address === position.address)
 		const reward = rewards?.[position.address]
-		return account ? [{ ...position, account, reward, status: statusOf(reward) }] : []
+		// Staking chills a nominator before it unbonds below the minimum bond, so a
+		// ledger with no active stake nominates no one, whatever it earned last era.
+		const status = position.active === 0n ? "not_nominating" : statusOf(reward)
+		return account ? [{ ...position, account, reward, status }] : []
 	})
 
 export const useValidatorStakeLoadable = (accounts: Account[]) => {

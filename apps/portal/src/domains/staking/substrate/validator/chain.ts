@@ -38,9 +38,6 @@ export const watchController = ({ api }: ChainRuntime, stash: SS58String) =>
 export const watchLedger = ({ api }: ChainRuntime, controller: SS58String) =>
 	valueOf(api.query.Staking.Ledger.watchValue(controller, BEST))
 
-export const watchCurrentEra = ({ api }: ChainRuntime) =>
-	valueOf(api.query.Staking.CurrentEra.watchValue(BEST))
-
 export const watchMinNominatorBond = ({ api }: ChainRuntime) =>
 	valueOf(api.query.Staking.MinNominatorBond.watchValue(BEST))
 

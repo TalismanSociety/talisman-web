@@ -1,7 +1,28 @@
-import { describe, expect, it } from "vitest"
+import { firstValueFrom, of } from "rxjs"
+import { describe, expect, it, vi } from "vitest"
+
+import type { ChainRuntime } from "@/domains/chains/chain-runtime"
+import type { StakingLedgerValue } from "@/domains/chains/portal-runtime"
 
 import { chainAddressOf, inFormatOf, spanCountOf } from "./chain"
-import { redeemableOf, unlockingOf } from "./positions"
+import { redeemableOf, unlockingOf, validatorPositions$ } from "./positions"
+
+const chainState = vi.hoisted(() => ({
+	activeEra: 0,
+	ledger: undefined as StakingLedgerValue | undefined,
+}))
+
+vi.mock("../nominationPools/chain", async (importOriginal) => ({
+	...(await importOriginal<object>()),
+	watchActiveEra: () => of({ index: chainState.activeEra }),
+}))
+
+vi.mock("./chain", async (importOriginal) => ({
+	...(await importOriginal<object>()),
+	watchController: (_: ChainRuntime, stash: string) => of(stash),
+	watchLedger: () => of(chainState.ledger),
+	withdrawSpanCount: () => of(0),
+}))
 
 const chunks = [
 	{ era: 100, value: 5n },
@@ -24,18 +45,50 @@ describe("unlocking, as pjs derive.staking.account groups it", () => {
 	})
 })
 
-describe("redeemable, as pjs derive.staking.account sums it", () => {
-	it("sums the chunks up to and including the current era", () => {
+describe("redeemable, as pallet-staking-async releases it", () => {
+	it("sums the chunks up to and including the active era", () => {
 		expect(redeemableOf(chunks, 101)).toBe(26n)
 	})
 
-	it("counts a chunk of the current era while unlocking still lists it after the active era", () => {
-		expect(redeemableOf(chunks, 101)).toBe(26n)
-		expect(unlockingOf(chunks, 100)).toContainEqual({ remainingEras: 1, value: 1n })
+	it("leaves every chunk after the active era to the unlocking list", () => {
+		const unlocking = unlockingOf(chunks, 100).reduce((total, { value }) => total + value, 0n)
+		expect(redeemableOf(chunks, 100)).toBe(25n)
+		expect(redeemableOf(chunks, 100) + unlocking).toBe(36n)
 	})
 
 	it("is zero before the first chunk matures", () => {
 		expect(redeemableOf(chunks, 98)).toBe(0n)
+	})
+})
+
+describe("which ledgers get a position", () => {
+	const stash = "GXgTbVDRfm6yZEW4TvHNU5yBSg6g9FNvNNs45tjSCbPqNr7"
+
+	const positionsOf = (active: bigint, unlocking: StakingLedgerValue["unlocking"]) => {
+		chainState.activeEra = 100
+		chainState.ledger = {
+			stash,
+			total: unlocking.reduce((total, { value }) => total + value, active),
+			active,
+			unlocking,
+		}
+		return firstValueFrom(validatorPositions$({} as ChainRuntime, [stash]))
+	}
+
+	it("keeps a fully unbonded ledger, with its matured chunks to withdraw", async () => {
+		const [position] = await positionsOf(0n, [
+			{ era: 99, value: 20n },
+			{ era: 102, value: 7n },
+		])
+		expect(position).toMatchObject({
+			active: 0n,
+			redeemable: 20n,
+			unlocking: [{ remainingEras: 2, value: 7n }],
+		})
+	})
+
+	it("drops a ledger with nothing bonded or unlocking", async () => {
+		expect(await positionsOf(0n, [])).toEqual([])
 	})
 })
 

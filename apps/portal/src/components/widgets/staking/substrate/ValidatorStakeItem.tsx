@@ -84,9 +84,11 @@ const ValidatorStakeItem = ({ stake }: { stake: ValidatorStake }) => {
 					</ErrorBoundary>
 				}
 				unstakeButton={
-					<ErrorBoundary renderFallback={() => <>--</>}>
-						<StakePosition.UnstakeButton onClick={() => setIsUnstakeDialogOpen(true)} />
-					</ErrorBoundary>
+					stake.active > 0n && (
+						<ErrorBoundary renderFallback={() => <>--</>}>
+							<StakePosition.UnstakeButton onClick={() => setIsUnstakeDialogOpen(true)} />
+						</ErrorBoundary>
+					)
 				}
 				withdrawButton={
 					stake.redeemable > 0n && (
