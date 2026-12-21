@@ -4,13 +4,7 @@ import type { ChainRuntime } from "@/domains/chains/chain-runtime"
 import type { StakingLedgerValue } from "@/domains/chains/portal-runtime"
 
 import { watchActiveEra } from "../nominationPools/chain"
-import {
-	inFormatOf,
-	watchController,
-	watchCurrentEra,
-	watchLedger,
-	withdrawSpanCount,
-} from "./chain"
+import { inFormatOf, watchController, watchLedger, withdrawSpanCount } from "./chain"
 
 export type Unlocking = { remainingEras: number; value: bigint }
 
@@ -36,8 +30,16 @@ export const unlockingOf = (chunks: UnlockChunk[], activeEra: number): Unlocking
 		.map(([era, value]) => ({ remainingEras: era - activeEra, value }))
 }
 
-export const redeemableOf = (chunks: UnlockChunk[], currentEra: number) =>
-	chunks.reduce((total, { era, value }) => (era > currentEra ? total : total + value), 0n)
+// pallet-staking-async releases only the chunks up to the active era. CurrentEra
+// runs one era ahead while the next election is planned, and a withdraw counted
+// against it would pay the fee and release nothing.
+export const redeemableOf = (chunks: UnlockChunk[], activeEra: number) =>
+	chunks.reduce((total, { era, value }) => (era > activeEra ? total : total + value), 0n)
+
+// A fully unbonded ledger has no active stake but keeps its unlocking chunks
+// until they are withdrawn, and its position is where the withdraw button lives.
+const holdsStake = ({ active, unlocking }: StakingLedgerValue) =>
+	active > 0n || unlocking.length > 0
 
 type Bonded = { address: string; controller: string; ledger: StakingLedgerValue }
 
@@ -57,8 +59,7 @@ const watchBonded = (runtime: ChainRuntime, address: string): Observable<Bonded 
 const position$ = (
 	runtime: ChainRuntime,
 	{ address, controller, ledger }: Bonded,
-	activeEra: number,
-	currentEra: number
+	activeEra: number
 ): Observable<ValidatorPosition> =>
 	withdrawSpanCount(runtime, address).pipe(
 		map((slashingSpan) => {
@@ -69,7 +70,7 @@ const position$ = (
 				active: ledger.active,
 				unlocking,
 				totalUnlocking: unlocking.reduce((total, { value }) => total + value, 0n),
-				redeemable: redeemableOf(ledger.unlocking, currentEra),
+				redeemable: redeemableOf(ledger.unlocking, activeEra),
 				slashingSpan,
 			}
 		})
@@ -83,19 +84,14 @@ export const validatorPositions$ = (
 		? of([])
 		: combineLatest([
 				watchActiveEra(runtime),
-				watchCurrentEra(runtime),
 				combineLatest(addresses.map((address) => watchBonded(runtime, address))),
 			]).pipe(
-				switchMap(([activeEra, currentEra, bonded]) => {
+				switchMap(([activeEra, bonded]) => {
 					const staked = bonded.filter(
-						(entry): entry is Bonded => entry !== undefined && entry.ledger.active > 0n
+						(entry): entry is Bonded => entry !== undefined && holdsStake(entry.ledger)
 					)
 					return staked.length === 0
 						? of([])
-						: combineLatest(
-								staked.map((entry) =>
-									position$(runtime, entry, activeEra?.index ?? 0, currentEra ?? 0)
-								)
-							)
+						: combineLatest(staked.map((entry) => position$(runtime, entry, activeEra?.index ?? 0)))
 				})
 			)
