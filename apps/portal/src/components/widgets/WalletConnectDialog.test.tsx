@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react"
 import { StrictMode } from "react"
 import { BehaviorSubject } from "rxjs"
 import { afterEach, expect, it, vi } from "vitest"
-import { stubModalDialogs } from "./PrivacySettings/testShell"
+import { renderInPortal, stubModalDialogs } from "./PrivacySettings/testShell"
 
 const pairing$ = new BehaviorSubject<WalletConnectPairing | null>(null)
 
@@ -94,4 +94,23 @@ it("keeps an active pairing through Strict Mode effect replay and cancels it on 
 	expect(cancel).not.toHaveBeenCalled()
 	unmount()
 	await vi.waitFor(() => expect(cancel).toHaveBeenCalledOnce())
+})
+
+it("contains a QR rendering failure and cancels the unusable pairing", async () => {
+	stubModalDialogs()
+	const cancel = vi.fn(() => pairing$.next(null))
+	const log = vi.spyOn(console, "error").mockImplementation(() => undefined)
+	try {
+		renderInPortal(<WalletConnectDialog />)
+		// A value beyond the QR capacity makes the real encoder throw.
+		act(() => pairing$.next({ status: "pending", uri: `wc:${"a".repeat(4000)}@2`, cancel }))
+		expect((await screen.findByRole("alert")).textContent).toContain("Reload the page")
+		await vi.waitFor(() => expect(cancel).toHaveBeenCalledOnce())
+		fireEvent.click(screen.getByRole("button", { name: "Close" }))
+		expect(screen.queryByRole("dialog")).toBeNull()
+		act(() => pairing$.next({ status: "pending", uri: "wc:next@2", cancel }))
+		expect(await screen.findByTitle("WalletConnect pairing code")).toBeTruthy()
+	} finally {
+		log.mockRestore()
+	}
 })
