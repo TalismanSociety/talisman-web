@@ -1,17 +1,17 @@
-import {
-	createKheopskit,
-	getWalletId,
-	isWalletConnectWallet,
-	type WalletConnectWallet,
-} from "@kheopskit/core"
+import { getWalletId, isWalletConnectWallet, type WalletConnectWallet } from "@kheopskit/core"
 import { type PolkadotWallet, polkadot } from "@kheopskit/core/polkadot"
+import { createKheopskit } from "@kheopskit/react"
 import { bind } from "@react-rxjs/core"
 import { catchError, map, NEVER, shareReplay } from "rxjs"
 import { z } from "zod"
 import { persistedState } from "@/util/persistedState"
 import { portalWalletConnect } from "./walletconnect"
 
-const { kheopskit$: liveKheopskit$, store } = createKheopskit({
+const {
+	kheopskit$: liveKheopskit$,
+	store,
+	KheopskitProvider,
+} = createKheopskit({
 	platforms: [polkadot({ accountTypes: ["sr25519", "ed25519", "ecdsa", "ethereum"] })],
 	walletConnect: portalWalletConnect,
 })
@@ -24,7 +24,7 @@ const legacyWalletId$ = persistedState(
 if (legacyWalletId$.value) store.rememberWallet(getWalletId("polkadot", legacyWalletId$.value))
 legacyWalletId$.next(undefined)
 
-export { store }
+export { KheopskitProvider, store }
 
 export const kheopskit$ = liveKheopskit$.pipe(
 	catchError((error) => {

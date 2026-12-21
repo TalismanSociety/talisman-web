@@ -12,8 +12,8 @@ const { toast, capture, bridge } = vi.hoisted(() => ({
 }))
 vi.mock("@/ui/molecules/Toaster", () => ({ toast }))
 vi.mock("@/domains/analytics/client", () => ({ track: capture }))
-vi.mock("@kheopskit/core", async (importOriginal) => {
-	const original = await importOriginal<typeof import("@kheopskit/core")>()
+vi.mock("@kheopskit/react", async (importOriginal) => {
+	const original = await importOriginal<typeof import("@kheopskit/react")>()
 	const { concat, concatMap, of, switchMap, throwError, timer } = await import("rxjs")
 	return {
 		...original,
