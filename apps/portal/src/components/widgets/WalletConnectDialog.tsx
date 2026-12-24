@@ -1,101 +1,62 @@
-import { bind } from "@react-rxjs/core"
-import { QRCodeSVG } from "qrcode.react"
-import { useEffect, useEffectEvent, useState } from "react"
-import { portalWalletConnect } from "@/domains/extension/walletconnect"
+import { WalletConnectDialog as PairingDialog } from "@kheopskit/react/walletconnect"
+import { useReducer } from "react"
+import { KheopskitProvider } from "@/domains/extension/kheopskit"
 import { Button } from "@/ui/atoms/Button"
-import { CircularProgressIndicator } from "@/ui/atoms/CircularProgressIndicator"
 import { Text } from "@/ui/atoms/Text"
 import { AlertDialog } from "@/ui/molecules/AlertDialog"
-import { useMediaQuery } from "@/ui/utils/useMediaQuery"
+import { cn } from "@/util/cn"
+import { ErrorBoundary } from "./ErrorBoundary"
 
-const [usePairing] = bind(portalWalletConnect.pairing$, null)
+const focusRing =
+	"[&_:is(button,a):focus-visible]:[outline:2px_solid_#d5ff5c]! [&_:is(button,a):focus-visible]:outline-offset-2!"
 
-const errors = {
-	expired: "This code has expired.",
-	rejected: "Connection declined in your wallet.",
-	unsupported: "No supported account was approved. Try another wallet.",
-	unavailable: "Couldn’t reach WalletConnect. Check your connection and try again.",
-}
-
-const PairingCode = ({ uri }: { uri: string }) => {
-	const touch = useMediaQuery("(pointer: coarse)")
-	const [label, setLabel] = useState("Copy link")
-	const copy = async () => {
-		try {
-			await navigator.clipboard.writeText(uri)
-			setLabel("Link copied")
-		} catch {
-			setLabel("Copy failed. Try again")
-		}
-	}
-
-	const code = (
-		<QRCodeSVG
-			value={uri}
-			title="WalletConnect pairing code"
-			size={256}
-			marginSize={4}
-			className="h-auto max-w-full self-center rounded-[1.2rem]"
-		/>
-	)
-
-	return (
-		<>
-			<Text.Body>
-				{touch
-					? "Paste the link into your wallet’s WalletConnect scanner or open your wallet."
-					: "Scan this code with your mobile wallet."}
-			</Text.Body>
-			{!touch && code}
-			<Button className="w-full" onClick={copy} aria-live="polite">
-				{label}
-			</Button>
-			{touch && (
-				<>
-					<Button className="w-full" as="a" href={uri} variant="surface">
-						Open wallet
-					</Button>
-					{code}
-				</>
-			)}
-		</>
-	)
-}
+// KheopsKit's 16rem QR code would be 160px at Portal's 10px root.
+const dialogClass = cn(
+	focusRing,
+	"[--kk-wc-background:#1b1b1b] [--kk-wc-text:#fafafa] [--kk-wc-accent:#d5ff5c]",
+	"w-[min(100%_-_3.8rem,40rem)]! rounded-[1.6rem]! border-none! font-surt! text-[14px]! leading-normal! overscroll-contain scheme-dark!",
+	"open:animate-[portal-dialog-show_0.5s_ease] backdrop:bg-black/60! backdrop:backdrop-blur-[16px] backdrop:overscroll-contain",
+	"[&_section]:p-[2.4rem]! [&_section]:gap-[1.6rem]! [&_section]:[reading-flow:flex-visual]",
+	"[&_h2]:[reading-order:-2] [&_h2]:mb-[1rem]! [&_h2]:text-left [&_h2]:font-surtexpanded [&_h2]:text-[18px]! [&_h2]:font-normal! [&_h2]:tracking-normal!",
+	"[&_.close]:[reading-order:-1] [&_.close]:top-[1.6rem]! [&_.close]:right-[1.2rem]! [&_.close]:size-[4rem]! [&_.close_svg]:size-[1.6rem]",
+	"[&_p]:text-[14px] [&_p]:leading-normal [&_p]:text-gray-50/70",
+	"[&_.code]:w-[min(100%,25.6rem)]! [&_.code]:rounded-[1.2rem]!",
+	"[&_.loading]:bg-transparent! [&_.loading]:after:w-[3.2rem]!",
+	"[&_button:disabled]:hidden! [&_a[aria-disabled=true]]:hidden! has-[button:disabled]:[&_p]:hidden",
+	"[&_.reserved]:hidden [&_[role=alert]]:aspect-auto! [&_[role=alert]]:w-full! [&_[role=alert]]:text-gray-50/70",
+	"[&_:is(button,a):not(.close)]:rounded-full! [&_:is(button,a):not(.close)]:border-none! [&_:is(button,a):not(.close)]:py-[1.156rem]! [&_:is(button,a):not(.close)]:px-[2.4rem]! [&_:is(button,a):not(.close)]:font-normal!",
+	"[&_button:not(.close)]:bg-[#d5ff5c]! [&_button:not(.close)]:text-[#121212]! [&_a]:bg-gray-800! [&_a]:text-gray-50!",
+	"[&_:is(button,a):hover]:opacity-60",
+	"[&_p]:order-1 [&_button:not(.close)]:order-2 [&_a]:order-3"
+)
 
 export const WalletConnectDialog = () => {
-	const pairing = usePairing()
-	const cancel = useEffectEvent(() => pairing?.cancel())
-	useEffect(() => () => cancel(), [])
-
-	if (!pairing) return null
-
+	const [attempt, dismissError] = useReducer((value: number) => value + 1, 0)
 	return (
-		<AlertDialog
-			title="WalletConnect"
-			aria-label="WalletConnect"
-			targetWidth="40rem"
-			onRequestDismiss={pairing.cancel}
-		>
-			<div className="flex flex-col gap-[1.6rem] text-center">
-				{pairing.status === "connecting" && (
-					<div
-						role="status"
-						aria-label="Preparing code"
-						className="grid h-[25.6rem] place-items-center"
+		<KheopskitProvider>
+			<ErrorBoundary
+				key={attempt}
+				renderFallback={() => (
+					<AlertDialog
+						title="WalletConnect"
+						aria-label="WalletConnect"
+						className={focusRing}
+						targetWidth="40rem"
+						onRequestDismiss={dismissError}
 					>
-						<CircularProgressIndicator size={32} />
-					</div>
+						<div className="flex flex-col gap-[1.6rem] text-center">
+							<Text.Body role="alert">
+								Couldn’t load the WalletConnect code. Reload the page to try again.
+							</Text.Body>
+							<Button className="w-full" onClick={dismissError}>
+								Close
+							</Button>
+						</div>
+					</AlertDialog>
 				)}
-				{pairing.status === "pending" && <PairingCode uri={pairing.uri} />}
-				{pairing.status === "error" && (
-					<>
-						<Text.Body role="alert">{errors[pairing.reason]}</Text.Body>
-						<Button className="w-full" onClick={pairing.retry}>
-							{pairing.reason === "expired" ? "New code" : "Try again"}
-						</Button>
-					</>
-				)}
-			</div>
-		</AlertDialog>
+			>
+				<PairingDialog className={dialogClass} cancelOnUnmount />
+			</ErrorBoundary>
+		</KheopskitProvider>
 	)
 }
