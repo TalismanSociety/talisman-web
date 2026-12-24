@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "knip": "^6.56.2",
+    "knip": "^6.57.0",
     "simple-git-hooks": "^2.14.0",
     "vitest": "^5.1.2",
     "wrangler": "4.175.0"
