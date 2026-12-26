@@ -61,7 +61,7 @@
   },
   {
     "netuid": 12,
-    "descriptionName": "Compute Horde",
+    "descriptionName": "Horde",
     "symbol": "μ"
   },
   {
@@ -166,7 +166,7 @@
   },
   {
     "netuid": 33,
-    "descriptionName": "ReadyAI",
+    "descriptionName": "SN33",
     "symbol": "ט"
   },
   {
@@ -221,7 +221,7 @@
   },
   {
     "netuid": 44,
-    "descriptionName": "Score",
+    "descriptionName": "Autonomy",
     "symbol": "ף"
   },
   {
@@ -331,7 +331,7 @@
   },
   {
     "netuid": 66,
-    "descriptionName": "conjectures",
+    "descriptionName": "Arbos",
     "symbol": "ض"
   },
   {
@@ -361,7 +361,7 @@
   },
   {
     "netuid": 72,
-    "descriptionName": "StreetVision by NATIX",
+    "descriptionName": "coldev",
     "symbol": "ق"
   },
   {
@@ -391,7 +391,7 @@
   },
   {
     "netuid": 78,
-    "descriptionName": "",
+    "descriptionName": "Sentinel",
     "symbol": "و"
   },
   {
@@ -421,7 +421,7 @@
   },
   {
     "netuid": 84,
-    "descriptionName": "Subnet 84",
+    "descriptionName": "Soren",
     "symbol": "ᚨ"
   },
   {
@@ -431,7 +431,7 @@
   },
   {
     "netuid": 86,
-    "descriptionName": "OnSale",
+    "descriptionName": "RacksDock",
     "symbol": "ᚳ"
   },
   {
@@ -571,7 +571,7 @@
   },
   {
     "netuid": 114,
-    "descriptionName": "Bitts",
+    "descriptionName": "bitts.io",
     "symbol": "Є"
   },
   {
@@ -591,7 +591,7 @@
   },
   {
     "netuid": 118,
-    "descriptionName": "Ditto",
+    "descriptionName": "HeyDitto",
     "symbol": "ⲁ"
   },
   {
@@ -651,12 +651,77 @@
   },
   {
     "netuid": 130,
-    "descriptionName": "Subnet 130",
+    "descriptionName": "Atlas",
     "symbol": "ප"
   },
   {
     "netuid": 131,
     "descriptionName": "Unidroid",
     "symbol": "ඵ"
+  },
+  {
+    "netuid": 132,
+    "descriptionName": "kitani",
+    "symbol": "ⴵ"
+  },
+  {
+    "netuid": 133,
+    "descriptionName": "signet",
+    "symbol": "භ"
+  },
+  {
+    "netuid": 134,
+    "descriptionName": "Chain Insights",
+    "symbol": "Ⰰ"
+  },
+  {
+    "netuid": 135,
+    "descriptionName": "Layer 1",
+    "symbol": "Ⰱ"
+  },
+  {
+    "netuid": 136,
+    "descriptionName": "Livedreams",
+    "symbol": "Ⰲ"
+  },
+  {
+    "netuid": 137,
+    "descriptionName": "Prexon AI",
+    "symbol": "Ⰳ"
+  },
+  {
+    "netuid": 138,
+    "descriptionName": "Subnet 138",
+    "symbol": "Ⰴ"
+  },
+  {
+    "netuid": 139,
+    "descriptionName": "Tisney",
+    "symbol": "Ⰵ"
+  },
+  {
+    "netuid": 140,
+    "descriptionName": "Honmono",
+    "symbol": "ホ"
+  },
+  {
+    "netuid": 141,
+    "descriptionName": "TensorArx",
+    "symbol": "Ⰷ"
+  },
+  {
+    "netuid": 142,
+    "descriptionName": "RADiant",
+    "symbol": "κ"
+  },
+  {
+    "netuid": 143,
+    "descriptionName": "Subnet 143",
+    "symbol": "Ⰹ"
+  },
+  {
+    "netuid": 144,
+    "descriptionName": "Subnet 144",
+    "symbol": "Ⰺ"
   }
 ]
