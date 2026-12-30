@@ -2,11 +2,20 @@ import { defer } from "rxjs"
 import type { Account } from "@/domains/accounts/accounts"
 import { useChain } from "@/domains/chains/chains"
 import { assertChain } from "@/domains/chains/utils"
-import { graphql } from "@/generated/gql/nova/gql"
 import { encodeAnyAddress } from "@/util/addresses"
 import { Decimal } from "@/util/Decimal"
 import { bindSuspended } from "@/util/loadable"
 import { requestGraphql } from "@/util/requestGraphql"
+
+type PoolRewards = { accumulatedPoolReward: { amount: string } | null }
+
+const POOL_REWARDS_QUERY = `
+  query PoolRewards($address: String!) {
+    accumulatedPoolReward(id: $address) {
+      amount
+    }
+  }
+`
 
 type RewardsSource = {
 	chainId: string
@@ -26,17 +35,7 @@ const fetchTotalNompoolRewards = async ({
 	if (!indexerUrl)
 		throw new Error(`Cannot fetch totalNominationPoolRewards for chain ${chainId}: no indexer`)
 
-	const response = await requestGraphql(
-		indexerUrl,
-		graphql(`
-      query PoolRewards($address: String!) {
-        accumulatedPoolReward(id: $address) {
-          amount
-        }
-      }
-    `),
-		{ address }
-	)
+	const response = await requestGraphql<PoolRewards>(indexerUrl, POOL_REWARDS_QUERY, { address })
 
 	if (response?.accumulatedPoolReward === null) {
 		return Decimal.fromPlanck(0, decimals, { currency })

@@ -1,17 +1,14 @@
-import type { TypedDocumentNode } from "@graphql-typed-document-node/core"
-import { type ExecutionResult, getOperationAST, parse, print } from "graphql"
+import { type ExecutionResult, getOperationAST, parse } from "graphql"
 
 const isObject = (value: unknown): value is object =>
 	typeof value === "object" && value !== null && !Array.isArray(value)
 
-export const requestGraphql = async <TData, TVariables = Record<string, unknown>>(
+export const requestGraphql = async <TData>(
 	url: string,
-	document: TypedDocumentNode<TData, TVariables> | string,
-	variables: TVariables
+	query: string,
+	variables: Record<string, unknown>
 ): Promise<TData> => {
-	const query = typeof document === "string" ? document : print(document)
-	const operationName = getOperationAST(typeof document === "string" ? parse(document) : document)
-		?.name?.value
+	const operationName = getOperationAST(parse(query))?.name?.value
 	const response = await fetch(new URL(url), {
 		method: "POST",
 		headers: {
