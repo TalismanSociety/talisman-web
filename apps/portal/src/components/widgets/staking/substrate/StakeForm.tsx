@@ -98,7 +98,7 @@ const ExistingPool = (props: { account: SignerAccount; showClaimPermission: bool
 				status={pool?.status}
 				amount={amount.decimalAmount?.toLocaleString()}
 				fiatAmount={amount.localizedFiatAmount}
-				rewards={pendingRewards.decimalAmount?.toLocaleString()}
+				rewards={pendingRewards.decimalAmount?.toLocaleString() ?? "--"}
 				rewardsFiatAmount={pendingRewards.localizedFiatAmount}
 				claimChip={
 					pool?.pendingRewards !== undefined &&

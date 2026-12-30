@@ -4,9 +4,10 @@ import { gunzipSync } from "node:zlib"
 import { getLookupFn } from "@polkadot-api/metadata-builders"
 import { decAnyMetadata, unifyMetadata } from "@polkadot-api/substrate-bindings"
 import { firstValueFrom } from "rxjs"
-import { expect, it, vi } from "vitest"
+import { afterEach, expect, it, vi } from "vitest"
 
 import type { ChainRuntime } from "@/domains/chains/chain-runtime"
+import { bumpChainReadId } from "@/domains/common/chainReadId"
 
 import { pendingRewards } from "./chain"
 
@@ -27,6 +28,10 @@ const runtimeOf = (chain: string) => {
 	return { runtime, request, declaredCall }
 }
 
+afterEach(() => {
+	vi.restoreAllMocks()
+})
+
 it("asks the Avail node for the pending rewards its metadata does not declare", async () => {
 	const { runtime, request, declaredCall } = runtimeOf("avail")
 	await expect(firstValueFrom(pendingRewards(runtime, ALICE))).resolves.toBe(
@@ -45,5 +50,29 @@ it.each(["polkadot-asset-hub", "kusama-asset-hub", "vara"])(
 		const { runtime, request } = runtimeOf(chain)
 		await expect(firstValueFrom(pendingRewards(runtime, ALICE))).resolves.toBe(7n)
 		expect(request).not.toHaveBeenCalled()
+	}
+)
+
+it.each([
+	["rejects", () => Promise.reject(new Error("Rate limited"))],
+	[
+		"throws",
+		() => {
+			throw new Error("Rate limited")
+		},
+	],
+])(
+	"reports rewards as unavailable when the read %s, then reads them again on the next refresh",
+	async (_, fail) => {
+		vi.spyOn(console, "error").mockImplementation(() => {})
+		const { runtime, declaredCall } = runtimeOf("vara")
+		declaredCall.mockImplementationOnce(fail)
+		const seen: (bigint | undefined)[] = []
+		const subscription = pendingRewards(runtime, ALICE).subscribe((rewards) => seen.push(rewards))
+		await vi.waitFor(() => expect(seen).toEqual([undefined]))
+
+		bumpChainReadId()
+		await vi.waitFor(() => expect(seen).toEqual([undefined, 7n]))
+		subscription.unsubscribe()
 	}
 )

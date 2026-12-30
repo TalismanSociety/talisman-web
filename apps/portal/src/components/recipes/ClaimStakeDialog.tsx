@@ -6,7 +6,8 @@ import { AlertDialog } from "@/ui/molecules/AlertDialog"
 export type ClaimStakeDialogProps = {
 	open?: boolean
 	amount: ReactNode
-	fiatAmount: ReactNode
+	fiatAmount?: string
+	disabled?: boolean
 	onRequestDismiss: () => unknown
 	onRequestReStake: () => unknown
 	onRequestClaim: () => unknown
@@ -22,7 +23,8 @@ export const ClaimStakeDialog = (props: ClaimStakeDialogProps) => (
 				<Text.Body>
 					You are claiming{" "}
 					<Text.Body alpha="high">
-						{props.amount} ({props.fiatAmount})
+						{props.amount}
+						{props.fiatAmount && ` (${props.fiatAmount})`}
 					</Text.Body>
 					<br />
 					<br />
@@ -32,12 +34,12 @@ export const ClaimStakeDialog = (props: ClaimStakeDialogProps) => (
 			</div>
 		}
 		dismissButton={
-			<Button variant="outlined" onClick={props.onRequestReStake}>
+			<Button variant="outlined" disabled={props.disabled} onClick={props.onRequestReStake}>
 				Re-stake
 			</Button>
 		}
 		confirmButton={
-			<Button variant="outlined" onClick={props.onRequestClaim}>
+			<Button variant="outlined" disabled={props.disabled} onClick={props.onRequestClaim}>
 				Claim
 			</Button>
 		}

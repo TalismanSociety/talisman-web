@@ -3,9 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { renderInPortal, stubModalDialogs } from "@/components/widgets/PrivacySettings/testShell"
 import { alice, aliceIn } from "@/domains/extension/substrate.fixtures"
 import AddStakeDialog from "./AddStakeDialog"
+import ClaimStakeDialog from "./ClaimStakeDialog"
 import UnstakeDialog from "./UnstakeDialog"
 
-const { signAndSend, unbondMax, unstakeForm } = vi.hoisted(() => ({
+const { rewards, signAndSend, unbondMax, unstakeForm } = vi.hoisted(() => ({
+	rewards: {
+		decimalAmount: undefined as { toLocaleString: () => string } | undefined,
+		localizedFiatAmount: undefined as string | undefined,
+	},
 	signAndSend: vi.fn(async () => {}),
 	unbondMax: vi.fn(async () => {}),
 	unstakeForm: { isLeaving: false },
@@ -23,6 +28,7 @@ const amountForm = {
 
 vi.mock("@/domains/staking/substrate/nominationPools/hooks", () => ({
 	usePoolAddForm: () => amountForm,
+	usePoolStakes: () => ({ pendingRewards: undefined }),
 	usePoolUnstakeForm: () => ({
 		...amountForm,
 		...unstakeForm,
@@ -34,6 +40,9 @@ vi.mock("@/domains/staking/substrate/nominationPools/hooks/useRuntimes", () => (
 }))
 vi.mock("@/domains/staking/substrate/nominationPools/hooks/useUnlockDuration", () => ({
 	useLocalizedUnlockDuration: () => "28 days",
+}))
+vi.mock("@/domains/common/hooks/useTokenAmount", () => ({
+	useTokenAmountFromPlanck: () => rewards,
 }))
 vi.mock("@/domains/common/hooks/useTx", () => ({
 	useTx: () => ({ state: "idle", signAndSend }),
@@ -78,5 +87,37 @@ describe("nomination pool dialogs", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Leave pool" }))
 
 		expect(unbondMax).toHaveBeenCalledWith(polkadotJsAlice)
+	})
+
+	const claimDialog = () => (
+		<ClaimStakeDialog
+			open
+			account={polkadotJsAlice}
+			onRequestDismiss={() => {}}
+			onChangeClaimPayoutLoadable={() => {}}
+			onChangeRestakeLoadable={() => {}}
+		/>
+	)
+
+	it("claims and re-stakes a known amount of rewards", () => {
+		rewards.decimalAmount = { toLocaleString: () => "7 DOT" }
+		rewards.localizedFiatAmount = "$7.00"
+		renderInPortal(claimDialog())
+
+		expect(screen.getByText("7 DOT ($7.00)")).toBeDefined()
+		fireEvent.click(screen.getByRole("button", { name: "Claim" }))
+		fireEvent.click(screen.getByRole("button", { name: "Re-stake" }))
+		expect(signAndSend).toHaveBeenCalledTimes(2)
+	})
+
+	it("offers no claim while the amount of rewards is unavailable", () => {
+		rewards.decimalAmount = undefined
+		rewards.localizedFiatAmount = undefined
+		renderInPortal(claimDialog())
+
+		expect(screen.getByText("--")).toBeDefined()
+		fireEvent.click(screen.getByRole("button", { name: "Claim" }))
+		fireEvent.click(screen.getByRole("button", { name: "Re-stake" }))
+		expect(signAndSend).not.toHaveBeenCalled()
 	})
 })

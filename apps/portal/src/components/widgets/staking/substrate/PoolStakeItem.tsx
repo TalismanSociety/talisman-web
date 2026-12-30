@@ -104,22 +104,23 @@ const PoolStakeItem = ({ item }: { item: DerivedPool }) => {
 				provider={item.poolName ?? ""}
 				shortProvider="Nomination pool"
 				claimButton={
-					item.pendingRewards !== undefined &&
-					item.pendingRewards !== 0n && (
-						<ErrorBoundary renderFallback={() => <>--</>}>
-							<StakePosition.ClaimButton
-								amount={
-									<RedactableBalance>
-										{decimal.fromPlanck(item.pendingRewards).toLocaleString()}
-									</RedactableBalance>
-								}
-								onClick={() => setClaimDialogOpen(true)}
-								loading={
-									claimPayoutLoadable.state === "loading" || restakeLoadable.state === "loading"
-								}
-							/>
-						</ErrorBoundary>
-					)
+					item.pendingRewards === undefined
+						? "--"
+						: item.pendingRewards !== 0n && (
+								<ErrorBoundary renderFallback={() => <>--</>}>
+									<StakePosition.ClaimButton
+										amount={
+											<RedactableBalance>
+												{decimal.fromPlanck(item.pendingRewards).toLocaleString()}
+											</RedactableBalance>
+										}
+										onClick={() => setClaimDialogOpen(true)}
+										loading={
+											claimPayoutLoadable.state === "loading" || restakeLoadable.state === "loading"
+										}
+									/>
+								</ErrorBoundary>
+							)
 				}
 				unstakeButton={
 					item.poolMember.points !== 0n && (

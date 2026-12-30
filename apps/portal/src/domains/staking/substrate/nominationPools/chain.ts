@@ -2,7 +2,7 @@ import { AccountId, u128 } from "@polkadot-api/substrate-bindings"
 import { fromHex, mergeUint8, toHex } from "@polkadot-api/utils"
 import { isNetworkDot } from "@talismn/chaindata-provider"
 import type { SS58String } from "polkadot-api"
-import { combineLatest, defer, from, map, type Observable, of, switchMap } from "rxjs"
+import { catchError, combineLatest, defer, from, map, type Observable, of, switchMap } from "rxjs"
 
 import {
 	type ChainRuntime,
@@ -129,9 +129,16 @@ const undeclaredPendingRewards = async ({ client }: ChainRuntime, address: SS58S
 export const pendingRewards = (runtime: ChainRuntime, address: SS58String) =>
 	chainReadId$.pipe(
 		switchMap(() =>
-			hasRuntimeCall(runtime.lookup, "NominationPoolsApi", "pending_rewards")
-				? runtime.api.apis.NominationPoolsApi.pending_rewards(address, BEST)
-				: undeclaredPendingRewards(runtime, address)
+			defer(() =>
+				hasRuntimeCall(runtime.lookup, "NominationPoolsApi", "pending_rewards")
+					? runtime.api.apis.NominationPoolsApi.pending_rewards(address, BEST)
+					: undeclaredPendingRewards(runtime, address)
+			).pipe(
+				catchError((error: unknown) => {
+					console.error("Error fetching pending rewards:", error)
+					return of(undefined)
+				})
+			)
 		)
 	)
 
