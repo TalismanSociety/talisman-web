@@ -53,15 +53,26 @@ it.each(["polkadot-asset-hub", "kusama-asset-hub", "vara"])(
 	}
 )
 
-it("reports rewards it cannot read as unavailable, then reads them again on the next refresh", async () => {
-	vi.spyOn(console, "error").mockImplementation(() => {})
-	const { runtime, declaredCall } = runtimeOf("vara")
-	declaredCall.mockRejectedValueOnce(new Error("Rate limited"))
-	const seen: (bigint | undefined)[] = []
-	const subscription = pendingRewards(runtime, ALICE).subscribe((rewards) => seen.push(rewards))
-	await vi.waitFor(() => expect(seen).toEqual([undefined]))
+it.each([
+	["rejects", () => Promise.reject(new Error("Rate limited"))],
+	[
+		"throws",
+		() => {
+			throw new Error("Rate limited")
+		},
+	],
+])(
+	"reports rewards as unavailable when the read %s, then reads them again on the next refresh",
+	async (_, fail) => {
+		vi.spyOn(console, "error").mockImplementation(() => {})
+		const { runtime, declaredCall } = runtimeOf("vara")
+		declaredCall.mockImplementationOnce(fail)
+		const seen: (bigint | undefined)[] = []
+		const subscription = pendingRewards(runtime, ALICE).subscribe((rewards) => seen.push(rewards))
+		await vi.waitFor(() => expect(seen).toEqual([undefined]))
 
-	bumpChainReadId()
-	await vi.waitFor(() => expect(seen).toEqual([undefined, 7n]))
-	subscription.unsubscribe()
-})
+		bumpChainReadId()
+		await vi.waitFor(() => expect(seen).toEqual([undefined, 7n]))
+		subscription.unsubscribe()
+	}
+)

@@ -129,7 +129,7 @@ const undeclaredPendingRewards = async ({ client }: ChainRuntime, address: SS58S
 export const pendingRewards = (runtime: ChainRuntime, address: SS58String) =>
 	chainReadId$.pipe(
 		switchMap(() =>
-			from(
+			defer(() =>
 				hasRuntimeCall(runtime.lookup, "NominationPoolsApi", "pending_rewards")
 					? runtime.api.apis.NominationPoolsApi.pending_rewards(address, BEST)
 					: undeclaredPendingRewards(runtime, address)

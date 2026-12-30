@@ -37,8 +37,9 @@ const ClaimStakeDialog = (props: ClaimStakeDialogProps) => {
 	return (
 		<ClaimStakeDialogComponent
 			open={props.open}
-			amount={rewards.decimalAmount?.toLocaleString() ?? "..."}
-			fiatAmount={rewards.localizedFiatAmount ?? "..."}
+			amount={rewards.decimalAmount?.toLocaleString() ?? "--"}
+			fiatAmount={rewards.localizedFiatAmount}
+			disabled={rewards.decimalAmount === undefined}
 			onRequestDismiss={props.onRequestDismiss}
 			onRequestClaim={() => {
 				void claimPayoutExtrinsic.signAndSend(props.account)
