@@ -24,7 +24,5 @@ packageExtensions:
 overrides:
   # keeps a single React: signet-apps-sdk asks for react ^18.2.0
   "@talismn/signet-apps-sdk>react": ^19.3.1
-  # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 and GHSA-p9q2-3w37-w9wr (moderate), GHSA-3924-r96c-gp9w (low): graphql-config, under @graphql-codegen/cli, asks for ^10.0.0
-  "graphql-config>minimatch": ^11.0.25
   # GHSA-mc5p-3gj7-h877 (high): @walletconnect/core and @walletconnect/universal-provider pin es-toolkit 1.45.1. Remove once they ask for 1.53.1 or later
   es-toolkit@1.45.1: 1.53.1

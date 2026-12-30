@@ -14,14 +14,12 @@
     "build:worker": "pnpm run build && node scripts/frame-ancestors.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "e2e": "playwright test",
-    "codegen:nova": "graphql-codegen --require dotenv/config --config codegen.nova.ts",
     "chaindata": "node scripts/chaindata.ts && biome format --write src/domains/chains/chaindata.json src/domains/staking/subtensor/subnets.json",
     "posthog:provision": "tsx scripts/posthog/provision.ts"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.4.0",
     "@floating-ui/react": "^0.27.20",
-    "@graphql-typed-document-node/core": "^3.3.0",
     "@kheopskit/core": "7.2.0",
     "@kheopskit/react": "7.2.0",
     "@polkadot-api/metadata-builders": "0.15.4",
@@ -68,8 +66,6 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.4",
-    "@graphql-codegen/cli": "8.0.0",
-    "@graphql-codegen/client-preset": "7.0.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",

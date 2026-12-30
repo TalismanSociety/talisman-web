@@ -3,22 +3,25 @@ import { catchError, defer, map, of } from "rxjs"
 import type { Account } from "@/domains/accounts/accounts"
 import { useChain } from "@/domains/chains/chains"
 import { assertChain } from "@/domains/chains/utils"
-import { graphql } from "@/generated/gql/nova/gql"
 import { encodeAnyAddress } from "@/util/addresses"
 import { Decimal } from "@/util/Decimal"
 import { requestGraphql } from "@/util/requestGraphql"
 
+type ValidatorStakingReward = { accumulatedReward: { amount: string } | null }
+
+const VALIDATOR_STAKING_REWARD_QUERY = `
+  query ValidatorStakingReward($address: String!) {
+    accumulatedReward(id: $address) {
+      amount
+    }
+  }
+`
+
 const fetchTotalValidatorRewards = async (indexerUrl: string | undefined, address: string) => {
 	if (!indexerUrl) throw new Error("No indexer for validator staking rewards")
-	const response = await requestGraphql(
+	const response = await requestGraphql<ValidatorStakingReward>(
 		indexerUrl,
-		graphql(`
-            query ValidatorStakingReward($address: String!) {
-              accumulatedReward(id: $address) {
-                amount
-              }
-            }
-          `),
+		VALIDATOR_STAKING_REWARD_QUERY,
 		{ address }
 	)
 	return response.accumulatedReward?.amount ?? 0

@@ -38,6 +38,11 @@ export const hasPallet = (lookup: MetadataLookup, pallet: string) =>
 export const hasStorage = (lookup: MetadataLookup, pallet: string, item: string) =>
 	palletOf(lookup, pallet)?.storage?.items.some(({ name }) => name === item) ?? false
 
+export const hasRuntimeCall = (lookup: MetadataLookup, api: string, method: string) =>
+	lookup.metadata.apis.some(
+		({ name, methods }) => name === api && methods.some((entry) => entry.name === method)
+	)
+
 export const constantOf = <T>(lookup: MetadataLookup, pallet: string, name: string) => {
 	const constant = palletOf(lookup, pallet)?.constants.find((entry) => entry.name === name)
 	if (!constant) return undefined

@@ -66,8 +66,8 @@ export const chainConfigs: ChainConfig[] = [
 		hasNominationPools: true,
 		priorityPool: [2, 66, 68],
 		talismanPools: [2, 66, 68],
-		// From https://github.com/novasamatech/nova-utils/blob/3f3568fd9c2e068b45b5b378c4d58287d2cda68e/chains/v21/chains_dev.json#L11271C29-L11271C90
-		novaIndexerUrl: "https://api.subquery.network/sq/nova-wallet/nova-wallet-avail",
+		// nova-utils still lists api.subquery.network for Avail, which answers 404
+		novaIndexerUrl: "https://subquery-history-avail-prod.novasama-tech.org",
 	},
 	// Bittensor Mainnet
 	{
@@ -80,8 +80,8 @@ export const chainConfigs: ChainConfig[] = [
 		hasNominationPools: true,
 		priorityPool: undefined,
 		talismanPools: undefined,
-		// From https://github.com/novasamatech/nova-utils/blob/3f3568fd9c2e068b45b5b378c4d58287d2cda68e/chains/v21/chains_dev.json#L335C29-L335C92
-		novaIndexerUrl: "https://api.subquery.network/sq/nova-wallet/nova-wallet-westend",
+		// From https://github.com/novasamatech/nova-utils/blob/bc8bd1643b0116f6c6843de2b39c9dc712353608/chains/v21/chains_dev.json#L342
+		novaIndexerUrl: "https://subquery-history-westend-prod.novasama-tech.org",
 	},
 ]
 
