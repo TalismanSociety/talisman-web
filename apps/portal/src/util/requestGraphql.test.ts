@@ -1,11 +1,9 @@
 import { afterEach, expect, it, vi } from "vitest"
-import {
-	PoolRewardsDocument,
-	ValidatorStakingRewardDocument,
-} from "@/generated/gql/nova/gql/graphql"
 import { requestGraphql } from "./requestGraphql"
 
 const url = "https://indexer.example/graphql"
+const query =
+	"query PoolRewards($address: String!) { accumulatedPoolReward(id: $address) { amount } }"
 const variables = { address: "alice" }
 const data = { accumulatedPoolReward: { amount: "1234567890123456789" } }
 
@@ -27,7 +25,7 @@ it("posts a named Nova operation and returns the reward without losing precision
 		200,
 		"application/graphql-response+json; charset=utf-8"
 	)
-	await expect(requestGraphql(url, PoolRewardsDocument, variables)).resolves.toEqual(data)
+	await expect(requestGraphql(url, query, variables)).resolves.toEqual(data)
 
 	const [endpoint, options] = fetch.mock.calls[0]!
 	expect(String(endpoint)).toBe(url)
@@ -36,20 +34,16 @@ it("posts a named Nova operation and returns the reward without losing precision
 	expect(headers.get("Content-Type")).toBe("application/json")
 	expect(headers.get("Accept")).toBe("application/graphql-response+json, application/json")
 	expect(JSON.parse(String(options?.body))).toEqual({
-		query: `query PoolRewards($address: String!) {
-  accumulatedPoolReward(id: $address) {
-    amount
-  }
-}`,
+		query,
 		variables,
 		operationName: "PoolRewards",
 	})
 })
 
-it("keeps a null validator reward distinct from a failed request", async () => {
-	respond(JSON.stringify({ data: { accumulatedReward: null } }))
-	await expect(requestGraphql(url, ValidatorStakingRewardDocument, variables)).resolves.toEqual({
-		accumulatedReward: null,
+it("keeps a null reward distinct from a failed request", async () => {
+	respond(JSON.stringify({ data: { accumulatedPoolReward: null } }))
+	await expect(requestGraphql(url, query, variables)).resolves.toEqual({
+		accumulatedPoolReward: null,
 	})
 })
 
@@ -67,9 +61,7 @@ it("sends the SEEK query string unchanged and preserves empty results", async ()
 
 it.each([200, 400])("rejects partial rewards with a GraphQL error on HTTP %i", async (status) => {
 	respond(JSON.stringify({ data, errors: [{ message: "Indexer unavailable" }] }), status)
-	await expect(requestGraphql(url, PoolRewardsDocument, variables)).rejects.toThrow(
-		/^Indexer unavailable/
-	)
+	await expect(requestGraphql(url, query, variables)).rejects.toThrow(/^Indexer unavailable/)
 })
 
 it.each([
@@ -78,7 +70,7 @@ it.each([
 	[JSON.stringify({ data }), "application/json"],
 ])("keeps the indexer error category for HTTP 502 with %s", async (body, contentType) => {
 	respond(body, 502, contentType)
-	await expect(requestGraphql(url, PoolRewardsDocument, variables)).rejects.toThrow(
+	await expect(requestGraphql(url, query, variables)).rejects.toThrow(
 		/^GraphQL Error \(Code: 502\)/
 	)
 })
@@ -91,11 +83,11 @@ it.each([
 	'{"data":{},"extensions":42}',
 ])("rejects an invalid response %s", async (body) => {
 	respond(body)
-	await expect(requestGraphql(url, PoolRewardsDocument, variables)).rejects.toThrow()
+	await expect(requestGraphql(url, query, variables)).rejects.toThrow()
 })
 
 it("propagates an aborted fetch", async () => {
 	const abort = new DOMException("Aborted", "AbortError")
 	vi.stubGlobal("fetch", vi.fn().mockRejectedValue(abort))
-	await expect(requestGraphql(url, PoolRewardsDocument, variables)).rejects.toBe(abort)
+	await expect(requestGraphql(url, query, variables)).rejects.toBe(abort)
 })
