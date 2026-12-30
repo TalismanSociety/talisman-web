@@ -4,9 +4,10 @@ import { gunzipSync } from "node:zlib"
 import { getLookupFn } from "@polkadot-api/metadata-builders"
 import { decAnyMetadata, unifyMetadata } from "@polkadot-api/substrate-bindings"
 import { firstValueFrom } from "rxjs"
-import { expect, it, vi } from "vitest"
+import { afterEach, expect, it, vi } from "vitest"
 
 import type { ChainRuntime } from "@/domains/chains/chain-runtime"
+import { bumpChainReadId } from "@/domains/common/chainReadId"
 
 import { pendingRewards } from "./chain"
 
@@ -26,6 +27,10 @@ const runtimeOf = (chain: string) => {
 	} as unknown as ChainRuntime
 	return { runtime, request, declaredCall }
 }
+
+afterEach(() => {
+	vi.restoreAllMocks()
+})
 
 it("asks the Avail node for the pending rewards its metadata does not declare", async () => {
 	const { runtime, request, declaredCall } = runtimeOf("avail")
@@ -47,3 +52,16 @@ it.each(["polkadot-asset-hub", "kusama-asset-hub", "vara"])(
 		expect(request).not.toHaveBeenCalled()
 	}
 )
+
+it("reports rewards it cannot read as unavailable, then reads them again on the next refresh", async () => {
+	vi.spyOn(console, "error").mockImplementation(() => {})
+	const { runtime, declaredCall } = runtimeOf("vara")
+	declaredCall.mockRejectedValueOnce(new Error("Rate limited"))
+	const seen: (bigint | undefined)[] = []
+	const subscription = pendingRewards(runtime, ALICE).subscribe((rewards) => seen.push(rewards))
+	await vi.waitFor(() => expect(seen).toEqual([undefined]))
+
+	bumpChainReadId()
+	await vi.waitFor(() => expect(seen).toEqual([undefined, 7n]))
+	subscription.unsubscribe()
+})
