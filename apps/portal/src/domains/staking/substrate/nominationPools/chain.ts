@@ -1,5 +1,5 @@
-import { AccountId } from "@polkadot-api/substrate-bindings"
-import { fromHex, mergeUint8 } from "@polkadot-api/utils"
+import { AccountId, u128 } from "@polkadot-api/substrate-bindings"
+import { fromHex, mergeUint8, toHex } from "@polkadot-api/utils"
 import { isNetworkDot } from "@talismn/chaindata-provider"
 import type { SS58String } from "polkadot-api"
 import { combineLatest, defer, from, map, type Observable, of, switchMap } from "rxjs"
@@ -8,6 +8,7 @@ import {
 	type ChainRuntime,
 	constantOf,
 	getChainRuntime$,
+	hasRuntimeCall,
 	hasStorage,
 } from "@/domains/chains/chain-runtime"
 import { networksByGenesisHash$, networksById$ } from "@/domains/chains/chaindata-provider"
@@ -116,8 +117,23 @@ export const nominatesActiveValidator = (
 				)
 			).pipe(map((exposures) => exposures.some((exposure) => exposure !== undefined)))
 
-export const pendingRewards = ({ api }: ChainRuntime, address: SS58String) =>
-	chainReadId$.pipe(switchMap(() => api.apis.NominationPoolsApi.pending_rewards(address, BEST)))
+// Avail's metadata declares no runtime calls, so polkadot-api refuses this one, though the node answers it
+const undeclaredPendingRewards = async ({ client }: ChainRuntime, address: SS58String) =>
+	u128.dec(
+		await client._request<string>("state_call", [
+			"NominationPoolsApi_pending_rewards",
+			toHex(AccountId().enc(address)),
+		])
+	)
+
+export const pendingRewards = (runtime: ChainRuntime, address: SS58String) =>
+	chainReadId$.pipe(
+		switchMap(() =>
+			hasRuntimeCall(runtime.lookup, "NominationPoolsApi", "pending_rewards")
+				? runtime.api.apis.NominationPoolsApi.pending_rewards(address, BEST)
+				: undeclaredPendingRewards(runtime, address)
+		)
+	)
 
 const watchSessionIndexes = (runtime: ChainRuntime): Observable<SessionIndexes> => {
 	const { api, lookup } = runtime
