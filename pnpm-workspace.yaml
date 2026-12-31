@@ -26,3 +26,5 @@ overrides:
   "@talismn/signet-apps-sdk>react": ^19.3.1
   # GHSA-mc5p-3gj7-h877 (high): @walletconnect/core and @walletconnect/universal-provider pin es-toolkit 1.45.1. Remove once they ask for 1.53.1 or later
   es-toolkit@1.45.1: 1.53.1
+  # GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525 (high): viem, miniflare and @cloudflare/vite-plugin pin ws 8.23.1. Remove once they ask for 8.23.4 or later
+  ws@8.23.1: ^8.23.4
