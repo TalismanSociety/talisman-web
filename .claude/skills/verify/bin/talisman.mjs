@@ -157,12 +157,19 @@ switch (command) {
 					const wanted = ${JSON.stringify(wanted)};
 					const rows = [...document.querySelectorAll("button")].filter((b) => b.querySelector("svg") && !b.querySelector("button") && /\\bh-24\\b/.test(b.className));
 					const accountName = (b) => b.innerText.trim().split("\\n")[0];
-					const row = rows.find((b) => wanted.includes(accountName(b)) === b.classList.contains("text-body-secondary"));
-					row?.click();
-					return !!row;
+					const isSelected = (b) => !b.classList.contains("text-body-secondary");
+					const wrong = rows.find((b) => wanted.includes(accountName(b)) !== isSelected(b));
+					wrong?.click();
+					return { settled: !wrong, selected: rows.filter(isSelected).map(accountName) };
 				})()`
 				// Talisman keeps only the last of several rows clicked before it renders again
-				for (let flips = 0; flips < offered.length && (await page.evaluate(flipNext)); flips++) await sleep(500)
+				let state = await page.evaluate(flipNext)
+				for (let flips = 0; flips < offered.length && !state.settled; flips++) {
+					await sleep(500)
+					state = await page.evaluate(flipNext)
+				}
+				if (!state.settled || JSON.stringify(state.selected.sort()) !== JSON.stringify([...wanted].sort()))
+					fail(`the popup selects ${state.selected.join(", ") || "no account"}, not ${wanted.join(", ")}: Connect not clicked`, 2)
 				const label = `Connect ${wanted.length}`
 				console.log(`selected ${wanted.join(", ")}, clicked ${await clickButton(page, `(t) => t === ${JSON.stringify(label)}`)}`)
 				await waitForClose(target)

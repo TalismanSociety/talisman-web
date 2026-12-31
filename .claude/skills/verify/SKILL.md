@@ -83,23 +83,7 @@ RUN=.tmp/verify/runs/$(date +%Y%m%d-%H%M%S)-<feature>; mkdir -p "$RUN"
 - **The page**: `verify ab <agent-browser command>` drives the instance's browser. Open pages with `verify ab tab new http://localhost:3002/<route>`, then `verify ab wait --text "<heading>"`. `verify ab snapshot -i` lists the clickable elements with refs.
 - **Talisman popups**: agent-browser cannot see them. `verify wallet text` prints `popup <id>`, then the pending request. `connect --account <name>` approves a connection request for exactly the named accounts (repeat `--account`), `site` prints the accounts the wallet connected to `localhost:3002`, `approve --signer <name> --popup <id>` signs that popup only when it is a signing request and that test account is its signer, `reject [--popup <id>]` cancels. Read the request (`text`) before approving.
 - **Connecting like a user**: until the wallet has authorised `localhost:3002`, the portal opens a Substrate connect popup on load; answer it with `verify wallet connect --account <name>`, where the name is the Substrate account of `verify wallet lane-accounts` or another one of `verify wallet accounts`. For Ethereum, click the header's `Connected` button, then the `Connect` of the `Talisman (Ethereum)` row under Installed wallets, then `verify wallet connect --account <name>` with an Ethereum account. The WalletConnect row sits alone under External wallets; its `Connect` closes the sheet and opens KheopsKit's `WalletConnect` dialog (`dialog.kheopskit-wc`, restyled by the portal's `WalletConnectDialog`), a pairing QR code with `Copy link`, which no wallet in the container can scan.
-- **A position no test account holds**, such as a nomination pool row: watch an address that holds it, on a side without Talisman, where the watched account is the only one. `/staking/positions` then shows its rows with live values, and the controls that would sign are disabled.
-
-  ```sh
-  verify serve watch worktree --no-wallet
-  export VERIFY_INSTANCE=watch
-  verify ab tab new http://localhost:3002/staking/providers
-  verify ab wait --text "Popular accounts"
-  verify ab find role button click --name "Connect wallet"
-  verify ab wait 'dialog:modal button.contents > div'
-  verify ab click 'dialog:modal button.contents > div'   # Add watched account: a click on the button itself fails, it has no box
-  verify ab fill 'dialog:modal input[placeholder="Add a name"]' Watched
-  verify ab fill 'dialog:modal input[placeholder="Enter wallet address"]' <address>
-  verify ab find role button click --name Add --exact
-  verify ab open http://localhost:3002/staking/positions
-  ```
-
-  Run `verify stop` and `unset VERIFY_INSTANCE` when done.
+- **A position no test account holds**, such as a nomination pool row: look up an address that holds it with `verify ab tab new 'http://localhost:3002/staking/positions?lookup-address=<address>'`. The page then shows only that address's rows, with live values, and the controls that would sign are disabled.
 
 ## 4. Evidence
 
@@ -267,7 +251,7 @@ A position flow picks its row by kind, never by chain, subnet, validator or pool
 | `pools-claim`                                          | `nominationPools.claimPayout` on the first pool row with pending rewards                                                                                                                               | network fee                                                                                                                                                                                                                                      |
 | `pools-restake`                                        | `nominationPools.bondExtra(Rewards)` on the first pool row with pending rewards                                                                                                                        | calldata only: `pools-claim` already submits the same pending rewards                                                                                                                                                                            |
 | `pools-unbond`, `pools-withdraw`                       | `nominationPools.unbond` of 0.001 on the first pool row that allows it (a member cannot leave less than the pool's minimum bond), `withdrawUnbonded` on the first pool row with a withdrawable balance | calldata only: unbonding takes days, a withdrawal happens once                                                                                                                                                                                   |
-| `subtensor-unstake`, `subtensor-stake`                 | root `removeStake` of 0.05 TAO from the first root TAO row, then `addStake` of 0.1 TAO from the stake sheet, each batched with the Talisman remark                                                     | network fees; `subtensor-stake` stakes 0.1 TAO on root, the sheet's minimum, and `subtensor-unstake` needs 0.07 TAO staked there, because the portal blocks an unstake that leaves less than the amount below which Bittensor closes a stake     |
+| `subtensor-unstake`, `subtensor-stake`                 | root `removeStake` of 0.05 TAO from the first root TAO row, then `addStake` of 0.1 TAO from the stake sheet, each batched with the Talisman remark                                                     | network fees; `subtensor-stake` stakes 0.1 TAO on root, the sheet's minimum, and `subtensor-unstake` needs at least 0.07 TAO staked there, or exactly 0.05 TAO, because the portal blocks an unstake that leaves less than the amount below which Bittensor closes a stake     |
 | `subtensor-dtao-stake`, `subtensor-dtao-unstake`       | `addStakeLimit` 0.01 TAO / `removeStakeLimit` of the whole position (`Max`) on the first dTAO row, batched with the Talisman fee and remark                                                            | calldata only: besides the fees and slippage, the unstake closes the position. `Max` works for a position of any size, where the portal blocks a partial unstake that leaves less than 0.02 TAO, the amount below which Bittensor closes a stake |
 | `dapp-stake`, `dapp-unlock`                            | `dappStaking.stake` 500 ASTR, batched with a `lock`, reward claims or cleanup when needed; `dappStaking.unlock`                                                                                        | calldata only: unlocking takes days                                                                                                                                                                                                              |
 | `seek-stake`                                           | SEEK `approve` (or `stake` once approved)                                                                                                                                                              | calldata only                                                                                                                                                                                                                                    |
@@ -279,7 +263,7 @@ Not covered: Lido, whose every write happens inside the `stake.lido.fi` iframe, 
 
 - `pools-join`, when the account already belongs to a pool on Polkadot Asset Hub: the sheet offers Add and Unstake instead of the join form.
 - `pools-join-avail`, when the account holds no AVAIL: the form keeps Stake disabled.
-- `subtensor-unstake`, when the account holds no root TAO stake: no `TAO` row shows on `/staking/positions` until a `--submit` run signs `subtensor-stake`. It also reads `unavailable` when the row holds less than 0.07 TAO: the dialog then keeps Unstake disabled.
+- `subtensor-unstake`, when the account holds no root TAO stake: no `TAO` row shows on `/staking/positions` until a `--submit` run signs `subtensor-stake`. It also reads `unavailable` when the row holds less than 0.07 TAO, unless it holds exactly 0.05 TAO, which the flow unstakes in full: the dialog keeps Unstake disabled.
 - `seek-unstake`, while a SEEK withdrawal is pending: Seek disables Unstake.
 - every position flow, when the account holds no position of its kind, or no such row lets the flow reach the wallet: the detail names the last row's failure and how many rows it tried.
 
