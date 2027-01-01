@@ -153,15 +153,23 @@ switch (command) {
 				const offered = await page.evaluate(`[...document.querySelectorAll("button")].map((b) => b.innerText.trim().split("\\n")[0])`)
 				const missing = wanted.filter((name) => !offered.includes(name))
 				if (missing.length) fail(`the popup does not offer ${missing.join(", ")}:\n${offered.join("\n")}`, 2)
-				const toggled = await page.evaluate(`(() => {
+				const flipNext = `(() => {
 					const wanted = ${JSON.stringify(wanted)};
 					const rows = [...document.querySelectorAll("button")].filter((b) => b.querySelector("svg") && !b.querySelector("button") && /\\bh-24\\b/.test(b.className));
 					const accountName = (b) => b.innerText.trim().split("\\n")[0];
-					const flip = rows.filter((b) => wanted.includes(accountName(b)) === b.classList.contains("text-body-secondary"));
-					flip.forEach((b) => b.click());
-					return flip.map(accountName);
-				})()`)
-				if (toggled.length) await sleep(500)
+					const isSelected = (b) => !b.classList.contains("text-body-secondary");
+					const wrong = rows.find((b) => wanted.includes(accountName(b)) !== isSelected(b));
+					wrong?.click();
+					return { settled: !wrong, selected: rows.filter(isSelected).map(accountName) };
+				})()`
+				// Talisman keeps only the last of several rows clicked before it renders again
+				let state = await page.evaluate(flipNext)
+				for (let flips = 0; flips < offered.length && !state.settled; flips++) {
+					await sleep(500)
+					state = await page.evaluate(flipNext)
+				}
+				if (!state.settled || JSON.stringify(state.selected.sort()) !== JSON.stringify([...wanted].sort()))
+					fail(`the popup selects ${state.selected.join(", ") || "no account"}, not ${wanted.join(", ")}: Connect not clicked`, 2)
 				const label = `Connect ${wanted.length}`
 				console.log(`selected ${wanted.join(", ")}, clicked ${await clickButton(page, `(t) => t === ${JSON.stringify(label)}`)}`)
 				await waitForClose(target)

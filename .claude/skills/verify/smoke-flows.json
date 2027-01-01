@@ -73,7 +73,7 @@
       ["fill", "0.00", "0.05"],
       ["press", "Unstake"]
     ],
-    "submit": "network fee; unstakes 0.05 TAO from root, no unbonding period; needs 0.07 TAO staked"
+    "submit": "network fee; unstakes 0.05 TAO from root, no unbonding period; needs at least 0.07 TAO staked, or exactly 0.05 TAO"
   },
   {
     "name": "subtensor-stake",
